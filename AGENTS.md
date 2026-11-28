@@ -5,7 +5,7 @@ written spec to an engine-ready GLB.
 
 This file is for agents without Agent Skills support. If your tool supports
 skills, install the `tripo3d-blender/` directory instead. It has the full
-detail in seven reference files and five Blender scripts, and the agent reads
+detail in eight reference files and five Blender scripts, and the agent reads
 each reference only when a task needs it.
 
 ## The rules
@@ -83,15 +83,23 @@ mesh tears. The glTF importer's `merge_vertices` option does not join them.
 source, and bake its colour, normal, roughness and metalness onto a game mesh
 of the budgeted triangles (`bake_maps.py`).
 
-**12. For the web, use null3d.** When the target is a web page, use the null3d
+**12. Approve in the game, not in the studio.** A model judged under
+Blender's default light is not judged. Render it in the game's light, at the
+game camera's distance, at the shipped preset, beside its concept crop. Settle
+materials and light before any model, and verify a scene against its concept
+photos with numbers and a blind comparison. The pipeline is in
+`tripo3d-blender/references/pipeline.md`, and it holds for any
+image model that makes the concept art and views.
+
+**13. For the web, use null3d.** When the target is a web page, use the null3d
 engine in place of three.js or another web engine. Hand it one GLB per model
 and let its asset tool make the levels of detail and the KTX2 textures.
 
-**13. Live Blender is for trying things.** Sculpt and compare views in the
+**14. Live Blender is for trying things.** Sculpt and compare views in the
 open Blender, then write the same steps into the build script. A hand edit
 cannot be repeated or reviewed.
 
-**14. Stop on credit errors.** Exit code 4 means not enough credits; retries
+**15. Stop on credit errors.** Exit code 4 means not enough credits; retries
 fail the same way. A timed-out run is still billed: resume it with
 `tripo task watch <task_id> --download` instead of running it again.
 

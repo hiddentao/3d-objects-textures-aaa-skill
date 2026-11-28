@@ -1,6 +1,6 @@
 ---
 name: tripo3d-blender
-description: Make 3D models with Tripo3D and finish them in Blender, from a written spec to an engine-ready GLB. Covers the spec, concept art, breaking a scene concept into single items, matched reference views from every side with plain or transparent backgrounds and controlled light, a review of those pictures before any credits are spent, AAA settings, and every refinement in Blender, such as size, facing, cleanup, repairs, baking a detailed mesh onto a game mesh, levels of detail and GLB export, with null3d as the engine for web targets. Use when asked to generate or make a 3D model, prop, character, building, environment or game asset from text, concept art, a scene or a photo; when setting up Tripo3D on a machine (API key, keychain, tripo-cli, tripo login, the Tripo MCP server); when a generated model needs fixing, retopology, baking, LODs or export; or when someone mentions tripo-mcp, Tripo Bridge, Tripo credits, tripo make, Tripo on fal.ai or Blender MCP for generated models.
+description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views, from any service such as fal.ai or Higgsfield; Tripo3D makes the base mesh; Blender does the finish; null3d draws the web scene. Covers the spec, the concept and its review before credits are spent, AAA settings and every Blender refinement: size, facing, repairs, baking onto a game mesh, procedural materials, LODs and GLB export. For a whole scene it fixes the order that makes the result match its concept: measure the picture and fit its camera, settle materials and light before any model, approve each model in the game's own renderer, place by camera fit, then verify with numbers and a blind comparison. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
 license: MIT
 metadata:
   repository: https://github.com/hiddentao/tripo3d-blender-skill
@@ -19,6 +19,15 @@ all Blender fixes.
 
 The path has seven steps: what the human does first, setup, the spec, the
 concept art, the reference views, the run, and the Blender finish.
+
+**A model, or a whole room, is not finished because it passed a review in
+Blender.** A scene is finished when a frame from the game's own renderer stands
+beside its concept photo and matches it, measured. Materials and light are
+settled before any model is built, every model is judged in the game's light at
+the game's camera distance, and nothing is approved in a studio.
+Every stage is built by one agent and judged by an adversarial reviewer agent
+that did not build it, and a builder never passes its own work.
+[pipeline](references/pipeline.md) gives the stages, the gates and the numbers.
 
 Tested on 2026-11-20 with `tripo-cli` 0.11.2, Blender 5.3.0 and Node 24 on
 macOS. The path from concept to finished model was tested on 2026-11-27 on
@@ -39,6 +48,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to null3d, or working in a live Blender | 443 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, judging a finished scene against its concept pictures, or setting up the measurement harness | 212 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,
