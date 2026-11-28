@@ -1,6 +1,6 @@
 ---
 name: tripo3d-blender
-description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views, from any service such as fal.ai or Higgsfield; Tripo3D makes the base mesh; Blender does the finish; null3d draws the web scene. Covers the spec, the concept and its review before credits are spent, AAA settings and every Blender refinement: size, facing, repairs, baking onto a game mesh, procedural materials, LODs and GLB export. For a whole scene it fixes the order that makes the result match its concept: measure the picture and fit its camera, settle materials and light before any model, approve each model in the game's own renderer, place by camera fit, then verify with numbers and a blind comparison. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
+description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views, from any service such as fal.ai or Higgsfield; Tripo3D makes the base mesh; Blender does the finish; null3d draws the web scene. Covers the spec, the concept and its review before credits are spent, AAA settings and every Blender refinement: size, facing, repairs, baking onto a game mesh, procedural materials, LODs and GLB export. For a whole scene it fixes the order that makes the result match its concept: measure the picture and fit its camera, settle materials and light before any model, approve each model in the target engine, place by camera fit, then verify with numbers and a blind comparison. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
 license: MIT
 metadata:
   repository: https://github.com/hiddentao/tripo3d-blender-aaa-skill
@@ -21,10 +21,10 @@ The path has seven steps: what the human does first, setup, the spec, the
 concept art, the reference views, the run, and the Blender finish.
 
 **A model, or a whole room, is not finished because it passed a review in
-Blender.** A scene is finished when a frame from the game's own renderer stands
+Blender.** A scene is finished when a frame from the target engine stands
 beside its concept photo and matches it, measured. Materials and light are
-settled before any model is built, every model is judged in the game's light at
-the game's camera distance, and nothing is approved in a studio.
+settled before any model is built, every model is judged in the target light at
+the output camera distance, and nothing is approved in a studio.
 Every stage is built by one agent and judged by an adversarial reviewer agent
 that did not build it, and a builder never passes its own work.
 [pipeline](references/pipeline.md) gives the stages, the gates and the numbers.
@@ -48,7 +48,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to null3d, or working in a live Blender | 443 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, judging a finished scene against its concept pictures, or setting up the measurement harness | 260 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, judging a finished scene against its concept pictures, or setting up the measurement harness | 273 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,
