@@ -15,7 +15,7 @@ take from their brief. Do not guess a size or a budget.
 | Field | Example | Used by |
 | --- | --- | --- |
 | Name and use | A hero prop, seen up close in a game | The quality tier below |
-| Target | A web game on null3d; a desktop engine; a film render | The Blender finish and the hand-off |
+| Target | A web game in the project's engine, a desktop engine, or a film render | The Blender finish and the hand-off |
 | Size in metres | 1.0 wide, 0.7 deep, 0.75 tall | `--height`, and the ratios the reviewer checks |
 | The front | The face with the control panel | The front view and `--turn` |
 | Parts by side | Front: screen; own left: cable; back: fins | The view prompts and the checklist |

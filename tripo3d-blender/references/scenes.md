@@ -94,9 +94,9 @@ transparent background, placed where the item stands. Make the picture as in
 name it `front.png`, and cut it out with `prepare_views.py --alpha`. A card
 looks right only from the front, so use it for items that the camera sees
 from one side.
-null3d's asset tool can also turn a finished model into cards for its
-impostors add-on (`assets impostor`), for far copies of a model that has one;
-see null3d's documentation.
+Some engines, and some asset tools, can also turn a finished model into cards
+for far copies; null3d's asset tool does it with `assets impostor` for its
+impostors add-on. Check the target engine's documentation for the equivalent.
 
 A backdrop is one wide picture of the view beyond the playable space. Ask an
 image model to extend the concept's view outside into a wide picture with
@@ -191,9 +191,9 @@ Rules for this step:
 4. Render the scene from a camera placed to match the concept, and give the
    render and the concept side by side to the reviewer.
 
-For a web scene on null3d (see
-[blender](blender.md#for-the-web-null3d)), keep each item as its own GLB. The
-page loads each file once with `assets.loadGltf(url)` and places copies with
+For a web scene, keep each item as its own GLB and load each file once, then
+place copies (see [blender](blender.md#for-the-web)). For example, null3d loads
+a file with `assets.loadGltf(url)` and places copies with
 `scene.instantiate(prefab)`, or with `scene.createInstances` for many copies
 of one mesh. Large static pieces of the shell, such as a cliff or a whole
 building, can keep a detailed mesh with the asset tool's `--clusters`

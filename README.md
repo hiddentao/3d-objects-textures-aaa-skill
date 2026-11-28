@@ -4,8 +4,8 @@ An [Agent Skill](https://agentskills.io) that takes an agent from a concept
 picture to AAA-quality 3D graphics that match it: concept art and reference
 views from an image model of your choice, such as fal.ai or Higgsfield; base
 meshes with [Tripo3D](https://www.tripo3d.ai); the finish in
-[Blender](https://www.blender.org); and the web render with
-[null3d](https://github.com/null3d-engine/null3d).
+[Blender](https://www.blender.org); and the hand-off to whichever engine the
+project ships on.
 
 For one model the agent writes the spec, gets concept art accepted, makes
 matched reference views from every side and has them reviewed, then pays for
@@ -53,8 +53,8 @@ each in a tier the human confirms: interactive items and set dressing get
 their own pictures and runs, background items stay as pictures on cards or
 in the wall's texture, and the view outside is one backdrop. Blender puts
 the scene back together. For AAA work, the skill asks Tripo3D
-for its most detailed mesh and bakes it onto a game mesh. For the web, it
-hands the models to the null3d engine.
+for its most detailed mesh and bakes it onto a game mesh. For the web, it hands each model to the project's engine as an engine-ready
+GLB with compressed textures.
 
 The agent gets:
 
@@ -72,7 +72,7 @@ The agent gets:
   ground contact, texture size and levels of detail); render previews;
   compare the finished model with the views; and bake a detailed model onto
   a game mesh;
-- the hand-off to null3d for web targets;
+- the hand-off to a web engine, with null3d as a worked example;
 - tested Blender code for common repairs, and a table of when a paid Tripo3D
   step is worth it instead;
 - what to do for every CLI exit code;
@@ -107,7 +107,7 @@ The agent gets:
    at rendered previews after every change.
 10. **Merge seams before repairs,** or every seam counts as a hole.
 11. **Bake AAA models onto a game mesh.**
-12. **For the web, use null3d.**
+12. **For the web, hand the engine what it reads.**
 13. **Use live Blender to try things,** then write the steps into the build
     script.
 14. **Stop on credit errors.** Retries fail the same way.
@@ -215,7 +215,7 @@ Ask for the outcome. The agent reads the skill and follows it:
 - "Make the lantern in `concept.png` as a 3D model. Have the input pictures
   reviewed against the concept before you spend credits."
 - "Here is a concept of a games room. Make the pool table, the chairs and the
-  trophy cabinet as separate AAA models for our null3d web game."
+  trophy cabinet as separate AAA models for our web game."
 - "The statue's hands look melted. Fix them in Blender without generating it
   again."
 

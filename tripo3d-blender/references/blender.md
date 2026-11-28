@@ -356,38 +356,54 @@ another part shows up, lower it.
 Finish and repair first, bake last, then cut levels of detail from the game
 GLB with `finish_model.py --levels`, or let the engine make them.
 
-## For the web: null3d
+## For the web
 
-When the target is the web, use null3d
-(<https://github.com/null3d-engine/null3d>) in place of three.js or another
-web engine. It is a browser 3D engine in Rust and WebAssembly, built for
-agents, and it loads glTF models. Its asset tool prepares the files that this
-skill writes. The steps below come from null3d's documentation, read on
-2026-11-27; they were not run for this skill.
+When the target is a web page, hand the project's engine what it reads, not
+what Tripo3D exported. Most browser engines want the same three things.
 
-1. Finish one GLB for each model, without `--levels`. null3d's tool makes
-   its own levels of detail inside the file, each with about half the
-   triangles of the one above.
-2. For an AAA prop, bake it onto a game mesh first. A large static piece,
-   such as a cliff, a building or a scan, can keep its detailed mesh:
-   null3d's `--clusters` option splits it into patches that draw fine near
-   the camera and coarse far from it, up to about 4 million triangles.
-3. Optimize the files. The tool encodes textures as KTX2, at most 2048
-   texels a side, so 4K or 8K maps gain nothing there. `--texture-quality
-   high` keeps more detail in the maps at a larger size:
+1. **One GLB for each model**, at the size the camera sees it. If the engine
+   makes its own levels of detail, ship the mesh without baked levels.
+2. **A game mesh for AAA props.** Bake the detailed mesh onto one that fits
+   the engine's budget. A large static piece, such as a cliff, a building or a
+   scan, can keep its detail if the engine draws fine near the camera and
+   coarse far away.
+3. **Compressed textures** in the format the engine reads, usually KTX2 or
+   Basis. Keep each map at the texel density the camera needs; a 4K map gains
+   nothing on an object seen at two metres.
+4. **Load each file once and place copies**, rather than loading a file for
+   every instance.
+5. **Check it in the engine at play distance**, in the engine's own lighting.
 
-   ```bash
-   bunx @null3d/cli assets optimize build/ public/models/ --lod \
-     --texture-quality high
-   ```
+The import call, the compression tool and the level-of-detail options differ
+by engine. Read the engine's own documentation for those.
 
-   Add `--clusters` for large static meshes, and `--stages` to download the
-   finer levels after the first picture. A Vite project can do the same at
-   import with `@null3d/vite-plugin`.
-4. Load each file once with `await assets.loadGltf(url)` and place it with
-   `scene.instantiate(prefab)`, or many copies with `scene.createInstances`.
-5. Check the model in the engine: `bunx @null3d/cli shot --out shot.png`
-   draws one frame of the project's page in a headless browser.
+### If the engine is null3d
+
+null3d (<https://github.com/null3d-engine/null3d>) is a browser engine in Rust
+and WebAssembly that loads glTF and ships an asset tool. The steps below come
+from its documentation, read on 2026-11-27; they were not all run for this
+skill. They are one worked example of the five points above.
+
+- Its tool makes the levels of detail inside the file, each with about half
+  the triangles of the one above, so ship each model without `--levels`.
+- For a large static piece, `--clusters` splits it into patches that draw
+  fine near the camera and coarse far from it, up to about 4 million
+  triangles.
+- It encodes textures as KTX2, at most 2048 texels a side. `--texture-quality
+  high` keeps more detail at a larger size:
+
+  ```bash
+  bunx @null3d/cli assets optimize build/ public/models/ --lod \
+    --texture-quality high
+  ```
+
+  Add `--clusters` for large static meshes, and `--stages` to download the
+  finer levels after the first picture. A Vite project can do the same at
+  import with `@null3d/vite-plugin`.
+- Load each file once with `await assets.loadGltf(url)` and place it with
+  `scene.instantiate(prefab)`, or many copies with `scene.createInstances`.
+- Check the model with `bunx @null3d/cli shot --out shot.png`, which draws one
+  frame of the project's page in a headless browser.
 
 `finish_model.py` leaves the front facing -y in Blender, which the glTF
 export turns into +Z, glTF's own front.
