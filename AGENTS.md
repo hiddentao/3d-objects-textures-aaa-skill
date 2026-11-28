@@ -107,3 +107,17 @@ fail the same way. A timed-out run is still billed: resume it with
 
 This file is the rules, for your project. If you are changing the skill rather
 than using it, `CONTRIBUTING.md` in its own repository has the conventions.
+
+**Write nothing with one project in mind.** The skill is used on games,
+products, films and one-off models by people you will never meet. A rule, an
+example, a tool or a paragraph that only makes sense for one project's scene,
+asset layout, engine version, folder names or art direction does not belong
+here. State the general rule and leave the project out.
+
+Test before you commit: for every sentence you add, ask whether a reader on a
+different project could follow it. If not, rewrite it or cut it. Project
+detail belongs in that project's own documents, not in this skill.
+
+The one exception is a named third-party tool that the skill chooses to
+recommend, such as the web engine it prefers: that is a recommendation for
+every reader, not a description of one project.
