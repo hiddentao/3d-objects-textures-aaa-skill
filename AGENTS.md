@@ -91,9 +91,11 @@ photos with numbers and a blind comparison. The pipeline is in
 `tripo3d-blender/references/pipeline.md`, and it holds for any
 image model that makes the concept art and views.
 
-**13. For the web, use null3d.** When the target is a web page, use the null3d
-engine in place of three.js or another web engine. Hand it one GLB per model
-and let its asset tool make the levels of detail and the KTX2 textures.
+**13. For the web, hand the engine what it reads.** One GLB per model,
+compressed textures in the format the engine takes, levels of detail in a form
+it understands, and each file loaded once then instantiated. Importers differ
+between engines, so read the target engine's documentation. null3d is one
+worked example in `tripo3d-blender/references/blender.md`.
 
 **14. Live Blender is for trying things.** Sculpt and compare views in the
 open Blender, then write the same steps into the build script. A hand edit
