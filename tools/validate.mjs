@@ -45,7 +45,7 @@ if (fm) {
     check(name.length <= 64, `name is ${name.length} chars, max 64`);
     check(!/anthropic|claude/i.test(name), `name "${name}" uses a reserved word`);
     check(name === basename(SKILL_DIR), `name "${name}" should match its directory`);
-    check(name === basename(root) || `${name}-skill` === basename(root),
+    check(name === basename(root) || new RegExp(`^${name}(-[a-z0-9]+)*-skill$`).test(basename(root)),
       `name "${name}" should match the repository it ships in`);
   }
   if (desc) {
