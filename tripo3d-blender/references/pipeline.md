@@ -23,6 +23,27 @@ of it cannot be borrowed.
 If the output must show more than one look, tune the look the target photo
 shows, then make the others follow it. Do not average them.
 
+## Prove the picture can be reproduced
+
+A picture is usable only if some camera can reproduce it from the scene it
+describes. Test that before you accept the art, not after the models exist.
+
+- Choose landmarks whose geometry you know: the corners of the hero object,
+  a doorway, the room's corners. Solve the camera and read the reprojection
+  error.
+- **A fit within a few pixels at 2000 px wide** means the picture and the scene
+  agree, and the picture can be a target.
+- **A fit in the hundreds of pixels** means the picture's geometry contradicts
+  itself or the scene's, and no camera will reproduce it. Name the landmarks
+  that disagree and by how much, then choose deliberately: redraw the concept,
+  change the plan, or use the picture as guidance rather than a target. Record
+  which you chose.
+- **A wide lens is not a fix.** A camera fit solves for the lens, so a wider one
+  spreads the same disagreement across more of the frame.
+
+Test it on one picture before drawing the rest of the set. Ten more pictures
+drawn to a contradiction is ten redraws.
+
 ## The rule that this file exists for
 
 **A model approved in a studio is not approved.** Blender's default light, a
