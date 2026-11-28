@@ -1,13 +1,23 @@
-# Tripo3D + Blender
+# Concept art to AAA-quality 3D
 
-An [Agent Skill](https://agentskills.io) that lets coding agents make 3D models
-with [Tripo3D](https://www.tripo3d.ai) and finish them in
-[Blender](https://www.blender.org), from a written spec to an engine-ready
-GLB. The agent writes the spec, gets concept art accepted, makes matched
-reference views from every side and has them reviewed, then pays for one
-Tripo3D run. It keeps that mesh and makes every refinement in Blender: size,
-facing, cleanup, repairs, baking onto a game mesh, texture size, levels of
-detail and GLB export.
+An [Agent Skill](https://agentskills.io) that takes an agent from a concept
+picture to AAA-quality 3D graphics that match it: pictures with fal.ai or
+Higgsfield, base meshes with [Tripo3D](https://www.tripo3d.ai), the finish in
+[Blender](https://www.blender.org), and the web render with
+[null3d](https://github.com/null3d-engine/null3d).
+
+For one model the agent writes the spec, gets concept art accepted, makes
+matched reference views from every side and has them reviewed, then pays for
+one Tripo3D run. It keeps that mesh and makes every refinement in Blender: size,
+facing, cleanup, repairs, baking onto a game mesh, procedural materials,
+texture size, levels of detail and GLB export.
+
+For a whole scene or room it fixes the order that decides whether the finished
+thing matches its concept, and gates each step on a measurement: the concept is
+measured and its camera fitted, materials and light are settled before any
+model, every model is approved in the game's own renderer at the shipped
+quality preset, objects are placed by camera fit, and the result is verified
+against the concept photos with numbers and a blind comparison.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Validate](https://github.com/hiddentao/tripo3d-blender-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hiddentao/tripo3d-blender-skill/actions/workflows/validate.yml)
@@ -64,7 +74,12 @@ The agent gets:
 - the hand-off to null3d for web targets;
 - tested Blender code for common repairs, and a table of when a paid Tripo3D
   step is worth it instead;
-- what to do for every CLI exit code.
+- what to do for every CLI exit code;
+- a pipeline for a whole scene or room, so the finished thing matches its
+  concept pictures in the game: measure the picture and fit its camera, settle
+  materials and light before any model, approve every model in the game's own
+  renderer at the game's preset, place objects by camera fit, then verify with
+  numbers and a blind comparison.
 
 ## The rules
 
@@ -93,6 +108,13 @@ The agent gets:
 13. **Use live Blender to try things,** then write the steps into the build
     script.
 14. **Stop on credit errors.** Retries fail the same way.
+15. **Approve in the game, not in the studio.** A model judged under Blender's
+    default light is not judged. Render it in the game's own light, at the
+    game camera's distance, at the shipped quality preset, beside its concept
+    crop.
+16. **Settle materials and light before any model,** and verify a whole scene
+    against its concept photos with measurements, not opinions. See
+    [the pipeline](tripo3d-blender/references/pipeline.md).
 
 ## Requirements
 
