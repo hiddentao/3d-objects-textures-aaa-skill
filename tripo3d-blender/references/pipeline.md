@@ -8,6 +8,20 @@ matches the picture in the game's own renderer.
 Open this reference when you are building a scene or a room for a game, or
 when a finished scene has to be judged against its concept pictures.
 
+## One target photo, chosen before anything else
+
+Pick **one** concept photo as the strict target: usually the master view.
+Judge every change against that photo and that photo alone. Other pictures of
+the same place are context, not gates.
+
+Two reasons. A scene that tries to satisfy a day shot and a night shot at once
+is pulled in two directions and matches neither. And a picture is a single
+moment: its light, its palette and its weather are one arrangement, and half
+of it cannot be borrowed.
+
+If the game must show more than one look, tune the look the target photo
+shows, then make the others follow it. Do not average them.
+
 ## The rule that this file exists for
 
 **A model approved in a studio is not approved.** Blender's default light, a
@@ -125,6 +139,40 @@ player is not aiming.
 Keep the invariants the game needs - the surfaces a player plays off lit by
 one fixed rig, a glare band behind the balls, a bed that does not change with
 the hour.
+
+### What the first real scene taught
+
+These cost the most time when they were missed. They hold for any engine and
+any scene.
+
+- **The biggest gap is usually brightness, not detail.** The first measured
+scene rendered at luminance 32 against its photo's 62. Before rebuilding
+anything, measure the frame's mean luminance, its black and white points, and
+the same figures from the photo. A scene can be half as bright as its target
+and still look "finished" to the person who built it.
+- **Tune the sky and the exposure before the materials.** A deep-blue night
+background where the photo has a pale dusk cannot be graded into a match, and
+no material change will fix it.
+- **Not every engine's effects are on.** Most ship bloom, ambient occlusion,
+reflections and colour grading switched off. Turn them on and tune them
+against the photo before blaming the models; it is usually the largest single
+step towards the picture.
+- **If the camera cannot stand where the photo was taken, matching is
+impossible.** Add a named camera per target photo, addressable from the page
+so a headless renderer can use it, and prove each lands where it claims.
+- **Keep the scene to what the photo contains.** Every invented prop is a
+difference to explain and a reason the frame will not match. Where a rule of
+the game says a piece belongs to the player, decide deliberately: match the
+picture, or record the difference. Do not let it be an accident.
+- **Take the palette from the photo.** Sample the stone, timber, cloth and
+metal from the crop and drive the materials' colours from those samples.
+Matching by eye at the end is slower and worse.
+- **Size by what the picture shows.** A piece the plan names at one size and
+the photo shows at another is a decision to make early, not a model to rebuild
+late.
+- **Fidelity comes before performance and size.** Choose what matches, then
+measure the cost and decide. A cheap scene that does not match has failed at
+the only job it had.
 
 ## Stage 6: verify, then store
 
