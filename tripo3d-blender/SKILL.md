@@ -1,6 +1,6 @@
 ---
 name: tripo3d-blender
-description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views, from any service such as fal.ai or Higgsfield; Tripo3D makes the base mesh; Blender does the finish; your engine draws the web scene. Covers the spec, the concept and its review before credits are spent, AAA settings and every Blender refinement: size, facing, repairs, baking onto a game mesh, procedural materials, LODs and GLB export. For a whole scene it fixes the order that makes the result match its concept: measure the picture and fit its camera, settle materials and light before any model, approve each model in the target engine, place by camera fit, then verify with numbers and a blind comparison. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
+description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views; Tripo3D makes the base mesh; Blender does the finish; the engine draws it. Covers the spec, the concept review before credits, AAA settings and every Blender refinement: size, facing, repairs, baking to a game mesh, procedural materials, LODs and export. For a whole scene it fixes the order: the concept sets the mood, the match target is painted from a render, light and materials come before any model, and the result is verified with numbers and a blind comparison. Realism is a lighting problem first: no ambient fill, pools from visible fixtures, a directional light map, contact occlusion, one regime per prop. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
 license: MIT
 metadata:
   repository: https://github.com/hiddentao/tripo3d-blender-aaa-skill
@@ -29,6 +29,19 @@ Every stage is built by one agent and judged by an adversarial reviewer agent
 that did not build it, and a builder never passes its own work.
 [pipeline](references/pipeline.md) gives the stages, the gates and the numbers.
 
+**The concept pictures set the mood, never the geometry.** Generated views are
+independent inventions: they move items, disagree with themselves and cannot be
+made to agree by redrawing. The match target is a set of images painted from
+renders of the real scene, one per camera, which agree by construction. Read the
+pictures for palette, contents and composition; measure the scene for size.
+
+**Realism is light first.** No ambient term carries the room; every pool has a
+visible fixture; the light map stores a direction so normal-mapped relief
+shades; every prop takes one light regime and is seated by contact occlusion;
+surface detail and the grade come after. A fill-lit room cannot be rescued by
+more polygons. [pipeline](references/pipeline.md#how-a-realistic-room-is-lit)
+has the list and the failures it rules out.
+
 Tested on 2026-11-20 with `tripo-cli` 0.11.2, Blender 5.3.0 and Node 24 on
 macOS. The path from concept to finished model was tested on 2026-11-27 on
 Linux, with Blender 5.3.0, dry runs of `tripo-cli` 0.11.4, and one real H3.1
@@ -44,11 +57,11 @@ when the task needs its detail.
 | --- | --- | --- |
 | [setup](references/setup.md) | installing or signing in, adding the MCP server, working on Linux, or tempted by another Tripo route | 156 |
 | [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 137 |
-| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 200 |
+| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 199 |
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
-| [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 459 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, judging a finished scene against its concept pictures, or setting up the measurement harness | 341 |
+| [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 426 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,
@@ -321,8 +334,8 @@ blender --background --factory-startup \
 **For the web, hand the engine what it reads.** Finish one GLB per model, in
 the form the engine takes: baked levels of detail or none, depending on whether
 the engine makes its own, and textures compressed in the format it reads.
-[blender](references/blender.md#for-the-web) has the steps, with null3d as one
-worked example.
+[blender](references/blender.md#for-the-web) has the steps, with one browser
+engine's asset tool as a worked example.
 
 **Use live Blender to try things,** such as sculpting a hand or comparing
 views. Every change that ships goes into a script that rebuilds the model

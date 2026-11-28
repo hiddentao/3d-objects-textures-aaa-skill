@@ -105,6 +105,24 @@ cannot be repeated or reviewed.
 fail the same way. A timed-out run is still billed: resume it with
 `tripo task watch <task_id> --download` instead of running it again.
 
+**11. A concept picture sets the mood, never the geometry.** Generated views
+are independent inventions: they move items, disagree with themselves, and
+cannot be made to agree by redrawing. The match target is a set of images
+painted from renders of the real scene, one per camera. Read the concept for
+palette, contents and composition; measure the scene for size. Prove a picture
+can be reproduced by a camera before trusting it as a target.
+
+**12. A scene is finished in the target engine, in its own light.** Judge every
+model in the target engine's light at the output camera distance, never in a
+studio render. A model that only passes under a neutral studio light is not
+approved.
+
+**13. Realism is light first.** No ambient term carries the room; every pool
+has a visible fixture; the light map stores a direction so normal-mapped
+relief shades; every prop takes one light regime and is seated by contact
+occlusion. Surface detail and the grade come after the light. A fill-lit room
+cannot be rescued by more polygons.
+
 ## Editing this skill itself
 
 This file is the rules, for your project. If you are changing the skill rather
