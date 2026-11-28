@@ -3,9 +3,10 @@
 A model can pass every check and the room still look wrong. This is how a
 scene is made so that cannot happen: the concept is measured, the material and
 the light are settled before any model, and nothing is approved until it
-matches the picture in the game's own renderer.
+matches the picture in the target renderer.
 
-Open this reference when you are building a scene or a room for a game, or
+Open this reference when you are building a scene or a room for a game,
+product or film, or
 when a finished scene has to be judged against its concept pictures.
 
 ## One target photo, chosen before anything else
@@ -19,15 +20,15 @@ is pulled in two directions and matches neither. And a picture is a single
 moment: its light, its palette and its weather are one arrangement, and half
 of it cannot be borrowed.
 
-If the game must show more than one look, tune the look the target photo
+If the output must show more than one look, tune the look the target photo
 shows, then make the others follow it. Do not average them.
 
 ## The rule that this file exists for
 
 **A model approved in a studio is not approved.** Blender's default light, a
 neutral backdrop and a three-quarter hero view flatter almost anything. The
-player sees the model in the game's light, at the game's camera distance, with
-the game's post-processing. Judge it there or not at all.
+player sees the model in the target light, at the output camera distance,
+with the output's post-processing. Judge it there or not at all.
 
 ## The six stages
 
@@ -40,7 +41,7 @@ failed is not a gate.
 | 0. Specification | Camera poses and a measured look spec from the concept | Landmarks reproject within a few pixels |
 | 1. References | One crop and a view sheet per item | Silhouette, proportion and colour match the crop |
 | 2. Material and light | A material standard, a calibration chart, an approval board | Each material matches its concept crop under the scene's own light |
-| 3. Models | One engine-ready GLB per item, baked to the standard | Each model matches its crop in the game's light and preset |
+| 3. Models | One engine-ready GLB per item, baked to the standard | Each model matches its crop in the target light and preset |
 | 4. Assembly | The scene placed against the reconstructed cameras | Every object lands within a short distance of its picture position |
 | 5. Light and post | Baked light, probe grid, post chain | Histogram, key-to-fill and glow match; fairness invariants hold |
 | 6. Verification | Canonical frames and their numbers | Metrics inside tolerance and a blind viewer cannot tell picture from render |
@@ -136,43 +137,55 @@ that the same share of pixels glows as in the picture, occlusion so props sit
 on the floor, a grade that matches the palette, depth of field only where the
 player is not aiming.
 
-Keep the invariants the game needs - the surfaces a player plays off lit by
+Keep the invariants the product needs - surfaces the user interacts with lit by
 one fixed rig, a glare band behind the balls, a bed that does not change with
 the hour.
 
-### What the first real scene taught
+### Finding the cause of a mismatch
 
-These cost the most time when they were missed. They hold for any engine and
-any scene.
+A frame differs from its photo for some reason. Each cause below is cheap to
+test, and any of them can hide the ones after it. Measure first; changing
+things by guesswork is what costs the most time.
 
-- **The biggest gap is usually brightness, not detail.** The first measured
-scene rendered at luminance 32 against its photo's 62. Before rebuilding
-anything, measure the frame's mean luminance, its black and white points, and
-the same figures from the photo. A scene can be half as bright as its target
-and still look "finished" to the person who built it.
-- **Tune the sky and the exposure before the materials.** A deep-blue night
-background where the photo has a pale dusk cannot be graded into a match, and
-no material change will fix it.
-- **Not every engine's effects are on.** Most ship bloom, ambient occlusion,
-reflections and colour grading switched off. Turn them on and tune them
-against the photo before blaming the models; it is usually the largest single
-step towards the picture.
-- **If the camera cannot stand where the photo was taken, matching is
-impossible.** Add a named camera per target photo, addressable from the page
-so a headless renderer can use it, and prove each lands where it claims.
-- **Keep the scene to what the photo contains.** Every invented prop is a
-difference to explain and a reason the frame will not match. Where a rule of
-the game says a piece belongs to the player, decide deliberately: match the
-picture, or record the difference. Do not let it be an accident.
-- **Take the palette from the photo.** Sample the stone, timber, cloth and
-metal from the crop and drive the materials' colours from those samples.
-Matching by eye at the end is slower and worse.
-- **Size by what the picture shows.** A piece the plan names at one size and
-the photo shows at another is a decision to make early, not a model to rebuild
-late.
-- **Fidelity comes before performance and size.** Choose what matches, then
-measure the cost and decide. A cheap scene that does not match has failed at
-the only job it had.
+1. **Framing.** If the camera does not match, nothing else can be judged.
+2. **Exposure and white balance.** Compare the frame's mean luminance, its
+   black and white points, and the same figures from the photo. A difference
+   here moves every pixel at once.
+3. **Light: direction, softness and falloff.** Compare where the shadows fall,
+   how hard their edges are, and how the light drops across the space.
+4. **Indirect light and occlusion.** Check whether corners, undersides and
+   joins darken the way the photo's do. Many engines need a baked light map, a
+   probe grid or ambient occlusion for this, and many ship those effects off
+   until asked.
+5. **Material response.** Compare highlights, roughness and colour for each
+   surface class, at the size the camera sees them.
+6. **Geometry and silhouette.** Compare edges, bevels and proportions. A
+   bevelled edge catches a highlight that a sharp one misses.
+7. **Placement and scale.** Compare each object's screen position and size.
+8. **Content.** Anything the photo has and the scene lacks, and anything the
+   scene adds that the photo does not have.
+
+Then fix the earliest cause that fails and measure again. Fixing a later cause
+first hides the error and wastes the work.
+
+### Habits that prevent most mismatches
+
+- **Give each target photo a camera that can stand where it was taken.** If the
+  output camera cannot reach that viewpoint, matching cannot be judged at all.
+  Make the pose data, addressable by the page, so a headless render can use it.
+- **Take the palette from the photo.** Sample the main surface classes from the
+  crop and drive the materials' colours from those samples.
+- **Size a piece by what the picture shows.** Settle its size before the model
+  is built.
+- **Keep the scene to what the photo contains.** Every invented piece is a
+  difference to explain. Where a product rule and the picture disagree, decide
+  deliberately and record the departure.
+- **Turn on the effects the engine offers before blaming the assets.** Bloom,
+  occlusion, reflections and grading are commonly off by default, and they
+  change how the same asset reads.
+- **Favouring fidelity over performance is a decision, not a default.** Choose
+  what matches, then measure the cost and decide. State that choice to whoever
+  owns the budget.
 
 ## Stage 6: verify, then store
 
