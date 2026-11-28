@@ -1,5 +1,5 @@
 {
-  "name": "tripo3d-blender-skill",
+  "name": "tripo3d-blender-aaa-skill",
   "owner": {
     "name": "hiddentao",
     "url": "https://github.com/hiddentao"
@@ -15,8 +15,8 @@
         "name": "hiddentao",
         "url": "https://github.com/hiddentao"
       },
-      "homepage": "https://github.com/hiddentao/tripo3d-blender-skill",
-      "repository": "https://github.com/hiddentao/tripo3d-blender-skill",
+      "homepage": "https://github.com/hiddentao/tripo3d-blender-aaa-skill",
+      "repository": "https://github.com/hiddentao/tripo3d-blender-aaa-skill",
       "license": "MIT",
       "category": "development",
       "keywords": [
