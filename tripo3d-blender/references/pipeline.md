@@ -44,6 +44,28 @@ describes. Test that before you accept the art, not after the models exist.
 Test it on one picture before drawing the rest of the set. Ten more pictures
 drawn to a contradiction is ten redraws.
 
+## Draw concept art to the space that exists
+
+A generated concept image invents whatever room it likes unless you tell it
+otherwise: a smaller room, a wider hero object, a perspective that cannot be
+taken. Draw it to the dimensions the project has.
+
+- **Put the dimensions in the prompt and in the reference**: the room's length,
+  width and height, the hero object's footprint, the clearance the product
+  needs around it, the fixed furniture's sizes, and what is deliberately
+  absent.
+- **Put the camera in the prompt**: eye height, field of view, direction. Give
+  the model a render of the real scene as the composition base wherever the
+  service allows one.
+- **Require the usable space to be visible.** The picture must show a place
+  where the hero object can be used with the clearance the product needs. If a
+  composition cannot show that honestly, change the camera rather than the
+  room.
+- **Keep an older picture for art direction only**: palette, light, materials.
+  Never for dimensions.
+- **Verify before it joins the set.** A generated image passes the same camera
+  fit as any other reference.
+
 ## Build a target set, not one picture
 
 One picture cannot serve every camera the project uses. When the output has
