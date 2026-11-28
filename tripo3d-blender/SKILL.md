@@ -47,7 +47,7 @@ when the task needs its detail.
 | [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 200 |
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
-| [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to null3d, or working in a live Blender | 443 |
+| [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to null3d, or working in a live Blender | 460 |
 | [pipeline](references/pipeline.md) | building a scene or a room for a game, judging a finished scene against its concept pictures, or setting up the measurement harness | 212 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 

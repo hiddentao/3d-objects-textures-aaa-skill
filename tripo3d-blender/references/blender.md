@@ -389,6 +389,23 @@ skill writes. The steps below come from null3d's documentation, read on
 5. Check the model in the engine: `bunx @null3d/cli shot --out shot.png`
    draws one frame of the project's page in a headless browser.
 
+### Serve HTTPS and drive WebGPU: mandatory
+
+Do both from the first run, before anyone judges how a model looks or performs.
+
+- **HTTPS.** Turn on the Vite plugin's `https` option and give it a
+  certificate from `mkcert`, kept out of version control. Shared memory and
+  WebGPU need a secure context, and only HTTPS gives one to a phone or tablet
+  on the network.
+- **WebGPU.** A headless Chromium has no WebGPU adapter unless it starts with
+  `--enable-unsafe-webgpu`. Set that switch in the test runner's launch
+  options.
+- **Why.** A page on plain HTTP over a network address, and a browser without
+  the switch, fall back to WebGL2 at the Medium preset with no error. The
+  presets above Medium, and with them shadows, the render scale and most of
+  the engine's performance, exist only on WebGPU. Work done on the fallback
+  path looks fine and ships untested.
+
 `finish_model.py` leaves the front facing -y in Blender, which the glTF
 export turns into +Z, glTF's own front.
 
