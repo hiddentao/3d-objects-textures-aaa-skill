@@ -95,8 +95,8 @@ name it `front.png`, and cut it out with `prepare_views.py --alpha`. A card
 looks right only from the front, so use it for items that the camera sees
 from one side.
 Some engines, and some asset tools, can also turn a finished model into cards
-for far copies; null3d's asset tool does it with `assets impostor` for its
-impostors add-on. Check the target engine's documentation for the equivalent.
+for far copies; some asset tools do it with an impostor command. Check the
+target engine's documentation for the equivalent.
 
 A backdrop is one wide picture of the view beyond the playable space. Ask an
 image model to extend the concept's view outside into a wide picture with
@@ -192,9 +192,8 @@ Rules for this step:
    render and the concept side by side to the reviewer.
 
 For a web scene, keep each item as its own GLB and load each file once, then
-place copies (see [blender](blender.md#for-the-web)). For example, null3d loads
-a file with `assets.loadGltf(url)` and places copies with
-`scene.instantiate(prefab)`, or with `scene.createInstances` for many copies
-of one mesh. Large static pieces of the shell, such as a cliff or a whole
-building, can keep a detailed mesh with the asset tool's `--clusters`
-option.
+place copies (see [blender](blender.md#for-the-web)). A typical browser engine
+loads a file once and places copies with its scene instancing call, or with an
+instance batch for many copies of one mesh. Large static pieces of the shell,
+such as a cliff or a whole building, can keep a detailed mesh with the asset
+tool's clustering option.

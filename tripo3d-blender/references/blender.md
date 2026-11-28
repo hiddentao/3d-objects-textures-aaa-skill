@@ -377,33 +377,32 @@ what Tripo3D exported. Most browser engines want the same three things.
 The import call, the compression tool and the level-of-detail options differ
 by engine. Read the engine's own documentation for those.
 
-### If the engine is null3d
+### A worked example: a browser engine with its own asset tool
 
-null3d (<https://github.com/null3d-engine/null3d>) is a browser engine in Rust
-and WebAssembly that loads glTF and ships an asset tool. The steps below come
-from its documentation, read on 2026-11-27; they were not all run for this
-skill. They are one worked example of the five points above.
+A browser engine that loads glTF usually ships a command-line asset tool. These
+points come from one such tool's documentation, read on 2026-11-27. They are
+one worked example of the five points above; the engine's own documentation
+gives the exact flags and package names.
 
-- Its tool makes the levels of detail inside the file, each with about half
+- The tool makes the levels of detail inside the file, each with about half
   the triangles of the one above, so ship each model without `--levels`.
-- For a large static piece, `--clusters` splits it into patches that draw
-  fine near the camera and coarse far from it, up to about 4 million
-  triangles.
-- It encodes textures as KTX2, at most 2048 texels a side. `--texture-quality
-  high` keeps more detail at a larger size:
+- For a large static piece, a clustering option splits it into patches that
+  draw fine near the camera and coarse far from it.
+- It encodes textures as KTX2, often at most 2048 texels a side. A quality
+  option keeps more detail at a larger size:
 
   ```bash
-  bunx @null3d/cli assets optimize build/ public/models/ --lod \
+  <engine-asset-cli> assets optimize build/ public/models/ --lod \
     --texture-quality high
   ```
 
-  Add `--clusters` for large static meshes, and `--stages` to download the
-  finer levels after the first picture. A Vite project can do the same at
-  import with `@null3d/vite-plugin`.
-- Load each file once with `await assets.loadGltf(url)` and place it with
-  `scene.instantiate(prefab)`, or many copies with `scene.createInstances`.
-- Check the model with `bunx @null3d/cli shot --out shot.png`, which draws one
-  frame of the project's page in a headless browser.
+  Add the clustering option for large static meshes, and a staged option to
+  download the finer levels after the first picture. A bundler plugin can do
+  the same at import time.
+- Load each file once with the engine's model loader and place it with its
+  scene instancing call, or make many copies with its instance batch.
+- Check the model with the engine's headless screenshot command, which draws
+  one frame of the project's page in a browser.
 
 `finish_model.py` leaves the front facing -y in Blender, which the glTF
 export turns into +Z, glTF's own front.

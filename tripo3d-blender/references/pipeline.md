@@ -1,32 +1,50 @@
 # From a concept picture to an engine scene
 
 A model can pass every check and the room still look wrong. This is how a
-scene is made so that cannot happen: the concept is measured, the material and
-the light are settled before any model, and nothing is approved until it
-matches the picture in the target renderer.
+scene is made so that cannot happen: the concept sets the mood, the match target
+is painted from the scene, and light is settled before any model. Nothing is
+approved until it matches its target in the target renderer.
 
 Open this reference when you are building a scene or a room for a game,
 product or film, or
 when a finished scene has to be judged against its concept pictures.
 
-## One target photo, chosen before anything else
+## The concept sets the mood; the target is painted from the scene
 
-Pick **one** concept photo as the strict target: usually the master view.
-Judge every change against that photo and that photo alone. Other pictures of
-the same place are context, not gates.
+Use the concept pictures for what they are good at: mood, palette, materials,
+contents and composition. They are not a geometry spec, and the views cannot be
+made to agree with each other.
 
-Two reasons. A scene that tries to satisfy a day shot and a night shot at once
-is pulled in two directions and matches neither. And a picture is a single
-moment: its light, its palette and its weather are one arrangement, and half
-of it cannot be borrowed.
+Measured on a generated set of 19 views of one room: 4 of 12 edits from the
+master painted a different room; small parts drifted between views (a shade's
+finish, a fireguard, the size of trophies). In the night view the two posts of
+the same screen disagree by 5,866 px under the one camera its own points imply,
+and one bay's two corners disagree by 410 px. A generated view is not a
+projection of one arrangement of objects, so redrawing does not reconcile the
+set; it buys new drift.
 
-If the output must show more than one look, tune the look the target photo
-shows, then make the others follow it. Do not average them.
+What the concept does fix, and must be honoured:
+
+- **One look.** Pick the moment, the palette, the weather and the light
+  direction the concept shows, and compose the scene for it. A scene that tries
+  to satisfy a day shot and a night shot at once matches neither. If the output
+  needs more than one look, tune the one the concept shows, then make the others
+  follow it; do not average them.
+- **Contents and composition.** What stands in the room, where the hero object
+  sits, and how each camera frames it come from the pictures, subject to the
+  space and clearance the product needs.
+- **The surface language.** The materials, colours, wear and mood are read from
+  the pictures and measured into the material standard.
+
+The match target is a set of images painted from renders of the real scene, one
+per camera. Those agree by construction because they start from one 3D scene.
+See "Build a target set, not one picture".
 
 ## Prove the picture can be reproduced
 
-A picture is usable only if some camera can reproduce it from the scene it
-describes. Test that before you accept the art, not after the models exist.
+A picture is usable as a *target* only if some camera can reproduce it from the
+scene it describes. Test that before you accept the art, not after the models
+exist. A generated concept usually fails; a photograph usually passes.
 
 - Choose landmarks whose geometry you know: the corners of the hero object,
   a doorway, the room's corners. Solve the camera and read the reprojection
@@ -111,7 +129,7 @@ failed is not a gate.
 | 2. Material and light | A material standard, a calibration chart, an approval board | Each material matches its concept crop under the scene's own light |
 | 3. Models | One engine-ready GLB per item, baked to the standard | Each model matches its crop in the target light and preset |
 | 4. Assembly | The scene placed against the reconstructed cameras | Every object lands within a short distance of its picture position |
-| 5. Light and post | Baked light, probe grid, post chain | Histogram, key-to-fill and glow match; fairness invariants hold |
+| 5. Light and post | Baked light with direction, probe grid, contact occlusion, post chain | Pool-to-shadow ratio, histogram, key-to-fill and glow match; fairness invariants hold |
 | 6. Verification | Canonical frames and their numbers | Metrics inside tolerance and a blind viewer cannot tell picture from render |
 
 ## Stage 0: specify from the picture
@@ -200,10 +218,66 @@ order and correct relative sizes matter as much as position.
 ## Stage 5: light and post
 
 Bake the light the fixtures actually throw into a light map and a probe grid.
-Set the post chain against the concept's measurements, not by taste: bloom so
+Set the post chain against the target's measurements, not by taste: bloom so
 that the same share of pixels glows as in the picture, occlusion so props sit
 on the floor, a grade that matches the palette, depth of field only where the
 player is not aiming.
+
+### How a realistic room is lit
+
+Published practice, and the faults it rules out. Study these before tuning,
+because a fill-lit room cannot be rescued by surface detail.
+
+1. **No ambient term carries the room.** Epic's lightmass guidance says it
+   directly: "Avoid ambient lighting!" because an ambient term "reduces
+   contrast" in indirectly lit areas. The target is "high contrast between the
+   directly lit areas and indirectly lit areas." A brightness shortfall is
+   fixed with the lamps and the exposure, not by raising the fill. A good scene
+   "should look flat and boring in the Unlit view mode": the light, not the
+   albedo, makes the picture.
+2. **Light from the fixtures the player can see.** Naughty Dog's rooms use a
+   baked GI baseline, then artists paint ambient and cloud shadows and place and
+   sculpt lights by hand to match the concepts; interiors block the sky and put
+   area lights outside the windows, while runtime lights carry the lamps. Every
+   pool needs a visible source, and a hero lamp must light the room around it,
+   not only the hero object.
+3. **Bake the map's direction.** A light map that stores colour only cannot be
+   bent by a normal map: all the fine relief disappears under the bake. Store a
+   direction per texel where the format allows it, and pass it to the material.
+   The cost is one extra texture the size of the radiance map.
+4. **Seat every prop.** Contact occlusion is what grounds a mesh: baked AO,
+   distance-field AO, vertex AO or a contact-shadow pass. Screen-space occlusion
+   sees only what the camera sees; a baked or vertex term survives every camera.
+   Unreal's own docs treat distance-field AO as the default remedy for floating
+   props.
+5. **One light regime per prop.** Every prop takes the room's baked light or the
+   probe grid, never neither, and never a shaded copy at a different density
+   from the surface it stands on. Mixed regimes read as pasted-on meshes.
+6. **Spend the map on what is seen.** Light-map resolution buys the shadow
+   detail; a 3.6 cm texel is a soft room. Aim for density on the surfaces the
+   camera meets, and give the fine relief normal maps with real amplitude.
+7. **Detail is what keeps a realistic surface from looking flat.** A realistic
+   interior reference used 1,024 px/m texel density, AO and roughness packed in
+   the maps, grunge to break tiling, varied roughness, and deliberately strong
+   practical bulbs. Grime, edge wear and varied roughness are part of the light
+   response, not decoration.
+8. **Grade last.** Bloom, occlusion, reflections, the LUT and the vignette set
+   the final palette and contrast. Match the target's black point, white point
+   and palette; do not lift the shadows to raise the mean.
+
+### What a flat render means
+
+A render that is flat is almost never short of polygons. Check these in order;
+each hides the ones after it.
+
+| Symptom | Usual cause | Fix and measure |
+| --- | --- | --- |
+| Walls read flat, relief invisible | Baked light without direction, or normal maps too weak | Write the map's direction and pass it; measure the wall's shading range |
+| Everything evenly lit, no pools | Ambient or a large fill carries the room | Cut the fill, raise the lamps, re-expose; measure the pool-to-shadow ratio |
+| The visible lamp does not look like the source | The hero lamp's cone is aimed only at the hero object | Widen it or add a soft light for the room around it |
+| Props look pasted on | No contact occlusion, shadows off, mixed light regimes | Bake or vertex AO at contact, shadows on, one regime per prop |
+| Surfaces look plasticky | Flat roughness, no grime, low texel density | Material standard: density, roughness variation, grime, normal amplitude |
+| Frame is bright but dull | Grade lifts the shadows; exposure raised to fix the mean | Return contrast: black point, split tone, matched palette |
 
 Keep the invariants the product needs - surfaces the user interacts with lit by
 one fixed rig, a glare band behind the balls, a bed that does not change with
@@ -224,7 +298,8 @@ things by guesswork is what costs the most time.
 4. **Indirect light and occlusion.** Check whether corners, undersides and
    joins darken the way the photo's do. Many engines need a baked light map, a
    probe grid or ambient occlusion for this, and many ship those effects off
-   until asked.
+   until asked. A baked map without direction leaves flat walls; a fill that
+   carries the room leaves no pools.
 5. **Material response.** Compare highlights, roughness and colour for each
    surface class, at the size the camera sees them.
 6. **Geometry and silhouette.** Compare edges, bevels and proportions. A
@@ -328,11 +403,21 @@ disagree more usefully than a single voice.
 
 ## When the concept is wrong
 
-Concept pictures are often generated, and they contradict themselves: two
-views lit from different sides, joins that cannot be built, a scale that does
-not close. The rule: the master view wins, and where the picture contradicts
-itself, regenerate the concept. Never bend the engine to a picture that cannot
-be built, and record the departure with its reason and its numbers.
+Generated concept pictures often contradict themselves: two views lit from
+different sides, joins that cannot be built, a scale that does not close, items
+that move between views. The rule is not to redraw until they agree; that does
+not converge.
+
+- The concept sets the mood, the palette, the contents and the composition. It
+  is not a geometry spec.
+- The match target is painted from a render of the scene, one per camera, so it
+  agrees with the scene by construction.
+- Never build a room to a drawn room that cannot hold the product; record the
+  departure with its reason and its numbers.
+- If you receive a photographed room that passes the camera fit, it can serve as
+  a target; a generated room usually cannot.
+- Record every deliberate departure in the plan, with the numbers that forced
+  it. A departure without a number is a guess.
 
 ## Credits
 

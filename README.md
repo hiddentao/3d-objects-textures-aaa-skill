@@ -48,6 +48,20 @@ agent or a person, tries to fail them against the concept. Only pictures
 that pass go to Tripo3D. In the project this skill comes from, eight models
 made this way each took one run.
 
+For a whole scene, such as a furnished room, the skill fixes the order that
+makes the result match its concept. The concept pictures set the mood, the
+palette, the contents and the composition, never the geometry: generated views
+are independent inventions that drift and disagree, and redrawing does not
+reconcile them. The match target is a set of images painted from renders of the
+real scene, one per camera. Light and materials are settled before any model,
+every model is judged in the target engine's light at the output distance, and
+the scene is verified against its targets with numbers and a blind comparison.
+
+Realism is treated as a lighting problem first: no ambient term carries the
+room, every pool has a visible fixture, the light map stores a direction so
+normal-mapped relief shades, every prop takes one light regime, and contact
+occlusion seats it. Surface detail and the grade come after the light.
+
 A scene concept, such as a furnished room, becomes an inventory of items,
 each in a tier the human confirms: interactive items and set dressing get
 their own pictures and runs, background items stay as pictures on cards or
@@ -72,7 +86,7 @@ The agent gets:
   ground contact, texture size and levels of detail); render previews;
   compare the finished model with the views; and bake a detailed model onto
   a game mesh;
-- the hand-off to a web engine, with null3d as a worked example;
+- the hand-off to a web engine, with one browser engine as a worked example;
 - tested Blender code for common repairs, and a table of when a paid Tripo3D
   step is worth it instead;
 - what to do for every CLI exit code;
@@ -121,6 +135,11 @@ The agent gets:
 17. **Settle materials and light before any model,** and verify a whole scene
     against its concept photos with measurements, not opinions. See
     [the pipeline](tripo3d-blender/references/pipeline.md).
+18. **A concept picture sets the mood, never the geometry,** and the match
+    target is painted from a render of the scene.
+19. **Realism is light first:** no ambient fill, a visible fixture for every
+    pool, a directional light map, contact occlusion and one light regime per
+    prop.
 
 ## Requirements
 
@@ -225,10 +244,11 @@ over 50 credits, any run on the more expensive P2 model, and any batch over
 
 ## How it is laid out
 
-`tripo3d-blender/SKILL.md` takes one model from setup to a finished GLB in
-322 lines. The seven files in `references/` cover setup, the spec and
-concept, scenes, input pictures, generation, Blender and errors, and the
-agent reads each one only when a task needs it.
+`tripo3d-blender/SKILL.md` takes one model from setup to a finished GLB, and a
+scene from its concept to a verified frame, in 345 lines. The eight files in
+`references/` cover setup, the concept, scenes, input pictures, generation,
+Blender, the scene pipeline and errors, and the agent reads each one only when
+a task needs it.
 `tools/` holds the five Blender scripts that the skill runs.
 
 Outside the skill directory, `tools/validate.mjs` checks the skill against the
