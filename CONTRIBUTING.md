@@ -16,6 +16,19 @@ skill, work from Wikipedia's
 which it is based on. A reference that reads like a sales page is a reference
 an agent will summarise back at you instead of following.
 
+## Write for any project
+
+The skill is used on games, products, films and one-off models by people you
+will never meet. Nothing in it may assume one project: no scene, asset layout,
+engine version, folder name or art direction.
+
+Before you commit, read each sentence you added and ask whether someone on a
+different project could follow it. If not, rewrite it or cut it. Project detail
+belongs in that project's own documents.
+
+A tool the skill recommends to every reader, such as the web engine it prefers,
+is a choice for all readers and belongs here.
+
 ## Run the validator
 
 ```bash

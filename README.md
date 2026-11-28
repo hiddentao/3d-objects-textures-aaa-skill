@@ -76,6 +76,8 @@ The agent gets:
 - tested Blender code for common repairs, and a table of when a paid Tripo3D
   step is worth it instead;
 - what to do for every CLI exit code;
+- rules written for any project: nothing here depends on one scene, engine or
+  art direction.
 - a pipeline for a whole scene or room, so the finished thing matches its
   concept pictures in the game: measure the picture and fit its camera, settle
   materials and light before any model, approve every model in the game's own
