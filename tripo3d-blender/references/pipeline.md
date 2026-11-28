@@ -183,6 +183,39 @@ strengths, the exposure, the tone curve, and the post chain: bloom, occlusion,
 reflections, grade, vignette, sharpening. Every effect in most engines is off
 until it is switched on.
 
+### What makes a surface read as real
+
+A surface reads as real when the light finds something to catch at every scale
+the camera resolves. The light pass makes relief visible; it cannot invent it.
+
+- **Density first.** A realistic interior breakdown measured in 2025 fixed
+  1,024 px/m at the closest play distance; AAA walls go higher. A 2048 map over
+  a 3 m tile is 683 px/m, and its smallest readable feature is about 1.5 cm.
+  Below the standard the answer is more texels, not a new material.
+- **Two scales of normal.** The base normal carries the forms and joints. A
+  second detail normal at a much smaller tile carries the pits, pebbles and
+  chipped arrises: 2048 over a 0.5 m tile is about 4,000 px/m, or a quarter of
+  a millimetre a texel. Darken the joints with cavity from the height map.
+  Where the engine reads normal maps only, never fake depth with bump,
+  displacement or parallax; depth that must be real is geometry.
+- **Lived-in layers.** Time leaves moisture or tide staining at a wall's base,
+  soot where heat or smoke reach, dust in joint lines, lichen in damp spots,
+  wear on the arrises, and a sheen where hands and feet pass. Each is a mask,
+  and the roughness varies with it so wet and dry answer the light differently.
+  A clean single-colour surface is a game surface.
+- **Colour from the target.** Measure each surface's mean hue, saturation and
+  value against the target picture, not by eye. A cool blue-grey stone where
+  the picture is warm brown-grey reads wrong under every light.
+- **Judge it in the light.** Detail is visible only where the light has a
+  direction. Give the bake a direction per texel where the format allows it, so
+  a normal map bends the baked light, and measure a wall crop's detail contrast
+  at play distance against the target's.
+- **Audit before changing.** Measure the current density per material, the
+  normal map's mean and high-percentile tilt, the height relief, the detail
+  contrast and the colour; then write what the concept shows that the build
+  does not, with where each shows in the picture. Change the item that buys
+  the most per megabyte.
+
 **Two things get built before any model:**
 
 1. **A calibration chart**, rendered in the engine: an 18% grey card, colour

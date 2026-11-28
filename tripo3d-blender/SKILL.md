@@ -42,6 +42,15 @@ surface detail and the grade come after. A fill-lit room cannot be rescued by
 more polygons. [pipeline](references/pipeline.md#how-a-realistic-room-is-lit)
 has the list and the failures it rules out.
 
+**Realism is also material detail at every scale the camera resolves.** Set
+texel density from the closest play distance (1,024 px/m is the published
+starting figure), carry a second high-frequency detail normal for pits and
+chipped edges with cavity in the joints, and mask in moisture, soot, dust,
+lichen and wear so roughness varies. Measure colour from the target. Audit
+before changing: density, normal tilt, detail contrast, colour.
+[pipeline](references/pipeline.md#what-makes-a-surface-read-as-real) has the
+standard.
+
 Tested on 2026-11-20 with `tripo-cli` 0.11.2, Blender 5.3.0 and Node 24 on
 macOS. The path from concept to finished model was tested on 2026-11-27 on
 Linux, with Blender 5.3.0, dry runs of `tripo-cli` 0.11.4, and one real H3.1
@@ -61,7 +70,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 426 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 459 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,
