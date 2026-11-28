@@ -44,6 +44,31 @@ describes. Test that before you accept the art, not after the models exist.
 Test it on one picture before drawing the rest of the set. Ten more pictures
 drawn to a contradiction is ten redraws.
 
+## Build a target set, not one picture
+
+One picture cannot serve every camera the project uses. When the output has
+more than one view, produce a target image for each view that matters, from a
+camera the engine can actually take.
+
+1. **Cameras first.** Choose the shots that will be judged, and make each one a
+   real camera in the project: the main view, the interaction or gameplay view,
+   a second angle, a detail view. An invented camera is a picture you cannot
+   match.
+2. **Make each target from a render.** Render the scene from that camera, then
+   have an image model repaint it, using the original concept as the mood,
+   palette and light reference and the render as the composition reference.
+   The repaint keeps the geometry the engine has and adds the finish the
+   picture has.
+3. **Prove each target.** Fit a camera to the repaint's known geometry. A
+   repaint that kept the geometry fits within a few pixels; one that invented
+   geometry is rejected. Store the camera with the image.
+4. **Keep one place across the set.** Same palette, same time of day, same
+   light logic. The shots must read as one place photographed from different
+   positions.
+
+The original concept stays the art direction even when it cannot be reproduced
+exactly. It is the reason the set looks like this place.
+
 ## The rule that this file exists for
 
 **A model approved in a studio is not approved.** Blender's default light, a
