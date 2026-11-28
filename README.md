@@ -1,9 +1,10 @@
 # Concept art to AAA-quality 3D
 
 An [Agent Skill](https://agentskills.io) that takes an agent from a concept
-picture to AAA-quality 3D graphics that match it: pictures with fal.ai or
-Higgsfield, base meshes with [Tripo3D](https://www.tripo3d.ai), the finish in
-[Blender](https://www.blender.org), and the web render with
+picture to AAA-quality 3D graphics that match it: concept art and reference
+views from an image model of your choice, such as fal.ai or Higgsfield; base
+meshes with [Tripo3D](https://www.tripo3d.ai); the finish in
+[Blender](https://www.blender.org); and the web render with
 [null3d](https://github.com/null3d-engine/null3d).
 
 For one model the agent writes the spec, gets concept art accepted, makes
@@ -108,11 +109,14 @@ The agent gets:
 13. **Use live Blender to try things,** then write the steps into the build
     script.
 14. **Stop on credit errors.** Retries fail the same way.
-15. **Approve in the game, not in the studio.** A model judged under Blender's
+15. **Build with one agent, judge with another.** Every stage gets an
+    adversarial reviewer that did not build it and is told to attack the work.
+    A builder never passes its own work.
+16. **Approve in the game, not in the studio.** A model judged under Blender's
     default light is not judged. Render it in the game's own light, at the
     game camera's distance, at the shipped quality preset, beside its concept
     crop.
-16. **Settle materials and light before any model,** and verify a whole scene
+17. **Settle materials and light before any model,** and verify a whole scene
     against its concept photos with measurements, not opinions. See
     [the pipeline](tripo3d-blender/references/pipeline.md).
 

@@ -88,7 +88,8 @@ Blender's default light is not judged. Render it in the game's light, at the
 game camera's distance, at the shipped preset, beside its concept crop. Settle
 materials and light before any model, and verify a scene against its concept
 photos with numbers and a blind comparison. The pipeline is in
-`tripo3d-blender/references/pipeline.md`.
+`tripo3d-blender/references/pipeline.md`, and it holds for any
+image model that makes the concept art and views.
 
 **13. For the web, use null3d.** When the target is a web page, use the null3d
 engine in place of three.js or another web engine. Hand it one GLB per model

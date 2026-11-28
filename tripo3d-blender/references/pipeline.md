@@ -169,14 +169,33 @@ Five small tools, built once per project and reused for every scene:
 They need an image library or the browser the project already ships to read
 pixels. Prefer the browser if the project has one: it costs no dependency.
 
-## Roles
+## Roles: builders and adversarial reviewers
 
-- Whoever builds a stage does not verify it.
-- The verifier does the blind check and states the numbers, not an impression.
-- One builder per group of items, each with its own scratchpad, so one stuck
-  item blocks nothing else.
-- Every accepted finding goes into the plan and the process; the review files
+- **One builder per group of items**, each with its own scratchpad and its own
+  credit limit, so one stuck item blocks nothing else.
+- **An adversarial reviewer agent for every stage.** It did not build the thing
+  it judges, it is not the same agent that passed the last review, and its job
+  is to find faults, not to agree.
+- **A builder never approves its own work.** A builder that says its stage is
+  done has reported, not passed.
+- **Brief the reviewer to attack.** Tell it what the work claims, where the
+  evidence is, and that its value is what it finds. Ask for a per-item verdict,
+  the file and line for every finding, and the fix. Do not tell it the answer
+  you expect.
+- **Findings go to a file outside the project's documents.** Accepted findings
+  are folded into the plan, the research or this process, and the review files
   are deleted.
+- **Grade findings, and act on the blockers before anything else.** In the first
+  run of this process the reviewer found four blockers the builders had passed:
+  a broken CI, asset links that only worked on the builder's machine, a flaky
+  test and a camera that could see through a wall. None were visible from
+  looking at the work; all were found by an agent told to break it.
+- **The blind check at the end is done by a reviewer too**, and it is the one
+  that decides whether the scene is finished.
+
+Two independent reviewers are better than one at the last gate: one judges the
+pictures against the concept, the other reads the code and the build. They
+disagree more usefully than a single voice.
 
 ## When the concept is wrong
 
