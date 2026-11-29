@@ -272,6 +272,29 @@ the camera resolves. The light pass makes relief visible; it cannot invent it.
   contrast and the colour; then write what the concept shows that the build
   does not, with where each shows in the picture. Change the item that buys
   the most per megabyte.
+- **Audit the file that ships, not the source that was built.** For every
+  item, name the file the registry or scene loads, its map sizes, the physical
+  size those maps cover and the density that results. A model directory holds
+  several resolutions; without distance switching the engine draws exactly the
+  file the scene names, so the scene must name the highest-detail build, and
+  any light-bake export must build from that same file. In the project this
+  skill comes from, seven props shipped at a quarter of their built density
+  and no new art was involved.
+- **Use the free levers before new art.** Normal-map scale and occlusion
+  strength are authored values, and their defaults are not neutral: a table
+  material carried a normal scale of 0.35, which cancelled the grain at the
+  closest camera. Check both on every item before rebuilding a map.
+- **A baked-light set is judged by the drawn frame.** Where the albedo carries
+  the room's light, its roughness and occlusion numbers are light terms, not
+  material values; only the rendered result can be trusted.
+- **Know the engine's texture ceiling before promising a density.** An
+  optimiser cap can silently halve the shipped density; state the shipped
+  density. For budget planning, a decoded map set is about 4 MB at 512, 17 MB
+  at 1024 and 67 MB at 2048, mips included.
+- **Close the audit in a table.** Item, shipping file, map size, density,
+  normal tilt, verdict (hold, short, weak or geometry), route and cost, ranked
+  by value per megabyte. Every "short" has a change; every "hold" is recorded
+  as accepted.
 
 **Two things get built before any model:**
 

@@ -47,7 +47,10 @@ texel density from the closest play distance (1,024 px/m is the published
 starting figure), carry a second high-frequency detail normal for pits and
 chipped edges with cavity in the joints, and mask in moisture, soot, dust,
 lichen and wear so roughness varies. Measure colour from the target. Audit
-before changing: density, normal tilt, detail contrast, colour.
+before changing: density, normal tilt, detail contrast, colour, and audit the
+file that ships rather than the source that was built; check the authored
+normal scale and occlusion strength before rebuilding a map; know the engine's
+texture ceiling and state the shipped density.
 [pipeline](references/pipeline.md#what-makes-a-surface-read-as-real) has the
 standard.
 
@@ -98,7 +101,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 569 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 592 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,
