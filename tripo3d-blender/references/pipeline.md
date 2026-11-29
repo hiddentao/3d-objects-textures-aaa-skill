@@ -282,6 +282,29 @@ The gate is an overlay: render, composite the concept at partial opacity, and
 measure every significant object's displacement in pixels. Correct occlusion
 order and correct relative sizes matter as much as position.
 
+### Front-to-back order and relative placement
+
+Placement is not only where an item is, but what stands in front of what. Work
+the order out from the pictures and hold it, because a wrong order hides the
+thing the picture shows.
+
+- **List the order for every wall and surface:** a picture flat on the wall, a
+  clock in front of it on a shelf, a bench against the skirting, a screen across
+  a doorway. The concept fixes the order; it is design, not a rendering
+  accident.
+- **Place relatives.** A mounted item's back sits on the wall it hangs on, a
+  frame is flush to its wall, a shelf stands clear by its brackets, and an item
+  on that shelf stands in front of the wall and the picture behind it. Check the
+  clearances in metres, and that nothing interpenetrates, z-fights or hides an
+  item the picture shows.
+- **Verify in depth from every judged camera.** Check each wall's mounted items
+  close up, not only in the main views: nothing that should show is hidden by
+  something that should be behind it, and the shadows fall in the right order,
+  since a shelf in front of a picture shadows it.
+- **Have an adversarial reviewer check it.** A reviewer who did not place the
+  items writes the order down from the pictures, then checks the build camera by
+  camera and fails any place where an item hides one the picture shows.
+
 ## Stage 5: light and post
 
 Bake the light the fixtures actually throw into a light map and a probe grid.
