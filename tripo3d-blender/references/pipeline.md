@@ -204,6 +204,16 @@ photograph or scan second.
   neutrally, at the highest resolution available, with its scale in frame and
   its licence recorded. Keep the source beside the maps, crop to the material
   and derive by the same steps.
+- **Start with the free scan libraries.** Since November 2026 the whole
+  Megascans library is free on Fab under the Fab Standard License: about 23,000
+  scanned surfaces and props, usable in any engine and in commercial work, with
+  base colour, normal, roughness, AO and a separate displacement map. Poly Haven
+  and ambientCG are CC0. Check a download's scan size and texel density before
+  judging it; a surface scanned over 2 to 4 m at 4,096 px/m carries the detail
+  most AAA props need, and its stone or slat sizes are real. The Fab licence
+  forbids reselling or redistributing the raw assets: keep them in the private
+  project, ship only derived maps, and record the licence. A download behind an
+  account is asked of the owner; never enter their credentials.
 - **Derive the maps by recorded steps, whatever the source.** Remove the light
   from the base colour, take the height, then derive the normal, occlusion and
   roughness by steps another person can repeat. A generated picture supplies
