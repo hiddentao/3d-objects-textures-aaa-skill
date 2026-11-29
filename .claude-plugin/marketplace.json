@@ -1,5 +1,5 @@
 {
-  "name": "tripo3d-blender-aaa-skill",
+  "name": "game-objects-textures-aaa-skill",
   "owner": {
     "name": "hiddentao",
     "url": "https://github.com/hiddentao"
@@ -15,8 +15,8 @@
         "name": "hiddentao",
         "url": "https://github.com/hiddentao"
       },
-      "homepage": "https://github.com/hiddentao/tripo3d-blender-aaa-skill",
-      "repository": "https://github.com/hiddentao/tripo3d-blender-aaa-skill",
+      "homepage": "https://github.com/hiddentao/game-objects-textures-aaa-skill",
+      "repository": "https://github.com/hiddentao/game-objects-textures-aaa-skill",
       "license": "MIT",
       "category": "development",
       "keywords": [

@@ -1,7 +1,7 @@
-# Concept art to AAA-quality 3D
+# Concept art to AAA-quality 3D objects, materials and scenes
 
 An [Agent Skill](https://agentskills.io) that takes an agent from a concept
-picture to AAA-quality 3D graphics that match it: concept art and reference
+picture to AAA-quality 3D game objects, textures and scenes that match it: concept art and reference
 views from an image model of your choice, such as fal.ai or Higgsfield; base
 meshes with [Tripo3D](https://www.tripo3d.ai); the finish in
 [Blender](https://www.blender.org); and the hand-off to whichever engine the
@@ -21,7 +21,7 @@ quality preset, objects are placed by camera fit, and the result is verified
 against the concept photos with numbers and a blind comparison.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Validate](https://github.com/hiddentao/tripo3d-blender-aaa-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hiddentao/tripo3d-blender-aaa-skill/actions/workflows/validate.yml)
+[![Validate](https://github.com/hiddentao/game-objects-textures-aaa-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hiddentao/game-objects-textures-aaa-skill/actions/workflows/validate.yml)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec%20compliant-7c3aed)](https://agentskills.io/specification)
 
 ## What this is
@@ -167,7 +167,7 @@ into the folder where your tool looks for skills. Do not rename the directory.
 The spec requires it to match the skill's name.
 
 ```bash
-git clone https://github.com/hiddentao/tripo3d-blender-aaa-skill.git
+git clone https://github.com/hiddentao/game-objects-textures-aaa-skill.git
 ```
 
 Then copy the skill directory to the right place:
@@ -184,13 +184,13 @@ For example, for Claude Code:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r tripo3d-blender-aaa-skill/tripo3d-blender ~/.claude/skills/
+cp -r game-objects-textures-aaa-skill/tripo3d-blender ~/.claude/skills/
 ```
 
 To get updates with `git pull`, use a symlink instead:
 
 ```bash
-ln -s "$PWD/tripo3d-blender-aaa-skill/tripo3d-blender" ~/.claude/skills/
+ln -s "$PWD/game-objects-textures-aaa-skill/tripo3d-blender" ~/.claude/skills/
 ```
 
 ### Claude Code plugin
@@ -198,8 +198,8 @@ ln -s "$PWD/tripo3d-blender-aaa-skill/tripo3d-blender" ~/.claude/skills/
 Run these two commands in a shell, or as slash commands in a session:
 
 ```bash
-claude plugin marketplace add hiddentao/tripo3d-blender-aaa-skill
-claude plugin install tripo3d-blender@tripo3d-blender-aaa-skill
+claude plugin marketplace add hiddentao/game-objects-textures-aaa-skill
+claude plugin install tripo3d-blender@game-objects-textures-aaa-skill
 ```
 
 ### claude.ai and the Claude desktop app
@@ -208,7 +208,7 @@ The chat apps install skills from a zip file that has the skill folder at its
 root:
 
 ```bash
-cd tripo3d-blender-aaa-skill
+cd game-objects-textures-aaa-skill
 zip -r tripo3d-blender.zip tripo3d-blender/
 ```
 
