@@ -183,6 +183,32 @@ strengths, the exposure, the tone curve, and the post chain: bloom, occlusion,
 reflections, grade, vignette, sharpening. Every effect in most engines is off
 until it is switched on.
 
+### Get a material reference, not a concept
+
+A concept picture is design: it settles what a surface should look like, at the
+wrong scale, with invented light and no albedo or roughness values. For a AAA
+surface, every material class gets a reference from the real world before its
+maps are made.
+
+- **One reference per class, from the real world.** Stone, timber, metal, rope,
+  cloth, leather, glass and paint: a photograph or scan of the real material,
+  lit evenly and neutrally, at the highest resolution available, with its scale
+  in frame (a ruler or a measured feature) and its licence recorded. Keep the
+  source beside the maps.
+- **Derive the maps by recorded steps.** Remove the light from the base colour,
+  take the height from a stereo pair or a scan, then derive the normal,
+  occlusion and roughness by steps another person can repeat. A generated
+  picture asked for "a stone wall" is another concept, not a reference.
+- **Match the real values, not a taste.** Albedo in linear light, the material's
+  real roughness range, and relief at the sizes the material has. Wet and dry
+  states and the wear the story implies are separate masks.
+- **Accept on a play-distance board:** a neutral-lit swatch and the material at
+  the closest play distance, in the scene's own light and post chain, judged by
+  someone who did not make it. Measure density, normal tilt, cavity and colour.
+- **If a reference moves the heights, redo the mesh before the bake.** A changed
+  height map can change displaced geometry and the light-map coordinates; that
+  work belongs before the bake.
+
 ### What makes a surface read as real
 
 A surface reads as real when the light finds something to catch at every scale
