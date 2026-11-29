@@ -68,6 +68,15 @@ behind it.
 [pipeline](references/pipeline.md#front-to-back-order-and-relative-placement)
 has the rules.
 
+**Keep every item out of the zones other things own.** Player bays, camera
+paths, the drop of a hanging fixture, door swings, fixture extents and judged
+sight lines each belong to something else. Write a placement table with a
+measured clearance per item to every reserved zone, assert it in a test over
+the scene data, check the drawn result, and re-walk the whole list after any
+rebuild or new prop.
+[pipeline](references/pipeline.md#reserve-the-zones-something-else-owns) has
+the zone list and the table.
+
 **Get a material reference, not a concept.** A concept picture is design; a AAA
 surface needs a reference of its own. Build the maps generated or procedural
 first, judge them at play distance, and only when that falls short source a
@@ -101,7 +110,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 592 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 624 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,

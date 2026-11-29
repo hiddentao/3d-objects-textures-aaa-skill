@@ -351,6 +351,38 @@ thing the picture shows.
   items writes the order down from the pictures, then checks the build camera by
   camera and fails any place where an item hides one the picture shows.
 
+### Reserve the zones something else owns
+
+Some space in a scene is not yours to fill. It belongs to a player, a camera, a
+door or a fixture, and an item placed in it is misplaced even when one frame
+looks fine. A rope coil that hangs inside a player's trophy bay, a prop under a
+camera path or a crate inside a door swing all pass their own renders and still
+break the scene.
+
+List the reserved zones before placing anything:
+
+- Each player-owned bay, from the floor to the head of its joinery and across
+  the whole surround, not only the piece's envelope. A hook above the clear
+  height still blocks the picture.
+- Every camera's path and the drop of any hanging fixture, walked from each
+  camera stop.
+- Door swings and the clear floor at each door.
+- Each light fixture's own extent and the cone it casts.
+- The sight line from each judged camera to the subject it judges.
+
+Then keep a placement table, one row per item: its home spot in the scene's own
+coordinates, the spot the picture puts it at, its clearances to its neighbours
+and to every reserved zone, and the camera that judges it. The builder writes
+the table; a reviewer who placed nothing re-derives it from the pictures and
+compares. A row with no measured clearance fails.
+
+Assert the reservations in a test over the scene data: no item's anchor lies
+inside a reserved zone, at any height, and each zone has its own test. Check the
+drawn result in the browser too. Then walk the whole item list against the table
+in one pass, nearest first, and walk it again after any rebuild, new prop or
+change of a bay, camera or light. Misplacement returns with the next placement,
+not with the item that failed before.
+
 ## Stage 5: light and post
 
 Bake the light the fixtures actually throw into a light map and a probe grid.
