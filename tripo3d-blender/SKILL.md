@@ -57,6 +57,14 @@ only the mean brightness; audit every shadow in the target against the render.
 [pipeline](references/pipeline.md#light-is-read-by-its-edges-not-only-by-its-brightness)
 has the list.
 
+**Place by front-to-back order, not just position.** Work out what stands in
+front of what from the pictures, list it per wall, place the relatives and check
+the order in depth from every judged camera. A reviewer who did not place them
+writes the order down and fails any item hidden by something that should be
+behind it.
+[pipeline](references/pipeline.md#front-to-back-order-and-relative-placement)
+has the rules.
+
 **Get a material reference, not a concept.** A concept picture is design; a AAA
 surface needs a real photograph or scan of its material, neutral-lit and at its
 scale, with the maps derived by recorded steps and accepted on a play-distance
@@ -86,7 +94,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 523 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 546 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,
