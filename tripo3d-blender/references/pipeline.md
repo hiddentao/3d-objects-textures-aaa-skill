@@ -298,6 +298,36 @@ because a fill-lit room cannot be rescued by surface detail.
    the final palette and contrast. Match the target's black point, white point
    and palette; do not lift the shadows to raise the mean.
 
+### Light is read by its edges, not only by its brightness
+
+A room reads as lit when four things are right together. Brightness numbers
+catch the large shapes; these catch the rest.
+
+- **Points of brightness.** Every bright patch has a fixture or a reflection of
+  one: a lamp core, a lit niche, a fire, a specular on a rail or a glass. A
+  bright patch with nothing to explain it is a fault, and a visible fixture
+  that throws nothing is the same fault the other way.
+- **Points of contact.** Where two surfaces meet, shadow gathers: feet, legs,
+  wall bases, a bench against the skirting. Every prop is seated, and the
+  floor beneath it darkens toward the contact. A prop that floats reads as
+  pasted on however good its material is.
+- **Shadows.** Each fixture throws the shape that its size, height and cone
+  imply, with the target's direction, length and softness. The hero object
+  casts across the floor, the shades cut their own beam, windows and doors
+  throw light patches, and a shadow that climbs a wall means the light sits
+  below its subject. Contact and cast shadows are separate jobs: check both.
+- **Reflections.** Gloss is where the room shows itself: the floor's sheen, the
+  rail's highlight, brass, glass, wet patches. Match the kind of surface the
+  picture shows, and the surface reads. A glossy plane with no image in it
+  reads as plastic.
+
+**Audit the picture's shadows, not only its means.** For each judged camera,
+list every shadow, bright patch and reflection in the target picture, mark each
+one present, missing, misplaced or too soft in the render, name the cause (a
+lamp, a fixture, the bake, the occlusion or the geometry), and rank the fixes
+by what they buy. This list finds what a mean brightness hides, such as a wall
+that is dark because its light is weak, or a door whose hinge moved.
+
 ### What a flat render means
 
 A render that is flat is almost never short of polygons. Check these in order;

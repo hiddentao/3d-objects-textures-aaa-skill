@@ -51,6 +51,12 @@ before changing: density, normal tilt, detail contrast, colour.
 [pipeline](references/pipeline.md#what-makes-a-surface-read-as-real) has the
 standard.
 
+**A picture reads as lit by its edges.** Check points of brightness, points of
+contact, the cast shadows' direction and softness, and the reflections, not
+only the mean brightness; audit every shadow in the target against the render.
+[pipeline](references/pipeline.md#light-is-read-by-its-edges-not-only-by-its-brightness)
+has the list.
+
 Tested on 2026-11-20 with `tripo-cli` 0.11.2, Blender 5.3.0 and Node 24 on
 macOS. The path from concept to finished model was tested on 2026-11-27 on
 Linux, with Blender 5.3.0, dry runs of `tripo-cli` 0.11.4, and one real H3.1
@@ -70,7 +76,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 459 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 489 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,
