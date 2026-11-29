@@ -60,7 +60,21 @@ the scene is verified against its targets with numbers and a blind comparison.
 Realism is treated as a lighting problem first: no ambient term carries the
 room, every pool has a visible fixture, the light map stores a direction so
 normal-mapped relief shades, every prop takes one light regime, and contact
-occlusion seats it. Surface detail and the grade come after the light.
+occlusion seats it. The light is judged by its edges, not only its brightness:
+the points of light, the contact shadows, the cast shadows and the reflections
+are each audited against the target. Surface detail and the grade come after
+the light.
+
+Materials start generated or procedural, judged at play distance. Where that
+falls short, a free scan takes over: Megascans on Fab, free since November
+2026 under the Fab Standard License and searched with its Free pricing filter,
+or the CC0 Poly Haven and ambientCG libraries. The route is for every material
+class in a scene, not only walls, and the licence is recorded with the maps.
+
+Placement follows the pictures front to back. What stands in front of what is
+decided from the target, the relatives are placed, and a reviewer who did not
+place them writes the order down and fails any item hidden by something that
+should be behind it.
 
 A scene concept, such as a furnished room, becomes an inventory of items,
 each in a tier the human confirms: interactive items and set dressing get
@@ -95,8 +109,12 @@ The agent gets:
 - a pipeline for a whole scene or room, so the finished thing matches its
   concept pictures in the game: measure the picture and fit its camera, settle
   materials and light before any model, approve every model in the game's own
-  renderer at the game's preset, place objects by camera fit, then verify with
-  numbers and a blind comparison.
+  renderer at the game's preset, place objects by camera fit and front-to-back
+  order, then verify with numbers and a blind comparison;
+- a material reference pass: generated or procedural maps first, judged at
+  play distance, then a free scan from Fab or the CC0 libraries for any item
+  that falls short, with the source and licence recorded and the maps derived
+  by steps another person can rerun.
 
 ## The rules
 
@@ -139,7 +157,14 @@ The agent gets:
     target is painted from a render of the scene.
 19. **Realism is light first:** no ambient fill, a visible fixture for every
     pool, a directional light map, contact occlusion and one light regime per
-    prop.
+    prop. Judge the light by its edges: points of brightness, contact, cast
+    shadows and reflections, audited against the target.
+20. **Materials start generated or procedural,** judged at play distance. When
+    that falls short, use a free scan for any item: Megascans on Fab searched
+    with its Free filter, or the CC0 libraries. Record the licence, derive the
+    maps by recorded steps, and never enter the owner's credentials.
+21. **Place by front-to-back order,** and have a reviewer who did not place the
+    items check the order in depth from every judged camera.
 
 ## Requirements
 
@@ -245,7 +270,7 @@ over 50 credits, any run on the more expensive P2 model, and any batch over
 ## How it is laid out
 
 `3d-objects-textures-aaa/SKILL.md` takes one model from setup to a finished GLB, and a
-scene from its concept to a verified frame, in 345 lines. The eight files in
+scene from its concept to a verified frame, in 382 lines. The eight files in
 `references/` cover setup, the concept, scenes, input pictures, generation,
 Blender, the scene pipeline and errors, and the agent reads each one only when
 a task needs it.
