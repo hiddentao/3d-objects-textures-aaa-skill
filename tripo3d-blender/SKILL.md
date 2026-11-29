@@ -3,7 +3,7 @@ name: tripo3d-blender
 description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views; Tripo3D makes the base mesh; Blender does the finish; the engine draws it. Covers the spec, the concept review before credits, AAA settings and every Blender refinement: size, facing, repairs, baking to a game mesh, procedural materials, LODs and export. For a whole scene it fixes the order: the concept sets the mood, the match target is painted from a render, light and materials come before any model, and the result is verified with numbers and a blind comparison. Realism is a lighting problem first: no ambient fill, pools from visible fixtures, a directional light map, contact occlusion, one regime per prop. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
 license: MIT
 metadata:
-  repository: https://github.com/hiddentao/tripo3d-blender-aaa-skill
+  repository: https://github.com/hiddentao/game-objects-textures-aaa-skill
 ---
 
 # Tripo3D models, finished in Blender
