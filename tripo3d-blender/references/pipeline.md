@@ -186,36 +186,43 @@ until it is switched on.
 ### Get a material reference, not a concept
 
 A concept picture is design: it settles what a surface should look like, at the
-wrong scale, with invented light and no albedo or roughness values. For a AAA
-surface, every material class gets a reference from the real world before its
-maps are made.
+wrong scale, with invented light and no albedo or roughness values. A AAA
+surface needs a reference of its own that the maps can be derived from and
+measured against. The order is generated or procedural first, a real
+photograph or scan second.
 
-- **One reference per class, from the real world.** Stone, timber, metal, rope,
-  cloth, leather, glass and paint: a photograph or scan of the real material,
-  lit evenly and neutrally, at the highest resolution available, with its scale
-  in frame (a ruler or a measured feature) and its licence recorded. Keep the
-  source beside the maps.
-- **Derive the maps by recorded steps.** Remove the light from the base colour,
-  take the height from a stereo pair or a scan, then derive the normal,
-  occlusion and roughness by steps another person can repeat. A generated
-  picture asked for "a stone wall" is another concept, not a reference.
+- **Generated or procedural first.** Build every material class procedurally or
+  from a generated picture: stone, timber, metal, rope, cloth, leather, glass
+  and paint all start here. It is faster, repeatable and free of licence.
+- **Judge it at play distance.** Put the material in the scene's own light and
+  post chain on the play camera, beside the target, at the analysis size.
+  Compare relief at every scale the camera resolves, colour variation, joint
+  depth, wear and sheen. If it holds, it is finished.
+- **Go to the web only when that falls short.** A material that cannot reach
+  the standard generated or procedural gets a real photograph or scan: a CC0 or
+  commercially licensed source, or the owner's own pictures, lit evenly and
+  neutrally, at the highest resolution available, with its scale in frame and
+  its licence recorded. Keep the source beside the maps, crop to the material
+  and derive by the same steps.
+- **Derive the maps by recorded steps, whatever the source.** Remove the light
+  from the base colour, take the height, then derive the normal, occlusion and
+  roughness by steps another person can repeat. A generated picture supplies
+  look, not measured height or albedo; it is a starting point, not a value to
+  copy.
 - **Match the real values, not a taste.** Albedo in linear light, the material's
   real roughness range, and relief at the sizes the material has. Wet and dry
   states and the wear the story implies are separate masks.
 - **Accept on a play-distance board:** a neutral-lit swatch and the material at
   the closest play distance, in the scene's own light and post chain, judged by
   someone who did not make it. Measure density, normal tilt, cavity and colour.
-- **Source it from the web when the generator falls short.** If generated or
-  procedural material cannot reach the standard, find a real photograph or
-  scan: a CC0 or commercially licensed source, or the owner's own pictures.
-  Record the source and licence with the maps, crop to the material and derive
-  by the same steps.
 - **Ask the owner when the reference is doubtful.** If you cannot tell whether
-  an item's reference is good enough, ask; do not proceed on a guess, and do
+  an item's material is good enough, ask; do not proceed on a guess, and do
   not let a weak reference quietly set the material.
 - **If a reference moves the heights, redo the mesh before the bake.** A changed
   height map can change displaced geometry and the light-map coordinates; that
   work belongs before the bake.
+- **Say which route each class took, and why.** Generated, procedural or real,
+  the record names the source and the reason so the next person can repeat it.
 
 ### What makes a surface read as real
 

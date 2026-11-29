@@ -66,12 +66,12 @@ behind it.
 has the rules.
 
 **Get a material reference, not a concept.** A concept picture is design; a AAA
-surface needs a real photograph or scan of its material, neutral-lit and at its
-scale, with the maps derived by recorded steps and accepted on a play-distance
-board. When the generator or a procedural route falls short, source a licensed
-real photograph or scan from the web; when in doubt whether an item's reference
-is good enough, ask the owner. A generated picture asked for the material is
-another concept.
+surface needs a reference of its own. Build the maps generated or procedural
+first, judge them at play distance, and only when that falls short source a
+licensed real photograph or scan from the web, neutral-lit and at its scale;
+when in doubt whether an item's material is good enough, ask the owner. Derive
+the maps by recorded steps either way, and record which route each material
+took.
 [pipeline](references/pipeline.md#get-a-material-reference-not-a-concept) has
 the rules.
 
@@ -94,7 +94,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 546 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, judging a finished scene against its concept pictures, or setting up the measurement harness | 553 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,
