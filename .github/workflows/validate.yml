@@ -16,4 +16,4 @@ jobs:
       # Every command in the skill runs as written, so its claims are checked.
       - run: node tools/validate.mjs
       # The Blender scripts need Blender to run; CI checks that they parse.
-      - run: python3 -m py_compile tripo3d-blender/tools/*.py tools/selftest.py
+      - run: python3 -m py_compile 3d-objects-textures-aaa/tools/*.py tools/selftest.py
