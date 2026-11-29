@@ -21,7 +21,7 @@ quality preset, objects are placed by camera fit, and the result is verified
 against the concept photos with numbers and a blind comparison.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Validate](https://github.com/hiddentao/game-objects-textures-aaa-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hiddentao/game-objects-textures-aaa-skill/actions/workflows/validate.yml)
+[![Validate](https://github.com/hiddentao/3d-objects-textures-aaa-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hiddentao/3d-objects-textures-aaa-skill/actions/workflows/validate.yml)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec%20compliant-7c3aed)](https://agentskills.io/specification)
 
 ## What this is
@@ -134,7 +134,7 @@ The agent gets:
     crop.
 17. **Settle materials and light before any model,** and verify a whole scene
     against its concept photos with measurements, not opinions. See
-    [the pipeline](tripo3d-blender/references/pipeline.md).
+    [the pipeline](3d-objects-textures-aaa/references/pipeline.md).
 18. **A concept picture sets the mood, never the geometry,** and the match
     target is painted from a render of the scene.
 19. **Realism is light first:** no ambient fill, a visible fixture for every
@@ -162,12 +162,12 @@ the pictures and one H3.1 run, both through fal.ai.
 
 This skill follows the
 [Agent Skills specification](https://agentskills.io/specification), so you
-install it the same way in every tool: copy the `tripo3d-blender` directory
+install it the same way in every tool: copy the `3d-objects-textures-aaa` directory
 into the folder where your tool looks for skills. Do not rename the directory.
 The spec requires it to match the skill's name.
 
 ```bash
-git clone https://github.com/hiddentao/game-objects-textures-aaa-skill.git
+git clone https://github.com/hiddentao/3d-objects-textures-aaa-skill.git
 ```
 
 Then copy the skill directory to the right place:
@@ -184,13 +184,13 @@ For example, for Claude Code:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r game-objects-textures-aaa-skill/tripo3d-blender ~/.claude/skills/
+cp -r 3d-objects-textures-aaa-skill/3d-objects-textures-aaa ~/.claude/skills/
 ```
 
 To get updates with `git pull`, use a symlink instead:
 
 ```bash
-ln -s "$PWD/game-objects-textures-aaa-skill/tripo3d-blender" ~/.claude/skills/
+ln -s "$PWD/3d-objects-textures-aaa-skill/3d-objects-textures-aaa" ~/.claude/skills/
 ```
 
 ### Claude Code plugin
@@ -198,8 +198,8 @@ ln -s "$PWD/game-objects-textures-aaa-skill/tripo3d-blender" ~/.claude/skills/
 Run these two commands in a shell, or as slash commands in a session:
 
 ```bash
-claude plugin marketplace add hiddentao/game-objects-textures-aaa-skill
-claude plugin install tripo3d-blender@game-objects-textures-aaa-skill
+claude plugin marketplace add hiddentao/3d-objects-textures-aaa-skill
+claude plugin install 3d-objects-textures-aaa@3d-objects-textures-aaa-skill
 ```
 
 ### claude.ai and the Claude desktop app
@@ -208,8 +208,8 @@ The chat apps install skills from a zip file that has the skill folder at its
 root:
 
 ```bash
-cd game-objects-textures-aaa-skill
-zip -r tripo3d-blender.zip tripo3d-blender/
+cd 3d-objects-textures-aaa-skill
+zip -r 3d-objects-textures-aaa.zip 3d-objects-textures-aaa/
 ```
 
 Their sandbox has no Blender, so there the skill can help plan a model but not
@@ -220,8 +220,8 @@ finish one. Use it in a coding agent on your own machine to run the commands.
 Most tools without skills support read [AGENTS.md](https://agents.md). Copy
 [`AGENTS.md`](AGENTS.md) to your repo root. It has a short version of the
 rules. For the full detail, copy the skill directory into your repo as well,
-so your agent can open the [references](tripo3d-blender/references/) and run
-the [scripts](tripo3d-blender/tools/).
+so your agent can open the [references](3d-objects-textures-aaa/references/) and run
+the [scripts](3d-objects-textures-aaa/tools/).
 
 ## Using it
 
@@ -244,7 +244,7 @@ over 50 credits, any run on the more expensive P2 model, and any batch over
 
 ## How it is laid out
 
-`tripo3d-blender/SKILL.md` takes one model from setup to a finished GLB, and a
+`3d-objects-textures-aaa/SKILL.md` takes one model from setup to a finished GLB, and a
 scene from its concept to a verified frame, in 345 lines. The eight files in
 `references/` cover setup, the concept, scenes, input pictures, generation,
 Blender, the scene pipeline and errors, and the agent reads each one only when
