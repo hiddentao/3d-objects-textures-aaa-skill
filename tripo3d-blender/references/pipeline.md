@@ -205,6 +205,14 @@ maps are made.
 - **Accept on a play-distance board:** a neutral-lit swatch and the material at
   the closest play distance, in the scene's own light and post chain, judged by
   someone who did not make it. Measure density, normal tilt, cavity and colour.
+- **Source it from the web when the generator falls short.** If generated or
+  procedural material cannot reach the standard, find a real photograph or
+  scan: a CC0 or commercially licensed source, or the owner's own pictures.
+  Record the source and licence with the maps, crop to the material and derive
+  by the same steps.
+- **Ask the owner when the reference is doubtful.** If you cannot tell whether
+  an item's reference is good enough, ask; do not proceed on a guess, and do
+  not let a weak reference quietly set the material.
 - **If a reference moves the heights, redo the mesh before the bake.** A changed
   height map can change displaced geometry and the light-map coordinates; that
   work belongs before the bake.
