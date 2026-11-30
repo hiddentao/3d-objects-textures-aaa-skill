@@ -236,6 +236,12 @@ measured against. Pick the route by measured detail, not by habit.
   metal, rope, cloth, leather and paint. In 2026 the free Megascans library on
   Fab covers about 23,000 surfaces and props, and Poly Haven and ambientCG add
   CC0 sets.
+- **Choose the source in licence order.** CC0 first (Poly Haven, ambientCG)
+  for generic surfaces, because it carries no tracking or resale risk.
+  Megascans on Fab second, free and commercial-use friendly but forbidden to
+  redistribute raw. Substance 3D Assets third, usable only inside a larger
+  work and tied to a subscription. Bought kits last, for shape and modularity
+  that is cheap but rarely matches the material language without retexturing.
 - **Generated or procedural for what a scan cannot supply.** Use it for the
   unique forms of a place, for wear, grime, soot and tide masks over a scan, and
   for materials with no honest scan at the right scale.
@@ -392,6 +398,24 @@ as taste.
   room across shots are all checked before a change.
 - **Close with a blind test.** At least one artist must fail to tell the render
   from the reference before the look is called done.
+
+### The asset scorecard
+
+Each item is judged on shape before colour, because shape errors are harder to
+fix later. The pass and warn lines are chosen, not published; report which gate
+failed and why.
+
+| Gate | Metric | Pass | Warn | Fail |
+| --- | --- | --- | --- | --- |
+| Shape | Silhouette IoU against the orthographic reference | 0.95+ | 0.90 to 0.95 | below 0.90 |
+| Proportion | Primary dimension error | 2% or less | 2 to 5% | above 5% |
+| Parts | Missing or misplaced parts | none | one minor | any major |
+| Scale | Absolute size against the spec | within 1% | 1 to 3% | above 3% |
+| Density | Texel density at the closest play camera | within 10% | 10 to 20% | above 20% |
+| Colour | Mean dE00 on masked albedo | 3 or less | 3 to 5 | above 5 |
+| Roughness | Histogram overlap with the reference | 0.80+ | 0.60 to 0.80 | below 0.60 |
+| Render | SSIM at the play camera | 0.85+ | 0.75 to 0.85 | below 0.75 |
+| Blind | Two-alternative forced-choice preference for the target | 75%+ | 60 to 75% | below 60% |
 
 ## Stage 3: models
 
