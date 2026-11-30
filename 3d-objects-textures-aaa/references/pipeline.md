@@ -40,6 +40,43 @@ The match target is a set of images painted from renders of the real scene, one
 per camera. Those agree by construction because they start from one 3D scene.
 See "Build a target set, not one picture".
 
+## The concept is also the fidelity target
+
+Mood and palette are not the whole of a concept. The concept also shows how much
+there is: how many objects, how many lights, how much surface detail and how
+much contrast. A target painted from a thin render inherits the thinness, so a
+team that paints before it builds tunes itself to a flat standard and calls it
+done.
+
+Measure the gap, then close it in the scene. Measured on one project's doors
+concept, at 1600 px wide, the concept carried roughly ten times the distinct
+outdoor objects (about 50 against 5), twice the edge density (14.5% of pixels
+above a 5 L* step against 7.1%), 1.24 times the luminance spread (L* standard
+deviation 19.7 against 15.9) and 4.2 times the warm-light share (3.81% against
+0.91%). No repaint can add that without inventing geometry, and a repaint that
+does invent it fails the content check.
+
+The order is fixed:
+
+1. **Measure the concept's detail** for every judged view: objects by kind and
+   count, material classes, visible light sources, shadow and reflection
+   features, atmosphere, post features, and the detail numbers above.
+2. **Write a detail budget** per view and per item: texel density at the closest
+   camera, prop density, decal and grunge coverage, triangle budget, light and
+   shadow features. Give every line a lever and an owner.
+3. **Build to the budget** before any target is painted: scans and material
+   layers, geometry and bevels, props and decals, light fixtures and their
+   pools, atmosphere and post.
+4. **Pass the parity gate.** Draw the scene from the judged camera and measure
+   the same crops. It passes when every number sits in the concept's band and
+   the object inventory is complete. A shortfall is fixed in the scene, with the
+   lever named; it is never painted over.
+5. **Paint the target for finish only.** The repaint may change palette, light
+   and finish; it may not add an object, a light or a material the render does
+   not hold.
+
+A target painted before parity is a record of the shortfall, not a goal.
+
 ## Prove the picture can be reproduced
 
 A picture is usable as a *target* only if some camera can reproduce it from the
@@ -125,12 +162,14 @@ failed is not a gate.
 | Stage | What comes out | Gate |
 | --- | --- | --- |
 | 0. Specification | Camera poses and a measured look spec from the concept | Landmarks reproject within a few pixels |
+| 0b. Fidelity budget | The concept's object inventory and detail numbers, per judged view | A reviewer re-measures it from the pictures |
 | 1. References | One crop and a view sheet per item | Silhouette, proportion and colour match the crop |
 | 2. Material and light | A material standard, a calibration chart, an approval board | Each material matches its concept crop under the scene's own light |
 | 3. Models | One engine-ready GLB per item, baked to the standard | Each model matches its crop in the target light and preset |
 | 4. Assembly | The scene placed against the reconstructed cameras | Every object lands within a short distance of its picture position |
 | 5. Light and post | Baked light with direction, probe grid, contact occlusion, post chain | Pool-to-shadow ratio, histogram, key-to-fill and glow match; fairness invariants hold |
-| 6. Verification | Canonical frames and their numbers | Metrics inside tolerance and a blind viewer cannot tell picture from render |
+| 6a. Parity | The render measured against the concept's detail numbers | Edge share, luminance spread, warm-light share and inventory inside the concept's band |
+| 6b. Verification | Canonical targets and their numbers | Metrics inside tolerance and a blind viewer cannot tell picture from render |
 
 ## Stage 0: specify from the picture
 
@@ -188,12 +227,18 @@ until it is switched on.
 A concept picture is design: it settles what a surface should look like, at the
 wrong scale, with invented light and no albedo or roughness values. A AAA
 surface needs a reference of its own that the maps can be derived from and
-measured against. The order is generated or procedural first, a real
-photograph or scan second.
+measured against. Pick the route by measured detail, not by habit.
 
-- **Generated or procedural first.** Build every material class procedurally or
-  from a generated picture: stone, timber, metal, rope, cloth, leather, glass
-  and paint all start here. It is faster, repeatable and free of licence.
+- **Real scans first for photoreal surfaces.** A photoreal surface needs
+  photographed height, albedo and roughness at the density the camera resolves;
+  a generated picture invents all three. Take a licensed scanned set for every
+  material class that shows at play distance: stone, slate, timber, floor,
+  metal, rope, cloth, leather and paint. In 2026 the free Megascans library on
+  Fab covers about 23,000 surfaces and props, and Poly Haven and ambientCG add
+  CC0 sets.
+- **Generated or procedural for what a scan cannot supply.** Use it for the
+  unique forms of a place, for wear, grime, soot and tide masks over a scan, and
+  for materials with no honest scan at the right scale.
 - **Judge it at play distance.** Put the material in the scene's own light and
   post chain on the play camera, beside the target, at the analysis size.
   Compare relief at every scale the camera resolves, colour variation, joint
@@ -304,6 +349,49 @@ the camera resolves. The light pass makes relief visible; it cannot invent it.
    mid-tones and colours land on the picture.
 2. **An approval board**: every material class at play distance, in the scene's
    light and post chain. This board is the only place a material is judged.
+
+## The photoreal pass and fail lines
+
+A surface, a light and a frame pass when these hold. They come from the
+published breakdowns and the PBR and colour references; use them as gates, not
+as taste.
+
+| Check | Pass | Fail |
+| --- | --- | --- |
+| 18% grey patch | 43 to 52 IRE | outside 40 to 55 |
+| White cloth | 80 to 95 IRE | clipped below 80 |
+| Clipped highlights | under 0.5% of pixels, excluding practicals and sky | large flat white areas |
+| Albedo, non-metal | 30 to 240 sRGB | below 30 or above 240 |
+| Roughness | 0.05 to 0.95 with variance | one value across the material |
+| Colour chart | mean dE00 under 2, max under 5 | mean over 3 or max over 8 |
+| Contact | a dark band at every join | floating props, grey halo |
+| Scale | known objects within 5% of real size | a door, brick or plank visibly wrong |
+| Texel density | 512 px/m mid, 1,024 px/m hero, spread within 1.3x | blur or crunch beside a sharp asset |
+| Blind test | at least one artist misidentifies the render | all artists identify it at once |
+
+- **Three scales on every surface.** Macro colour variation, a mid-frequency
+  normal and roughness, and a micro detail normal with cavity in the joints.
+  Uniform roughness is the strongest "game" signal.
+- **The layered stack.** A tiling material, a trim sheet for repeated
+  structural detail, vertex blending to break tiling, decals for unique wear
+  and story, and parallax where the engine reads it. Pass: no repeat is visible
+  at 2 m or at 10 m.
+- **Contact before detail.** A dark, tight band at every join; a prop that
+  floats at 1 m is a fail whatever its texel count.
+- **Dress in clusters.** Work, storage, threshold, repair and story clusters;
+  40 to 80 decals per 100 m²; keep 40 to 60% of the main route clear. Measure
+  the result: silhouette events in the 0 to 5 m, 5 to 20 m and beyond 20 m
+  bands; a far band as busy as the near one reads as a diorama.
+- **One lens, one exposure, one grade.** Fixed focal length and exposure per
+  lighting state, practicals authored by Kelvin, and a restrained post chain:
+  bloom high and weak, grain 0.1 to 0.2, aberration 0.1 to 0.2 edge-weighted,
+  vignette 0.1 to 0.3. The effects are barely visible in a still.
+- **Audit with a patch average and its variance.** Delta E is for chart
+  patches and large flat colour, not textured surfaces; one number hides real
+  variation. Albedo, roughness variance, texel density, contact and the same
+  room across shots are all checked before a change.
+- **Close with a blind test.** At least one artist must fail to tell the render
+  from the reference before the look is called done.
 
 ## Stage 3: models
 

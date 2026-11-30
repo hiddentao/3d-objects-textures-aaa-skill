@@ -35,6 +35,17 @@ made to agree by redrawing. The match target is a set of images painted from
 renders of the real scene, one per camera, which agree by construction. Read the
 pictures for palette, contents and composition; measure the scene for size.
 
+**The concept is also the fidelity target.** A target painted from a render
+inherits the render's emptiness, so a project that paints first and builds later
+tunes itself to a flat standard. Measure the concept's object count, edge
+density, luminance spread, warm-light share and material detail; build the scene
+to those numbers; prove the render reaches them; only then paint the target, and
+let the paint finish the picture rather than invent content. A concept that
+carries ten times the objects and four times the warm lights of its render is
+the common case, and no repaint adds them honestly. The budget and the parity
+gate are in the pipeline reference's concept section
+([pipeline](references/pipeline.md)).
+
 **Realism is light first.** No ambient term carries the room; every pool has a
 visible fixture; the light map stores a direction so normal-mapped relief
 shades; every prop takes one light regime and is seated by contact occlusion;
@@ -78,16 +89,18 @@ rebuild or new prop.
 the zone list and the table.
 
 **Get a material reference, not a concept.** A concept picture is design; a AAA
-surface needs a reference of its own. Build the maps generated or procedural
-first, judge them at play distance, and only when that falls short source a
-licensed real photograph or scan, neutral-lit and at its scale: the free
-Megascans library on Fab (free since November 2026, commercial use, any engine)
-and the CC0 Poly Haven and ambientCG libraries come first. Search Fab with its
-Free pricing filter, and take the route for every material class: floor,
-joinery, cloth, metal and paint, not only walls. When in doubt whether an item's
-material is good enough, ask the owner. Derive the maps by recorded steps either
-way, record which route each material took, and never enter the owner's
-credentials for a download.
+surface needs a reference of its own. Choose the route by measured detail: a
+photoreal surface needs photographed height, albedo and roughness at the density
+the camera resolves, so real scans come first for stone, slate, timber, floor,
+metal, rope, cloth, leather and paint, and generated or procedural work supplies
+unique forms and the wear and grime layers. Judge every route at play distance
+in the scene's own light. Source from the free Megascans library on Fab (free
+since November 2026, commercial use, any engine) and the CC0 Poly Haven and
+ambientCG libraries; search Fab with its Free pricing filter and record the
+licence each listing shows. When in doubt whether an item's material is good
+enough, ask the owner. Derive the maps by recorded steps either way, record
+which route each material took, and never enter the owner's credentials for a
+download.
 [pipeline](references/pipeline.md#get-a-material-reference-not-a-concept) has
 the rules.
 
@@ -110,7 +123,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 624 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 712 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,

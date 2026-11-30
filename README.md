@@ -154,16 +154,24 @@ The agent gets:
     against its concept photos with measurements, not opinions. See
     [the pipeline](3d-objects-textures-aaa/references/pipeline.md).
 18. **A concept picture sets the mood, never the geometry,** and the match
-    target is painted from a render of the scene.
+    target is painted from a render of the scene. It also sets the fidelity
+    standard: measure the concept's object count, edge density, luminance
+    spread and warm-light share, and build the scene to them.
 19. **Realism is light first:** no ambient fill, a visible fixture for every
     pool, a directional light map, contact occlusion and one light regime per
     prop. Judge the light by its edges: points of brightness, contact, cast
     shadows and reflections, audited against the target.
-20. **Materials start generated or procedural,** judged at play distance. When
-    that falls short, use a free scan for any item: Megascans on Fab searched
-    with its Free filter, or the CC0 libraries. Record the licence, derive the
-    maps by recorded steps, and never enter the owner's credentials.
-21. **Place by front-to-back order,** and have a reviewer who did not place the
+20. **Choose a material's route by measured detail.** A photoreal surface needs
+    photographed height, albedo and roughness, so free scans come first for
+    every material class that shows at play distance: Megascans on Fab searched
+    with its Free filter, or the CC0 libraries. Generated and procedural work
+    supplies unique forms and wear layers. Record the licence, derive the maps
+    by recorded steps, and never enter the owner's credentials.
+21. **Pass the parity gate before painting a target.** Measure the render
+    against the concept's detail numbers on the same crops; fix the scene, not
+    the picture, when it falls short. A repaint may finish a frame but may not
+    add content it lacks.
+22. **Place by front-to-back order,** and have a reviewer who did not place the
     items check the order in depth from every judged camera.
 
 ## Requirements

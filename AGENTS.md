@@ -123,6 +123,19 @@ relief shades; every prop takes one light regime and is seated by contact
 occlusion. Surface detail and the grade come after the light. A fill-lit room
 cannot be rescued by more polygons.
 
+**14. The concept is also the fidelity target.** A target painted from a thin
+render inherits its thinness. Measure the concept's object count, edge density,
+luminance spread, warm-light share and material detail for every judged view;
+build the scene to those numbers; prove the render reaches them before painting
+any target; then let the repaint finish the picture and never invent content.
+
+**16. Choose a material's route by measured detail.** A photoreal surface needs
+photographed height, albedo and roughness at the density the camera resolves.
+Take a licensed scanned set first for every material class that shows at play
+distance, and use generated or procedural work for unique forms and for wear
+and grime layers. Judge every route at play distance in the scene's own light,
+and record which route each material took.
+
 ## Editing this skill itself
 
 This file is the rules, for your project. If you are changing the skill rather
