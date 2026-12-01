@@ -46,6 +46,14 @@ the common case, and no repaint adds them honestly. The budget and the parity
 gate are in the pipeline reference's concept section
 ([pipeline](references/pipeline.md)).
 
+**Confirm the measurable design with the author before building.** The
+dimensions and the relative ones (the space from the focal object to every
+wall), the doorway and window sizes, the object counts and places, the
+material classes and the light plan are decisions, not measurements to assume.
+Review them with the author as numbers and pictures, record the answers and
+every accepted departure from the concept, and revisit them in the parity loop.
+A wrong dimension means rebuilding the shell and rebaking its light.
+
 **Every judged view carries an itemised inventory.** A count of objects is not
 evidence: list every concept item as a row with its class, its place in the
 picture, the asset id that draws it or the word missing, and its apparent size.
@@ -163,7 +171,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 811 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 828 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,

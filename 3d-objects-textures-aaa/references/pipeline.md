@@ -77,7 +77,24 @@ The order is fixed:
 
 A target painted before parity is a record of the shortfall, not a goal.
 
-### The itemised inventory, and the loop that uses it
+### Confirm the design with the author before building
+
+The concept sets the mood; the design sets the numbers. Before a model is cut:
+
+- Confirm the room's inside size and the distance from the focal object to
+  every wall, and whether the focal object sits visually centred. These decide
+  the framing, the camera limits, the lighting and the cost of the bake.
+- Confirm which openings must stay and which may shrink from the concept.
+- Walk the concept's walls with the author: the object counts, the places and
+  what is by design absent.
+- Confirm the material classes and their routes, and the light plan: the
+  fixtures, the pools, the fill and where the scene must read dark.
+
+Record the answers and every accepted departure in the plan with its reason.
+Revisit the check in the parity loop when the render and the concept disagree;
+a design that drifts without a decision is the fault.
+
+## The itemised inventory, and the loop that uses it
 
 The concept's detail budget above is a list of kinds. The inventory is a list of
 *things*. Keep one table per judged view, beside that view's capture:
