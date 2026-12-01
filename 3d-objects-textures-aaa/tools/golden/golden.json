@@ -1,0 +1,529 @@
+{
+ "tool": "measure_frame",
+ "version": "2.1.0",
+ "formulas": "tone light texture edges warm regions, 3",
+ "workWidth": 1280,
+ "tolerance": "within 1%, or 0.01 where the value is under 1",
+ "pictures": [
+  {
+   "file": "grey.png",
+   "mode": "display",
+   "boxes": {},
+   "expected": {
+    "width": 1280,
+    "height": 720,
+    "tone": {
+     "p5": 49.637,
+     "p25": 49.637,
+     "p50": 49.637,
+     "p75": 49.637,
+     "p95": 49.637,
+     "meanL": 49.637,
+     "nearBlackPct": 0.0,
+     "nearWhitePct": 0.0,
+     "midBandL": 49.637
+    },
+    "light": {
+     "keyToMedian": 0.0,
+     "shadowDepth": 0.0,
+     "spread2": 0.0,
+     "spread5": 0.0
+    },
+    "texture": {
+     "sd": 0.0,
+     "robustSd": 0.0,
+     "maskedPct": 100.0
+    },
+    "edges": {
+     "over5Pct": 0.0
+    },
+    "warm": {
+     "lightSourcePct": 0.0,
+     "surfacePct": 0.0,
+     "lightSourceFrom": "colour thresholds"
+    },
+    "regions": {}
+   }
+  },
+  {
+   "file": "near-black.png",
+   "mode": "display",
+   "boxes": {},
+   "expected": {
+    "width": 1280,
+    "height": 720,
+    "tone": {
+     "p5": 6.3189,
+     "p25": 6.3189,
+     "p50": 6.3189,
+     "p75": 6.3189,
+     "p95": 6.3189,
+     "meanL": 6.3189,
+     "nearBlackPct": 100.0,
+     "nearWhitePct": 0.0,
+     "midBandL": 6.3189
+    },
+    "light": {
+     "keyToMedian": 0.0,
+     "shadowDepth": 0.0,
+     "spread2": 0.0,
+     "spread5": 0.0
+    },
+    "texture": {
+     "sd": null,
+     "robustSd": null,
+     "maskedPct": 0.0
+    },
+    "edges": {
+     "over5Pct": 0.0
+    },
+    "warm": {
+     "lightSourcePct": 0.0,
+     "surfacePct": 0.0,
+     "lightSourceFrom": "colour thresholds"
+    },
+    "regions": {}
+   }
+  },
+  {
+   "file": "even-texture.png",
+   "mode": "display",
+   "boxes": {},
+   "expected": {
+    "width": 1280,
+    "height": 720,
+    "tone": {
+     "p5": 42.3746,
+     "p25": 42.3746,
+     "p50": 49.9262,
+     "p75": 57.4778,
+     "p95": 57.4778,
+     "meanL": 49.9262,
+     "nearBlackPct": 0.0,
+     "nearWhitePct": 0.0,
+     "midBandL": 49.9262
+    },
+    "light": {
+     "keyToMedian": 0.0,
+     "shadowDepth": 0.0,
+     "spread2": 0.0,
+     "spread5": 0.0
+    },
+    "texture": {
+     "sd": 0.498,
+     "robustSd": 0.7383,
+     "maskedPct": 100.0
+    },
+    "edges": {
+     "over5Pct": 74.8911
+    },
+    "warm": {
+     "lightSourcePct": 0.0,
+     "surfacePct": 0.0,
+     "lightSourceFrom": "colour thresholds"
+    },
+    "regions": {}
+   }
+  },
+  {
+   "file": "pool.png",
+   "mode": "display",
+   "boxes": {
+    "focal-object": [
+     0.35,
+     0.65,
+     0.35,
+     0.65
+    ],
+    "focal-surface": [
+     0.45,
+     0.55,
+     0.45,
+     0.55
+    ]
+   },
+   "expected": {
+    "width": 1280,
+    "height": 720,
+    "tone": {
+     "p5": 8.757,
+     "p25": 9.2632,
+     "p50": 10.2682,
+     "p75": 16.1144,
+     "p95": 42.3746,
+     "meanL": 15.319,
+     "nearBlackPct": 47.8971,
+     "nearWhitePct": 0.0,
+     "midBandL": 11.2636
+    },
+    "light": {
+     "keyToMedian": 3.4413,
+     "shadowDepth": 0.2671,
+     "spread2": 2.7652,
+     "spread5": 2.8923
+    },
+    "texture": {
+     "sd": 0.0389,
+     "robustSd": 0.031,
+     "maskedPct": 53.3869
+    },
+    "edges": {
+     "over5Pct": 0.0
+    },
+    "warm": {
+     "lightSourcePct": 0.0,
+     "surfacePct": 0.0,
+     "lightSourceFrom": "colour thresholds"
+    },
+    "regions": {
+     "focal-object": {
+      "medianL": 43.6001,
+      "medianC": 0.006,
+      "hue": 296.8129,
+      "stopsToFrame": 3.546,
+      "stopsToFocalSurface": -1.0836,
+      "sharePct": 9.0
+     },
+     "focal-surface": {
+      "medianL": 60.5551,
+      "medianC": 0.0077,
+      "hue": 296.8129,
+      "stopsToFrame": 4.6295,
+      "stopsToFocalSurface": 0.0,
+      "sharePct": 1.0
+     }
+    }
+   }
+  },
+  {
+   "file": "pool-texture.png",
+   "mode": "display",
+   "boxes": {
+    "focal-object": [
+     0.35,
+     0.65,
+     0.35,
+     0.65
+    ],
+    "focal-surface": [
+     0.45,
+     0.55,
+     0.45,
+     0.55
+    ]
+   },
+   "expected": {
+    "width": 1280,
+    "height": 720,
+    "tone": {
+     "p5": 6.3189,
+     "p25": 7.2473,
+     "p50": 12.25,
+     "p75": 16.5891,
+     "p95": 42.7838,
+     "meanL": 15.5643,
+     "nearBlackPct": 33.8844,
+     "nearWhitePct": 0.0,
+     "midBandL": 12.74
+    },
+    "light": {
+     "keyToMedian": 3.4414,
+     "shadowDepth": 0.2124,
+     "spread2": 2.7236,
+     "spread5": 2.8701
+    },
+    "texture": {
+     "sd": 0.5019,
+     "robustSd": 0.4491,
+     "maskedPct": 60.7601
+    },
+    "edges": {
+     "over5Pct": 13.3125
+    },
+    "warm": {
+     "lightSourcePct": 0.0,
+     "surfacePct": 0.0,
+     "lightSourceFrom": "colour thresholds"
+    },
+    "regions": {
+     "focal-object": {
+      "medianL": 42.3746,
+      "medianC": 0.0059,
+      "hue": 296.8129,
+      "stopsToFrame": 3.1413,
+      "stopsToFocalSurface": -1.0736,
+      "sharePct": 9.0
+     },
+     "focal-surface": {
+      "medianL": 58.6106,
+      "medianC": 0.0075,
+      "hue": 296.8129,
+      "stopsToFrame": 4.2149,
+      "stopsToFocalSurface": 0.0,
+      "sharePct": 1.0
+     }
+    }
+   }
+  },
+  {
+   "file": "pool-1920.png",
+   "mode": "display",
+   "boxes": {
+    "focal-object": [
+     0.35,
+     0.65,
+     0.35,
+     0.65
+    ],
+    "focal-surface": [
+     0.45,
+     0.55,
+     0.45,
+     0.55
+    ]
+   },
+   "expected": {
+    "width": 1920,
+    "height": 1080,
+    "tone": {
+     "p5": 8.757,
+     "p25": 9.2632,
+     "p50": 10.2682,
+     "p75": 16.1144,
+     "p95": 42.3746,
+     "meanL": 15.3188,
+     "nearBlackPct": 47.8919,
+     "nearWhitePct": 0.0,
+     "midBandL": 11.2636
+    },
+    "light": {
+     "keyToMedian": 3.4405,
+     "shadowDepth": 0.2672,
+     "spread2": 2.7651,
+     "spread5": 2.8922
+    },
+    "texture": {
+     "sd": 0.0389,
+     "robustSd": 0.0311,
+     "maskedPct": 53.39
+    },
+    "edges": {
+     "over5Pct": 0.0
+    },
+    "warm": {
+     "lightSourcePct": 0.0,
+     "surfacePct": 0.0,
+     "lightSourceFrom": "colour thresholds"
+    },
+    "regions": {
+     "focal-object": {
+      "medianL": 43.6001,
+      "medianC": 0.006,
+      "hue": 296.8129,
+      "stopsToFrame": 3.546,
+      "stopsToFocalSurface": -1.0836,
+      "sharePct": 9.0
+     },
+     "focal-surface": {
+      "medianL": 60.5551,
+      "medianC": 0.0077,
+      "hue": 296.8129,
+      "stopsToFrame": 4.6295,
+      "stopsToFocalSurface": 0.0,
+      "sharePct": 1.0
+     }
+    }
+   }
+  },
+  {
+   "file": "lamp.png",
+   "mode": "display",
+   "boxes": {},
+   "expected": {
+    "width": 1280,
+    "height": 720,
+    "tone": {
+     "p5": 81.1954,
+     "p25": 81.1954,
+     "p50": 81.1954,
+     "p75": 81.1954,
+     "p95": 81.1954,
+     "meanL": 81.1954,
+     "nearBlackPct": 0.0,
+     "nearWhitePct": 0.0,
+     "midBandL": 81.1954
+    },
+    "light": {
+     "keyToMedian": 0.0,
+     "shadowDepth": 0.0,
+     "spread2": 0.0,
+     "spread5": 0.0
+    },
+    "texture": {
+     "sd": 0.0,
+     "robustSd": 0.0,
+     "maskedPct": 100.0
+    },
+    "edges": {
+     "over5Pct": 0.0
+    },
+    "warm": {
+     "lightSourcePct": 100.0,
+     "surfacePct": 0.0,
+     "lightSourceFrom": "colour thresholds"
+    },
+    "regions": {}
+   }
+  },
+  {
+   "file": "wood.png",
+   "mode": "display",
+   "boxes": {},
+   "expected": {
+    "width": 1280,
+    "height": 720,
+    "tone": {
+     "p5": 45.5578,
+     "p25": 45.5578,
+     "p50": 45.5578,
+     "p75": 45.5578,
+     "p95": 45.5578,
+     "meanL": 45.5578,
+     "nearBlackPct": 0.0,
+     "nearWhitePct": 0.0,
+     "midBandL": 45.5578
+    },
+    "light": {
+     "keyToMedian": 0.0,
+     "shadowDepth": 0.0,
+     "spread2": 0.0,
+     "spread5": 0.0
+    },
+    "texture": {
+     "sd": 0.0,
+     "robustSd": 0.0,
+     "maskedPct": 100.0
+    },
+    "edges": {
+     "over5Pct": 0.0
+    },
+    "warm": {
+     "lightSourcePct": 0.0,
+     "surfacePct": 100.0,
+     "lightSourceFrom": "colour thresholds"
+    },
+    "regions": {}
+   }
+  },
+  {
+   "file": "edges.png",
+   "mode": "display",
+   "boxes": {},
+   "expected": {
+    "width": 1280,
+    "height": 720,
+    "tone": {
+     "p5": 38.2418,
+     "p25": 38.2418,
+     "p50": 50.162,
+     "p75": 62.0822,
+     "p95": 62.0822,
+     "meanL": 50.162,
+     "nearBlackPct": 0.0,
+     "nearWhitePct": 0.0,
+     "midBandL": 50.162
+    },
+    "light": {
+     "keyToMedian": 0.0,
+     "shadowDepth": 0.0,
+     "spread2": 0.0,
+     "spread5": 0.0
+    },
+    "texture": {
+     "sd": 0.7884,
+     "robustSd": 1.1689,
+     "maskedPct": 100.0
+    },
+    "edges": {
+     "over5Pct": 43.505
+    },
+    "warm": {
+     "lightSourcePct": 0.0,
+     "surfacePct": 0.0,
+     "lightSourceFrom": "colour thresholds"
+    },
+    "regions": {}
+   }
+  },
+  {
+   "file": "two-stops.png",
+   "mode": "display",
+   "boxes": {
+    "focal-surface": [
+     0.1,
+     0.4,
+     0.2,
+     0.8
+    ],
+    "dark-half": [
+     0.6,
+     0.9,
+     0.2,
+     0.8
+    ]
+   },
+   "expected": {
+    "width": 1280,
+    "height": 720,
+    "tone": {
+     "p5": 25.3168,
+     "p25": 25.3168,
+     "p50": 37.4769,
+     "p75": 49.637,
+     "p95": 49.637,
+     "meanL": 37.4769,
+     "nearBlackPct": 0.0,
+     "nearWhitePct": 0.0,
+     "midBandL": 37.4769
+    },
+    "light": {
+     "keyToMedian": 0.6787,
+     "shadowDepth": 1.3246,
+     "spread2": 2.0033,
+     "spread5": 2.0033
+    },
+    "texture": {
+     "sd": 0.1564,
+     "robustSd": 0.0,
+     "maskedPct": 100.0
+    },
+    "edges": {
+     "over5Pct": 0.1565
+    },
+    "warm": {
+     "lightSourcePct": 0.0,
+     "surfacePct": 0.0,
+     "lightSourceFrom": "colour thresholds"
+    },
+    "regions": {
+     "focal-surface": {
+      "medianL": 49.637,
+      "medianC": 0.0066,
+      "hue": 296.8129,
+      "stopsToFrame": 0.6787,
+      "stopsToFocalSurface": 0.0,
+      "sharePct": 18.0
+     },
+     "dark-half": {
+      "medianL": 25.3168,
+      "medianC": 0.0042,
+      "hue": 296.8129,
+      "stopsToFrame": -1.3246,
+      "stopsToFocalSurface": -2.0033,
+      "sharePct": 18.0
+     }
+    }
+   }
+  }
+ ]
+}

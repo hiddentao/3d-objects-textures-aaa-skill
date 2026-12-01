@@ -4,9 +4,9 @@ Rules for making 3D models with Tripo3D and refining them in Blender, from a
 written spec to an engine-ready GLB.
 
 This file is for agents without Agent Skills support. If your tool supports
-skills, install the `tripo3d-blender/` directory instead. It has the full
-detail in eight reference files and five Blender scripts, and the agent reads
-each reference only when a task needs it.
+skills, install the `3d-objects-textures-aaa/` directory instead. It has the
+full detail in nine reference files and six Blender scripts, and the agent
+reads each reference only when a task needs it.
 
 ## The rules
 
@@ -85,17 +85,17 @@ of the budgeted triangles (`bake_maps.py`).
 
 **12. Approve in the game, not in the studio.** A model judged under
 Blender's default light is not judged. Render it in the game's light, at the
-game camera's distance, at the shipped preset, beside its concept crop. Settle
-materials and light before any model, and verify a scene against its concept
-photos with numbers and a blind comparison. The pipeline is in
-`tripo3d-blender/references/pipeline.md`, and it holds for any
-image model that makes the concept art and views.
+game camera's distance, at the shipped preset, beside its concept crop. A model
+that only passes under a neutral studio light is not approved, and a scene is
+finished only in the target engine, in its own light. The scene pipeline is in
+`3d-objects-textures-aaa/references/pipeline.md`, and it holds for any image
+model that makes the concept art and views.
 
 **13. For the web, hand the engine what it reads.** One GLB per model,
 compressed textures in the format the engine takes, levels of detail in a form
 it understands, and each file loaded once then instantiated. Importers differ
 between engines, so read the target engine's documentation. null3d is one
-worked example in `tripo3d-blender/references/blender.md`.
+worked example in `3d-objects-textures-aaa/references/blender.md`.
 
 **14. Live Blender is for trying things.** Sculpt and compare views in the
 open Blender, then write the same steps into the build script. A hand edit
@@ -105,61 +105,152 @@ cannot be repeated or reviewed.
 fail the same way. A timed-out run is still billed: resume it with
 `tripo task watch <task_id> --download` instead of running it again.
 
-**11. A concept picture sets the mood, never the geometry.** Generated views
+**16. Build a scene in seven stages, gating only the costly steps.** Mood art
+and cameras; the lit mock-up review; materials; models and dressing; a freeze
+and the production bake; parity; final targets and verification. Passes overlap
+where studios overlap them. A paid generation run, a production bake and a final
+target each wait until their inputs are signed, and the stage log records each
+signature.
+
+**17. A concept picture sets the mood, never the geometry.** Generated views
 are independent inventions: they move items, disagree with themselves, and
-cannot be made to agree by redrawing. The match target is a set of images
-painted from renders of the real scene, one per camera. Read the concept for
-palette, contents and composition; measure the scene for size. Prove a picture
-can be reproduced by a camera before trusting it as a target.
+cannot be made to agree by redrawing. Make a few mood and colour-key pictures,
+read them for palette, contents and composition, and count what they hold.
+The final target for each judged view is painted from the parity render, for
+finish only. A paintover of the lit mock-up is a light and colour key only:
+it adds no content, and content parity is still judged by the inventory.
 
-**12. A scene is finished in the target engine, in its own light.** Judge every
-model in the target engine's light at the output camera distance, never in a
-studio render. A model that only passes under a neutral studio light is not
-approved.
+**18. The lit mock-up review: the author signs one sheet, for layout and light,
+before any final picture, paid run or production bake.** For any scene with a
+shell, or with sizes or places the author has not confirmed at true size, build
+a mock-up that reads the one placement registry: the shell, every item as a
+proxy at its real size, place and facing, with its class's planned albedo and
+roughness as flat values and no textures, a human-height figure, the focal
+object and the zones other things own. Light it with the planned fixtures in
+physical units and their shadows, a preview bake, the reflection probes and a
+fixed exposure. Items absent by design are listed, not drawn. Render it from
+every judged camera and from above; the author checks the layout and the light
+together (pools and falloff, contact and cast shadows, reflections on glossy
+proxies, the view through each opening), and the agent changes it and renders
+again until the author signs one sheet: the dimension table, the light plan,
+the placement table, and each judged camera's lens and heading. The
+signed placement table is a file the placement test reads: no item more than 1
+cm or 1 degree from its row without the author's recorded decision, and no item
+the author ruled out present in the scene.
 
-**13. Realism is light first.** No ambient term carries the room; every pool
-has a visible fixture; the light map stores a direction so normal-mapped
-relief shades; every prop takes one light regime and is seated by contact
-occlusion. Surface detail and the grade come after the light. A fill-lit room
-cannot be rescued by more polygons.
+**19. Run the light pass on the lit mock-up.** First bake every surface at
+sRGB 128 to judge the light alone; a grey shader over a coloured bake keeps
+the coloured bounce. Then bake again at the planned albedos (the value pass),
+then a hue pass, all at one fixed exposure per lighting state set from the
+focal surface. Each measured region sits within 0.5 stop of the concept's on
+matched framing, and the activity's own lighting standard passes as an
+illuminance unit test.
 
-**14. The concept is also the fidelity target.** A target painted from a thin
-render inherits its thinness. Measure the concept's object count, edge density,
-luminance spread, warm-light share and material detail for every judged view;
-build the scene to those numbers; prove the render reaches them before painting
-any target; then let the repaint finish the picture and never invent content.
+**20. Realism is light first.** No constant, unoccluded ambient term carries
+the room; a fill needs a believable source and direction, and no specular when
+it is faint. Live and baked lights share one tested conversion from lumens and
+Kelvin, and the light-map strength stays at its physical value. Each area the
+light plan marks lit gets a source close enough for its planned gradient;
+areas marked dark get none. Bake the static shadows of wall objects at about
+0.75 cm a texel on the lit patches. Openings show the outside in the same units
+and exposure. Split a number into its sources before changing a light.
 
-**16. Choose a material's route by measured detail.** A photoreal surface needs
-photographed height, albedo and roughness at the density the camera resolves.
-Take a licensed scanned set first for every material class that shows at play
-distance, and use generated or procedural work for unique forms and for wear
-and grime layers. Judge every route at play distance in the scene's own light,
-and record which route each material took.
+**21. Every visible source glows from its real output.** A fixture's emissive
+luminance comes from its light's output and the fixed exposure. Shades are
+translucent, with a visible bulb where the concept shows one. Bloom is one
+small spread with no threshold, the same for every scene.
 
-**17. Every judged view carries an itemised inventory, and the comparison is a
-loop.** A count of objects is not evidence: list every concept item with its
-asset id or the word missing, its apparent size and its status, and fail the
-view while any row is missing or misplaced. Run the loop after every build
-without being asked: draw, inventory, measure, fix the largest player-facing
-gap, draw again, until nothing moves.
+**22. Choose one colour pipeline by test.** Pick the tone curve once with an
+unlit chart, keep the grade, the vignette and the bloom neutral during light
+work, and read light ratios on a linear capture with tone mapping and post
+off. Every light judgement names its capture mode.
 
+**23. Choose a material's route by its surface class.** Natural, irregular
+surfaces (stone, rock, ground, bark, rough timber, concrete, plaster) start from
+a calibrated scan. Patterned man-made layouts (tiles, brick bonds, board
+layouts, trims) are procedural, often with scanned material inside.
+Hard-surface props are painted from a shared base-material library. Wear, dirt
+and damp are procedural masks over scanned imperfection layers. A project may
+record its own order. Take albedo from a calibrated reference inside its class
+band, never from concept art or a repaint, and check it on a board under a
+neutral test light of known illuminance. Record each licence and route, and
+never enter the owner's credentials.
 
-**18. Remove what a rebuild replaced.** The asset library holds the build's
+**24. Judged cameras match the concept's framing.** Fit each concept to its
+judged camera and record the lens and the heading. Within 5 degrees of both, a
+whole-frame measure may block; otherwise only region-matched measures block.
+
+**25. Measure by one contract.** Every frame number has one definition, and a
+golden set of pictures with their expected values ships with the skill; any
+implementation must reproduce them within 1%. `measure_frame.py` is the
+reference implementation. A capture records the tool's version, its size and
+the build's hashes, and a stale or mis-sized capture is refused.
+
+**26. Every gate has a negative control and a threshold fixed in advance.**
+Each gate ships with a case that must fail, and its number is written down
+before the measurement with its source: primary, practitioner or synthesis. A
+re-baseline or a threshold change needs a recorded reason and the numbers.
+
+**27. Every judged view carries an itemised inventory, and the comparison is
+a loop.** A count of objects is not evidence: list every item with its asset id
+or the word missing, its apparent size and its status, and fail the view while
+any row is missing or misplaced. Run the loop after every build without being
+asked: draw, inventory, measure, fix the largest gap in the order framing,
+light, content, materials, post, and draw again until nothing moves.
+
+**28. Check every placed transform.** Position, yaw and pitch, size and
+scale, support and contact, neighbour gaps, front-to-back order and facing are
+recorded and verified from every judged camera; an item that is turned, scaled
+or offset wrongly counts as missing. A reviewer re-derives each transform from
+the signed table and fails what the numbers cannot reproduce.
+
+**29. Keep every item out of the zones others own.** Player bays, camera
+paths, the drop of a hanging fixture, door swings, fixture extents and judged
+sight lines belong to something else. Keep a placement table with a measured
+clearance per item to every reserved zone, and assert it in a test.
+
+**30. One command rebuilds the scene, and every rebuild is diffed.** Build
+from committed sources only. A structural diff of materials, meshes, triangles
+per named part, the texture cap and the bounds of named parts runs on every
+rebuild, and a loss the change does not name fails it.
+
+**31. Freeze before the production bake, and tie the bake to its sources.**
+Preview bakes are unlimited. Freeze the shell, the light-mapped props and the
+light geometry, then bake; the bake records the hashes of the geometry and of
+each light's position, cone, shadow flag and group. Each group's intensity and
+colour is a scale applied at load, so a change of strength is not a rebake.
+
+**32. Every scene reads its placements from one registry.** A bake, capture or
+collision scene reads every placement from the one registry, or an export of
+it, never coordinates of its own, and a test fails when any copy differs from
+the registry by more than 1 cm.
+
+**33. Fail loudly on missing baked data.** A scene that names a light map, a
+probe set or a material package and cannot load it or match its hashes stops
+with an error and never reports ready. It never falls back to another file.
+
+**34. Remove what a rebuild replaced.** The asset library holds the build's
 sources, its current output and the shipped files. Delete superseded levels,
 replaced maps, tuning backups and models no longer placed by any scene, in the
 same change; keep licence notes and audit the shipped manifest both ways.
 
-**19. Check every placed transform.** Position, yaw and pitch, size and
-scale, support and contact, neighbour gaps and facing are recorded and verified
-from every judged camera; an item that is turned, scaled or offset wrongly
-counts as missing. A reviewer re-derives each transform from the concept and
-the plan and fails what the numbers cannot reproduce.
+**35. For a browser, ship compressed, counted parts inside a budget.** Keep a
+small metadata file with binary payloads beside it, never base64 inside JSON.
+Repack the light-map atlas, store light maps as compressed HDR textures, set
+memory budgets per device class, and keep the longest silent gap of the
+loading screen to one second on every device.
 
-**20. Confirm the design's numbers with the author before building.**
-Dimensions and relative dimensions, openings, object counts and places,
-material routes and the light plan are confirmed in a short review, recorded
-with every accepted departure, and revisited in the parity loop. A wrong
-dimension costs a shell rebuild and a light rebake.
+**36. Build with one agent, judge with another.** Every stage gets an
+adversarial reviewer that did not build it and is told to attack the work. A
+builder never passes its own work, and the author signs each gated step.
+
+**37. Know the five changes that do not help.** More polygons or larger
+textures everywhere; repainting targets before parity or redrawing the
+concept; tuning the fill, the light-map strength, the exposure or the post
+sliders to hit a mean; chasing the concept's object count instead of dressing
+each wall from a written story and one anchor; and small blind tests or
+whole-frame scores across framings. The studio practice under each stage is
+in `3d-objects-textures-aaa/references/craft.md`.
 
 ## Editing this skill itself
 

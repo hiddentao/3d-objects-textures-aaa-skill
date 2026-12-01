@@ -12,6 +12,15 @@ its own materials. Group items only when the rules below allow it. And not
 every item needs a model at all: items that the player never comes near can
 stay as pictures in the background.
 
+Sections:
+
+- [Ask about the scene](#ask-about-the-scene)
+- [Sort the items into tiers](#sort-the-items-into-tiers)
+- [Choose how each item is made](#choose-how-each-item-is-made)
+- [Measure each item](#measure-each-item)
+- [Draw each item on its own](#draw-each-item-on-its-own)
+- [Put the scene back together](#put-the-scene-back-together)
+
 ## Ask about the scene
 
 Not every item in a scene needs a model. The player cares about what they
@@ -179,6 +188,12 @@ Rules for this step:
 
 ## Put the scene back together
 
+A scene judged against its concept follows the stage order in
+[pipeline](pipeline.md#the-order-of-work): the lit mock-up review comes first,
+with the shell and every item as a proxy at true size under the planned light,
+signed by the author before any item is modelled. The steps below are Stage 3
+of that order.
+
 1. Finish each item with `finish_model.py`, at the height from the
    inventory and with its front to -y.
 2. Build the shell in Blender: walls, floor and beams as simple meshes at
@@ -188,8 +203,8 @@ Rules for this step:
    never by hand, so that the scene rebuilds from the raw files. Place a
    repeated item as linked copies that share one mesh: `obj.copy()` without
    copying `obj.data`.
-4. Render the scene from a camera placed to match the concept, and give the
-   render and the concept side by side to the reviewer.
+4. Render the scene from each judged camera, and give the render and that
+   view's concept side by side to the reviewer.
 
 For a web scene, keep each item as its own GLB and load each file once, then
 place copies (see [blender](blender.md#for-the-web)). A typical browser engine

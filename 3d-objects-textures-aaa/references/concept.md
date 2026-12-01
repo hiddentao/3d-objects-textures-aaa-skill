@@ -6,6 +6,12 @@ Every later step is checked against these two. A model that must match a
 whole scene, such as a furnished room, starts here too and then goes on to
 [scenes](scenes.md).
 
+Sections:
+
+- [The spec](#the-spec)
+- [Quality tiers](#quality-tiers)
+- [Concept art](#concept-art)
+
 ## The spec
 
 Write the spec before any picture exists, and keep it in the project as

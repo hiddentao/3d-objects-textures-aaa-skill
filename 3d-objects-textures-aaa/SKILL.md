@@ -1,6 +1,6 @@
 ---
 name: 3d-objects-textures-aaa
-description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views; Tripo3D makes the base mesh; Blender does the finish; the engine draws it. Covers the spec, the concept review before credits, AAA settings and every Blender refinement: size, facing, repairs, baking to a game mesh, procedural materials, LODs and export. For a whole scene it fixes the order: the concept sets the mood, the match target is painted from a render, light and materials come before any model, and the result is verified with numbers and a blind comparison. Realism is a lighting problem first: no ambient fill, pools from visible fixtures, a directional light map, contact occlusion, one regime per prop. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
+description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views; Tripo3D makes the base mesh; Blender does the finish; the engine draws it. Covers the spec, the concept review before credits, AAA settings and every Blender refinement: size, facing, repairs, baking to a game mesh, procedural materials, LODs and export. For a whole scene it fixes the order: mood art, a true-size mock-up lit by its planned fixtures and signed by the author, then materials, models, a frozen bake, parity on matched framing and final targets. Realism is light first: no constant ambient term, sources the light plan places, a fixed exposure, glowing fixtures, one regime per prop. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
 license: MIT
 metadata:
   repository: https://github.com/hiddentao/3d-objects-textures-aaa-skill
@@ -21,136 +21,120 @@ The path has seven steps: what the human does first, setup, the spec, the
 concept art, the reference views, the run, and the Blender finish.
 
 **A model, or a whole room, is not finished because it passed a review in
-Blender.** A scene is finished when a frame from the target engine stands
-beside its concept photo and matches it, measured. Materials and light are
-settled before any model is built, every model is judged in the target light at
-the output camera distance, and nothing is approved in a studio.
-Every stage is built by one agent and judged by an adversarial reviewer agent
-that did not build it, and a builder never passes its own work.
-[pipeline](references/pipeline.md) gives the stages, the gates and the numbers.
+Blender.** A scene is finished when a frame from the target engine matches its
+concept on matched framing, measured, and its final targets are signed. Every
+stage is built by one agent and judged by an adversarial reviewer agent that
+did not build it, and a builder never passes its own work.
 
-**The concept pictures set the mood, never the geometry.** Generated views are
-independent inventions: they move items, disagree with themselves and cannot be
-made to agree by redrawing. The match target is a set of images painted from
-renders of the real scene, one per camera, which agree by construction. Read the
-pictures for palette, contents and composition; measure the scene for size.
+**A scene is made in seven stages.** Passes overlap where studios overlap them,
+and only three steps wait for the author's signature, because only they are
+costly to undo: a paid generation run, a production bake and a final target.
 
-**The concept is also the fidelity target.** A target painted from a render
-inherits the render's emptiness, so a project that paints first and builds later
-tunes itself to a flat standard. Measure the concept's object count, edge
-density, luminance spread, warm-light share and material detail; build the scene
-to those numbers; prove the render reaches them; only then paint the target, and
-let the paint finish the picture rather than invent content. A concept that
-carries ten times the objects and four times the warm lights of its render is
-the common case, and no repaint adds them honestly. The budget and the parity
-gate are in the pipeline reference's concept section
-([pipeline](references/pipeline.md)).
+0. **Mood art and cameras.** A few mood and colour-key pictures, never
+   geometry. Fit each concept to a real judged camera and record its lens and
+   heading.
+1. **The lit mock-up review.** For any scene with a shell, or with items whose
+   sizes or places the author has not confirmed at true size, a true-size
+   mock-up from the one placement registry: every item as a proxy at its real
+   size, place and facing, with its class's planned albedo and roughness as
+   flat values and no textures; a human-height figure; the reserved zones; and
+   the planned fixtures in lumens and Kelvin with their shadows, a preview
+   bake, the reflection probes and one fixed exposure. The light pass runs on
+   it: all surfaces at sRGB 128 to judge the light alone, then the planned
+   albedos, then a hue pass. A paintover of it is a light and colour key only.
+   The author reviews layout and light together, from every judged camera and
+   from above, and signs one sheet: the dimension table, the light plan, the
+   placement table and each camera's lens and heading. No final picture, paid
+   run or production bake comes before that signature.
+2. **Materials.** The route by surface class, albedo from a calibrated
+   reference inside its class band, and a calibration board under a neutral
+   test light.
+3. **Models and dressing.** Each model judged in the scene's light at play
+   distance; every item placed by the signed table, checked and inventoried;
+   the scene rebuilt by one command, with every rebuild diffed.
+4. **Freeze and production bake.** Freeze the shell, the light-mapped props
+   and the light geometry, then bake. Every bake or capture scene reads its
+   placements from the one registry, the bake records the hashes of its
+   sources, and the scene refuses to draw a missing or mismatched bake.
+5. **Parity.** Measure the render against the concept on matched framing, and
+   fix the gaps in the scene, never in a picture.
+6. **Final targets and verification.** Paint each target from the parity
+   render for finish only, have the author sign it, and store the frames and
+   numbers.
 
-**Confirm the measurable design with the author before building.** The
-dimensions and the relative ones (the space from the focal object to every
-wall), the doorway and window sizes, the object counts and places, the
-material classes and the light plan are decisions, not measurements to assume.
-Review them with the author as numbers and pictures, record the answers and
-every accepted departure from the concept, and revisit them in the parity loop.
-A wrong dimension means rebuilding the shell and rebaking its light.
+[craft](references/craft.md) holds the studio practice under each stage, and
+[pipeline](references/pipeline.md#the-order-of-work) gives each stage's
+output, gate and numbers, and one table of thresholds with the source of each.
 
-**Every judged view carries an itemised inventory.** A count of objects is not
-evidence: list every concept item as a row with its class, its place in the
-picture, the asset id that draws it or the word missing, and its apparent size.
-A row is present only when that id is actually placed and drawn from the judged
-camera; a model in the library, a prop behind a screen or an item out of frame
-counts as missing. The view passes only when no row is missing and every size
-is within half to twice the concept's. Rebuild the table after every change.
+**Realism is light first.** No constant, unoccluded ambient term lights the
+room; a fill or bounce light needs a believable source and direction, and no
+specular when it is faint. Lights go through one tested conversion from
+lumens and Kelvin, shared by live and baked lights, and the light-map strength
+stays at its physical value. Each area the light plan marks lit has a source
+close enough for the planned gradient; areas marked dark get none. Bake the
+static shadows of wall objects at about 0.75 cm a texel on the lit patches.
+Openings show the outside in the same units and exposure, and every visible
+fixture glows from its real output. Split a number into its sources before
+changing a light, and read light ratios on a linear capture.
+[pipeline](references/pipeline.md#the-light-rules) has the rules and their
+sources.
 
-**The comparison is a loop, run without being asked.** Draw every judged
-camera, refresh the inventory and the measured numbers, fix the largest
-player-facing gap (a missing item before a tone, a misplacement before a tint,
-light before texture, geometry before post), and draw again until nothing
-moves. A review that reports only a count or only mean brightness has not done
-the comparison. A venue that stops at "close enough" once has not finished.
-[pipeline](references/pipeline.md) has the loop and the inventory table.
+**Choose each material's route by its surface class.** Natural, irregular
+surfaces (stone, rock, ground, bark, rough timber, concrete, plaster) start
+from a calibrated scan. Patterned man-made layouts (tiles, brick bonds, board
+layouts, trims) are procedural, often with scanned material inside. Hard-surface
+props are painted from a shared base-material library. Wear, dirt and damp are
+procedural masks over scanned imperfection layers. A project may record its
+own order, with its reason. Albedo comes from a calibrated reference and sits
+in its class band; a colour picked from concept art or a repaint holds that
+picture's light. Set texel density from the screen's pixels per metre at the
+closest camera. Free scans: the Megascans library on Fab (free since November
+2026; search with its Free pricing filter) and the CC0 Poly Haven and
+ambientCG libraries. Record each licence and route, and never enter the
+owner's credentials. When in doubt whether a material is good enough, ask the
+owner. [pipeline](references/pipeline.md#stage-2-materials) has the bands, the
+boards and the checks.
 
-**After each rebuild, remove what it replaced.** The asset library holds the
-sources a build reads, the current output and the files the client ships. Delete
-superseded levels, replaced maps, tuning backups and models no longer placed by
-any scene, in the same change that replaces or drops them; keep the licence
-notes. Obsolete assets are not free: they are downloaded, reviewed and shipped
-by mistake.
+**Measure by one contract.** Every frame number has one definition, and a
+golden set of pictures with their expected values ships in `tools/golden/`;
+any implementation must reproduce them within 1%. `tools/measure_frame.py` is
+the reference implementation: it refuses mismatched framing or size and a
+capture older than the build, and records its version, the capture mode and
+the build's hashes. Every gate also has a negative control that must fail, and
+its threshold is fixed before measuring.
+[pipeline](references/pipeline.md#measure-by-one-contract) has the contract.
 
-**Realism is light first.** No ambient term carries the room; every pool has a
-visible fixture; the light map stores a direction so normal-mapped relief
-shades; every prop takes one light regime and is seated by contact occlusion;
-surface detail and the grade come after. A fill-lit room cannot be rescued by
-more polygons. [pipeline](references/pipeline.md#how-a-realistic-room-is-lit)
-has the list and the failures it rules out.
+**Every judged view carries an itemised inventory, and the comparison is a
+loop.** List every item as a row with its asset id or the word missing and its
+apparent size; a model in the library or an item out of frame counts as
+missing. Draw, inventory, measure, fix the largest player-facing gap in this
+order (framing, then light, then content, then materials, then post), and
+draw again until nothing moves. Run it after every build without being asked.
 
-**Realism is also material detail at every scale the camera resolves.** Set
-texel density from the closest play distance (1,024 px/m is the published
-starting figure), carry a second high-frequency detail normal for pits and
-chipped edges with cavity in the joints, and mask in moisture, soot, dust,
-lichen and wear so roughness varies. Measure colour from the target. Audit
-before changing: density, normal tilt, detail contrast, colour, and audit the
-file that ships rather than the source that was built; check the authored
-normal scale and occlusion strength before rebuilding a map; know the engine's
-texture ceiling and state the shipped density.
-[pipeline](references/pipeline.md#what-makes-a-surface-read-as-real) has the
-standard.
+**Five changes do not help:** more polygons or larger textures everywhere;
+repainting targets before parity or redrawing the concept; tuning the fill,
+the light-map strength, the exposure or the post sliders to hit a mean;
+chasing the concept's object count; and small blind tests or whole-frame
+scores across framings.
+[pipeline](references/pipeline.md#what-does-not-help) gives the reasons.
 
-**A picture reads as lit by its edges.** Check points of brightness, points of
-contact, the cast shadows' direction and softness, and the reflections, not
-only the mean brightness; audit every shadow in the target against the render.
-[pipeline](references/pipeline.md#light-is-read-by-its-edges-not-only-by-its-brightness)
-has the list.
-
-**Place by front-to-back order, not just position.** Work out what stands in
-front of what from the pictures, list it per wall, place the relatives and check
-the order in depth from every judged camera. A reviewer who did not place them
-writes the order down and fails any item hidden by something that should be
-behind it.
-[pipeline](references/pipeline.md#front-to-back-order-and-relative-placement)
-has the rules.
-
-**Ship large assets in parts that load progressively.** The loading screen is
-part of the experience: a bar that freezes for seconds reads as a hang. Keep a
-small metadata file and put its payloads in separate binary files beside it,
-never inside one multi-megabyte JSON and never base64, so each part is an item
-the loader counts and the progress advances part by part. Measure the longest
-silent gap on the start timeline, not only its total, and re-measure after
-every asset change.
-
-**A placed item's transform is checked, not assumed.** Record each item's
-position, its yaw and pitch, its size and scale, what it stands on or hangs
-from, and its gap to its nearest neighbours; then check from every judged
-camera its apparent size, the angle at which its faces show, which way it
-faces, its contact with its support and its alignment to the wall, floor or
-furniture line. An item that exists but is turned, scaled or offset wrongly
-counts as missing. A reviewer who did not place it re-derives each transform
-from the concept and the plan and fails what the numbers cannot reproduce.
-
-**Keep every item out of the zones other things own.** Player bays, camera
-paths, the drop of a hanging fixture, door swings, fixture extents and judged
-sight lines each belong to something else. Write a placement table with a
-measured clearance per item to every reserved zone, assert it in a test over
-the scene data, check the drawn result, and re-walk the whole list after any
-rebuild or new prop.
+**Place by the signed table, then check it.** Record each item's position,
+yaw, pitch, scale, support, contact and gaps, and check from every judged
+camera its size, facing, front-to-back order and alignment; an item turned,
+scaled or offset wrongly counts as missing. Keep every item out of the zones
+others own: player bays, camera paths, hanging fixtures, door swings, fixture
+extents and judged sight lines. A reviewer who placed nothing re-derives every
+transform.
 [pipeline](references/pipeline.md#reserve-the-zones-something-else-owns) has
-the zone list and the table.
+the zones and the placement table.
 
-**Get a material reference, not a concept.** A concept picture is design; a AAA
-surface needs a reference of its own. Choose the route by measured detail: a
-photoreal surface needs photographed height, albedo and roughness at the density
-the camera resolves, so real scans come first for stone, slate, timber, floor,
-metal, rope, cloth, leather and paint, and generated or procedural work supplies
-unique forms and the wear and grime layers. Judge every route at play distance
-in the scene's own light. Source from the free Megascans library on Fab (free
-since November 2026, commercial use, any engine) and the CC0 Poly Haven and
-ambientCG libraries; search Fab with its Free pricing filter and record the
-licence each listing shows. When in doubt whether an item's material is good
-enough, ask the owner. Derive the maps by recorded steps either way, record
-which route each material took, and never enter the owner's credentials for a
-download.
-[pipeline](references/pipeline.md#get-a-material-reference-not-a-concept) has
-the rules.
+**For a browser, ship compressed, counted parts inside a budget.** Keep a small
+metadata file with binary payloads beside it, never base64 inside JSON. Repack
+the light-map atlas, store light maps as compressed HDR textures, set memory
+budgets per device class, and keep the longest silent gap of the loading screen
+to a second on every device. After each rebuild, delete what it replaced, in
+the same change. [pipeline](references/pipeline.md#delivery-to-a-browser) has
+the formats and budgets.
 
 Tested on 2026-11-20 with `tripo-cli` 0.11.2, Blender 5.3.0 and Node 24 on
 macOS. The path from concept to finished model was tested on 2026-11-27 on
@@ -165,16 +149,17 @@ when the task needs its detail.
 
 | Reference | Open it when you are | Lines |
 | --- | --- | --- |
-| [setup](references/setup.md) | installing or signing in, adding the MCP server, working on Linux, or tempted by another Tripo route | 156 |
-| [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 137 |
-| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 199 |
-| [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
-| [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
-| [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 828 |
+| [setup](references/setup.md) | installing or signing in, adding the MCP server, working on Linux, or tempted by another Tripo route | 167 |
+| [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 143 |
+| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 214 |
+| [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
+| [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
+| [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1411 |
+| [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 521 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
-The five scripts this file runs are in `tools/` beside it. Below,
+The six scripts this file runs are in `tools/` beside it. Below,
 `<skill-dir>` means the folder that holds this `SKILL.md`.
 
 ## 1. What a human must do first
@@ -370,7 +355,7 @@ and never the network, so a rebuild gives the same files.
 
 ## 7. Finish it in Blender
 
-All five scripts run with no window and never use the network.
+All six scripts run with no window and never use the network.
 
 **Find the front.** Tripo's docs give +x as a generated model's forward axis,
 and the test run on 2026-11-27 faced +x. Blender's front view looks along +y
