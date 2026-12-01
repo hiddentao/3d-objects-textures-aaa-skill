@@ -143,6 +143,12 @@ view while any row is missing or misplaced. Run the loop after every build
 without being asked: draw, inventory, measure, fix the largest player-facing
 gap, draw again, until nothing moves.
 
+**19. Check every placed transform.** Position, yaw and pitch, size and
+scale, support and contact, neighbour gaps and facing are recorded and verified
+from every judged camera; an item that is turned, scaled or offset wrongly
+counts as missing. A reviewer re-derives each transform from the concept and
+the plan and fails what the numbers cannot reproduce.
+
 **18. Remove what a rebuild replaced.** The asset library holds the build's
 sources, its current output and the shipped files. Delete superseded levels,
 replaced maps, tuning backups and models no longer placed by any scene, in the
