@@ -77,6 +77,43 @@ The order is fixed:
 
 A target painted before parity is a record of the shortfall, not a goal.
 
+### The itemised inventory, and the loop that uses it
+
+The concept's detail budget above is a list of kinds. The inventory is a list of
+*things*. Keep one table per judged view, beside that view's capture:
+
+| Item | Class | Place in the picture | Asset id that draws it | Apparent size (px) | Status |
+| --- | --- | --- | --- | --- | --- |
+
+- One row per item: four oilskins are four rows, each rope coil its own, and a
+  cue rack lists the rack and every cue. Items under about 3 px become one
+  class row rather than individual rows.
+- Status is `present`, `missing` or `by design` (with the plan reference).
+  `Present` needs the id actually placed and drawn from that camera; a model
+  that exists only in the library counts as `missing`.
+- The view passes only when no row is missing and every present row's size is
+  within half to twice the concept's. The header count is not the evidence.
+- Refresh the table after every model, material or placement change. A table
+  older than the capture beside it proves nothing.
+
+The reconciliation loop is the default working cycle, run after every build
+without being asked:
+
+1. Draw every judged camera at the concept's size from the built scene.
+2. Refresh the inventory and measure the same crops.
+3. Fix the largest player-facing gap: a missing item before a tone, a
+   misplacement before a tint, light before texture, geometry before post.
+4. Draw again. Stop only when no row is missing and every number is in band.
+
+### Remove what the rebuild replaced
+
+The asset library keeps three sets and nothing else: the sources a build reads,
+the current build output, and the files the client ships. After each rebuild,
+delete the earlier levels, the textures whose hashes changed, tuning backups and
+models no longer placed by any scene, in the same change. Keep the licence
+notes. Audit the shipped manifest both ways: every listed file exists, and every
+file the client loads is listed.
+
 ## Prove the picture can be reproduced
 
 A picture is usable as a *target* only if some camera can reproduce it from the

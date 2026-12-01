@@ -136,6 +136,18 @@ distance, and use generated or procedural work for unique forms and for wear
 and grime layers. Judge every route at play distance in the scene's own light,
 and record which route each material took.
 
+**17. Every judged view carries an itemised inventory, and the comparison is a
+loop.** A count of objects is not evidence: list every concept item with its
+asset id or the word missing, its apparent size and its status, and fail the
+view while any row is missing or misplaced. Run the loop after every build
+without being asked: draw, inventory, measure, fix the largest player-facing
+gap, draw again, until nothing moves.
+
+**18. Remove what a rebuild replaced.** The asset library holds the build's
+sources, its current output and the shipped files. Delete superseded levels,
+replaced maps, tuning backups and models no longer placed by any scene, in the
+same change; keep licence notes and audit the shipped manifest both ways.
+
 ## Editing this skill itself
 
 This file is the rules, for your project. If you are changing the skill rather

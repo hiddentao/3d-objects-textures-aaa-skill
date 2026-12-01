@@ -46,6 +46,29 @@ the common case, and no repaint adds them honestly. The budget and the parity
 gate are in the pipeline reference's concept section
 ([pipeline](references/pipeline.md)).
 
+**Every judged view carries an itemised inventory.** A count of objects is not
+evidence: list every concept item as a row with its class, its place in the
+picture, the asset id that draws it or the word missing, and its apparent size.
+A row is present only when that id is actually placed and drawn from the judged
+camera; a model in the library, a prop behind a screen or an item out of frame
+counts as missing. The view passes only when no row is missing and every size
+is within half to twice the concept's. Rebuild the table after every change.
+
+**The comparison is a loop, run without being asked.** Draw every judged
+camera, refresh the inventory and the measured numbers, fix the largest
+player-facing gap (a missing item before a tone, a misplacement before a tint,
+light before texture, geometry before post), and draw again until nothing
+moves. A review that reports only a count or only mean brightness has not done
+the comparison. A venue that stops at "close enough" once has not finished.
+[pipeline](references/pipeline.md) has the loop and the inventory table.
+
+**After each rebuild, remove what it replaced.** The asset library holds the
+sources a build reads, the current output and the files the client ships. Delete
+superseded levels, replaced maps, tuning backups and models no longer placed by
+any scene, in the same change that replaces or drops them; keep the licence
+notes. Obsolete assets are not free: they are downloaded, reviewed and shipped
+by mistake.
+
 **Realism is light first.** No ambient term carries the room; every pool has a
 visible fixture; the light map stores a direction so normal-mapped relief
 shades; every prop takes one light regime and is seated by contact occlusion;
@@ -123,7 +146,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 736 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 773 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,
