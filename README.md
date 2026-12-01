@@ -175,7 +175,11 @@ These are the same rules, in the same order, as [AGENTS.md](AGENTS.md).
     [the pipeline](3d-objects-textures-aaa/references/pipeline.md).
 17. **A concept picture sets the mood, never the geometry.** The final target
     is painted from the parity render for finish only; a paintover of the lit
-    mock-up is a light and colour key with no new content.
+    mock-up is a light and colour key with no new content. For several views
+    of one scene, dress one picture and rotate its camera with a multi-angle
+    model (fal.ai's Qwen Image Edit Multiple Angles and equivalents), so the
+    contents stay consistent; the rotations are still concept art, not
+    geometry.
 18. **The lit mock-up review:** for a scene with a shell, or with sizes or
     places the author has not confirmed, a true-size mock-up of proxies at
     their planned flat albedo and roughness, lit by the planned fixtures with
@@ -189,11 +193,16 @@ These are the same rules, in the same order, as [AGENTS.md](AGENTS.md).
     light alone, then the planned albedos, then a hue pass; regions within
     0.5 stop of the concept, and the activity's lighting standard as an
     illuminance test.
-20. **Realism is light first:** no constant, unoccluded ambient term; fill
-    only from a believable source; one tested conversion for live and baked
-    lights; sources where the light plan marks lit; baked wall-object shadows;
-    openings in the same units; split a number into its sources before
-    changing a light.
+20. **Realism is light first, and use alongside it:** no constant, unoccluded
+    ambient term; fill only from a believable source; one tested conversion for
+    live and baked lights; sources where the light plan marks lit; baked
+    wall-object shadows; openings in the same units; split a number into its
+    sources before changing a light. The scene's amount of clutter and wear is
+    chosen with its design and carried from the concept through the mock-up to
+    the materials and parity. Wear and tear is the second realism indicator
+    beside clutter: paint it into the albedo, roughness and normal maps or
+    build it as geometry, keep each map's mean inside its measured band, and
+    never rely on live decals over baked light.
 21. **Every visible source glows from its real output,** and bloom is one
     fixed, threshold-free spread.
 22. **Choose one colour pipeline by test,** and read light ratios on a linear

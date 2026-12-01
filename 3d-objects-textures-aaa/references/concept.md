@@ -76,6 +76,58 @@ For a character, ask for the pose the views need, A-pose or T-pose (see
 [pictures](pictures.md#characters-and-creatures)). Tripo's own image tools
 have a `t_pose` template that puts a figure into that pose.
 
+### Show the place in use
+
+A concept for a single prop shows the object. A concept for a scene shows the
+place being used, because the eye reads realism from use as well as from
+light.
+
+- **Choose the amount from the scene and the shot.** A working boathouse,
+  workshop or kitchen carries its gear, its marks and its repairs; a formal
+  hall, a showroom or a hero product shot stays clean. State the amount in the
+  brief in words the picture can show, such as "a tidied working room, gear in
+  three small clusters, clear floor around the table" or "a formal hall, no
+  loose objects".
+- **Put clutter in clusters, not an even sprinkle.** Give each wall or corner
+  one group, leave calm areas between them, and keep the space the game or the
+  story needs clear. The picture must show that clearance honestly.
+- **Show wear where use happens, at the camera's scale.** A handle darkens
+  where hands hold it, a floor wears along a path, salt blooms at a wall's
+  base, soot sits above a stove, dust collects in joints. A mark too small to
+  see at the judged camera is not worth painting.
+- **Carry every use item into the asset list.** The concept's clutter is
+  built, carded or recorded as cut. A clean mock-up that drops it without a
+  note is a different room.
+- **Keep the use consistent across the set.** One room has one level of
+  tidiness and one set of marks; a suddenly spotless view does not belong to
+  the same place.
+
+### One dressed picture, many views
+
+Generate one fully dressed source picture from the best camera, then derive
+the other views from it with a multi-angle model. Each view generated from the
+brief alone is an independent invention, so props, places and light drift
+between them.
+
+- **Use a model with camera controls.** fal.ai hosts several:
+  `fal-ai/qwen-image-edit-2511-multiple-angles`, and the Plus and 2509
+  variants in its LoRA gallery. The 2511 endpoint takes `horizontal_angle`
+  (azimuth, 0 to 360 degrees), `vertical_angle` (-30 to 90 degrees), `zoom`
+  (0 to 10) and an `additional_prompt`. Other services carry equivalents.
+- **Choose the angles from the judged cameras.** Rotate to the cameras the
+  game actually uses, not to arbitrary angles.
+- **Correct the source first.** A wrong prop, place or light in the source
+  repeats in every view. Review the source before rotating.
+- **Review every output against the source.** A rotation can invent, move or
+  lose items, especially at large angles. Compare each view with the source
+  and the dressing list. If a view fails, fix the source or the prompt and
+  rotate again; do not patch one view alone.
+- **Record the source, the model and every angle** with the set, with the
+  seed where the model returns one, so the set can be made again.
+- **The rotations are concept art, never geometry.** A large rotation can be
+  physically inconsistent; the mock-up and the camera fit remain the geometry
+  check.
+
 ### Say where a detail sits in the picture
 
 Image models confuse an object's own left and right. In a test on

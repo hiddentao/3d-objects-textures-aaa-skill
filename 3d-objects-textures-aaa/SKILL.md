@@ -1,6 +1,6 @@
 ---
 name: 3d-objects-textures-aaa
-description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views; Tripo3D makes the base mesh; Blender does the finish; the engine draws it. Covers the spec, the concept review before credits, AAA settings and every Blender refinement: size, facing, repairs, baking to a game mesh, procedural materials, LODs and export. For a whole scene it fixes the order: mood art, a true-size mock-up lit by its planned fixtures and signed by the author, then materials, models, a frozen bake, parity on matched framing and final targets. Realism is light first: no constant ambient term, sources the light plan places, a fixed exposure, glowing fixtures, one regime per prop. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
+description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views; Tripo3D makes the base mesh; Blender does the finish; the engine draws it. Covers the spec, the concept review before credits, AAA settings and every Blender refinement: size, facing, repairs, baking to a game mesh, procedural materials, LODs and export. For a whole scene it fixes the order: mood art, a true-size mock-up lit by its planned fixtures and signed by the author, then materials, models, a frozen bake, parity on matched framing and final targets. Realism is light first, and use alongside it: no constant ambient term, sources the light plan places, a fixed exposure, glowing fixtures, one regime per prop; clutter and wear at the level the scene's story supports, carried from concept through mock-up to materials. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
 license: MIT
 metadata:
   repository: https://github.com/hiddentao/3d-objects-textures-aaa-skill
@@ -80,6 +80,36 @@ fixture glows from its real output. Split a number into its sources before
 changing a light, and read light ratios on a linear capture.
 [pipeline](references/pipeline.md#the-light-rules) has the rules and their
 sources.
+
+**Realism is also use.** Light makes a surface believable; use makes a place
+believable. A working boathouse, workshop or kitchen shows gear left in
+clusters, wear where hands and feet pass, dust, salt, soot and repairs. A
+formal hall, a showroom or a hero product shot stays clean. The amount is a
+design value for the scene and the shot, recorded with the design, never a
+default applied to every scene. Say it in the concept brief, carry the same
+items into the mock-up's proxy list, turn the wear into material masks and
+roughness painted into the maps or built as geometry — never live decals over
+baked light — keep each map's mean inside its measured band, and compare it at
+parity. Wear and tear is the second realism indicator beside clutter: the
+right light with no use reads new, and the right wear under flat light still
+reads plastic. A room that is clean in the concept must
+not gain clutter later, and one that is lived-in must not lose it at the
+mock-up. Clutter stays out of the zones others own, so the clear play space
+still wins. [concept](references/concept.md#show-the-place-in-use) has the
+concept rules and [pipeline](references/pipeline.md#realism-is-also-use)
+carries them through the stages.
+
+**Make one dressed picture, then rotate it.** When a scene needs several
+concept views, dress one picture fully and derive the other views from it
+with a multi-angle model, rather than generating each view from the brief.
+fal.ai hosts these, for example `fal-ai/qwen-image-edit-2511-multiple-angles`,
+with azimuth, elevation and zoom controls; other services carry equivalents.
+A rotation keeps the props, their places and the light consistent across the
+set. Correct the source before rotating, because a mistake in the source
+repeats in every view. Review each output for invented, moved or lost items,
+and use the rotations as concept art, never as geometry.
+[concept](references/concept.md#one-dressed-picture-many-views) has the
+method.
 
 **Choose each material's route by its surface class.** Natural, irregular
 surfaces (stone, rock, ground, bark, rough timber, concrete, plaster) start

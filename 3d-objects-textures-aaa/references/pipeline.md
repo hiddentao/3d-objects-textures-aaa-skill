@@ -73,6 +73,49 @@ targets painted before the light and the content existed, so that every later
 comparison fought the target. A target painted before parity is a record of
 the shortfall, not a goal.
 
+### Realism is also use
+
+Light makes a surface believable; use makes a place believable. A working
+room shows what its people leave out and what their hands, feet and weather
+wear down. A formal room or a showroom shows almost none of it. The amount is
+a design value for the scene and the shot, recorded with the design, not a
+default that every scene receives.
+
+- **Stage 0, concept.** State the use level in the brief: what is left out, in
+  how many clusters, how tidy the place is, and where the wear shows. The
+  concept set must show it at the judged camera's scale. A picture of a
+  working room with an empty floor and clean walls is not a fidelity target
+  for that room.
+- **Stage 1, mock-up.** The use items are inventory items like any other:
+  every loose item gets a proxy, a place and a tier, and every wear mark gets
+  its place on a surface. The author reviews the clutter and the light
+  together. A clean mock-up of a working room fails the review before the
+  signature.
+- **Stage 2, materials.** The wear in the concept becomes masks and roughness:
+  edge wear, foot paths, handle sheen, salt bloom, soot, dust in joints. Match
+  the amount to the concept; do not add generic grime, and do not remove the
+  marks because a scan came clean.
+- **Stage 3, dressing.** Group clutter into sets, keep calm areas between
+  them, and keep every item out of the zones others own. If the concept
+  overfills a wall, cut by the dress-the-room rules and record the cut.
+- **Wear lives in the maps and the geometry.** Paint the wear into the
+  albedo, roughness and normal maps, or build it as geometry; a live decal
+  laid over a baked wall renders wrong, often black, and a flat proxy with no
+  UVs or maps cannot carry it, so model the pieces that must show wear. Keep
+  each map's mean inside its measured albedo band: wear is local variation,
+  never a darkened base. Wear and tear is the second realism indicator beside
+  clutter — the right light with no use reads new, and the right wear under
+  flat light still reads plastic.
+- **Stage 5, parity.** Compare the use layer with the concept as well as the
+  light: the clutter items, their clusters and the wear's read at the judged
+  camera. A scene that matches the light but drops the gear has not reached
+  parity.
+
+The clear play space still wins. Clutter goes where the player does not use
+the room: on walls, in corners, under furniture and outside the reserved
+zones. [concept](concept.md#show-the-place-in-use) has the concept rules and
+[dress the room](#dress-the-room) has the placement rules.
+
 ## Stage 0: mood art and cameras
 
 The studio practice for reviews, references and automated checks is in
@@ -91,6 +134,25 @@ the same screen disagree by 5,866 px under the one camera its own points imply,
 and one bay's two corners disagree by 410 px. A generated view is not a
 projection of one arrangement of objects, so redrawing does not reconcile the
 set; it buys new drift.
+
+### Rotate one dressed picture into the set
+
+For concept views, dress one picture fully and rotate its camera with a
+multi-angle model, rather than generating each view from the brief. fal.ai
+hosts these, for example `fal-ai/qwen-image-edit-2511-multiple-angles`, with
+azimuth, elevation and zoom controls; other services carry equivalents.
+
+- Choose the angles from the judged cameras, and record the source picture,
+  the model and every angle with the set.
+- Correct the source before rotating. A mistake in the source repeats in
+  every view.
+- Review each rotation for invented, moved or lost items, especially at large
+  angles. If one fails, fix the source or the prompt and rotate again; do not
+  patch one view alone.
+- The rotations keep the contents more consistent than independent
+  generations, but they remain concept art. They are never geometry, and the
+  mock-up and the camera fit still decide the layout.
+  [concept](concept.md#one-dressed-picture-many-views) has the method.
 
 Studios name three kinds of concept art (Naughty Dog): mood art made before
 any blockout, a production concept painted over the blockout to settle detail

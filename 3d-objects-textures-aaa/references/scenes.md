@@ -25,7 +25,7 @@ Sections:
 
 Not every item in a scene needs a model. The player cares about what they
 use and what they walk past; the rest is background. Before you list the
-items, ask the human four questions about the scene:
+items, ask the human five questions about the scene:
 
 1. Where can the player go: walk around inside it, see it only from fixed
    views, or pass it at a distance?
@@ -33,6 +33,8 @@ items, ask the human four questions about the scene:
 3. How close does the camera come to the walls and the furniture?
 4. What is the scene's budget: triangles, texture memory, or the slowest
    device it must run on?
+5. What use does the place show: what is left out, where it wears, and how
+   tidy it is?
 
 With these answers you can propose a tier for every item, and the human only
 corrects the exceptions. Do not ask about each item in turn.
@@ -48,6 +50,11 @@ stand. Give each one a tier and a one-line reason:
 | Set dressing | Still items that the camera passes close to and sees from more than one side: chairs, a display cabinet, an oar rack, a canoe overhead | One run each at the standard tier, placed as copies where it repeats, with a simple collision shape or none |
 | Background | Items seen from one side or from far away: ropes and buoys hung on a wall, framed pictures, trophies behind glass | No run. A flat card with the item's picture on it, or relief painted into the wall's texture and normal map. A far item that needs real depth gets one run at the distant-prop tier |
 | Backdrop | The view beyond the playable space: the sea, the boats, the sky | One wide picture on a backdrop plane or as a sky map |
+
+The concept's use layer belongs in this list. Every loose item takes a tier
+by the same tests, and every wear mark belongs to the surface that carries it.
+An item or a mark that the concept shows and the list omits has been cut
+without a decision.
 
 Four tests decide the tier. Does the player interact with it? Does it move?
 Is it seen close up, or from more than one side? Does it repeat? An item that
