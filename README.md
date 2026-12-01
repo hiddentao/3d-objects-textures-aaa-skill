@@ -40,6 +40,16 @@ about three times as much as the one most jobs need. And a GLB stores every
 texture seam as separate vertices, which breaks simple Blender repairs unless
 the seams are merged first.
 
+For a whole scene, the skill also treats the concept as a fidelity target,
+not only a mood board. The design's numbers (room dimensions and the space
+around the focal object, openings, object counts, placements, material routes
+and the light plan) are confirmed with the author before building; every judged
+view carries an itemised inventory whose every concept item has an asset id or
+is marked missing; and the render is drawn, inventoried, measured and fixed in
+a loop that runs after every build. Large assets ship as small metadata plus
+binary parts so the loading screen keeps moving. The rules below are the short
+version; the pipeline reference is the long one.
+
 The mesh copies its input pictures, so the cheapest fix is a better picture.
 The skill has the agent write a spec, get concept art accepted, and make the
 front, left, back and right views from it, in one scale and one light. A
@@ -173,6 +183,30 @@ The agent gets:
     add content it lacks.
 22. **Place by front-to-back order,** and have a reviewer who did not place the
     items check the order in depth from every judged camera.
+23. **Confirm the measurable design with the author before building.** The
+    room's dimensions and relative dimensions, the openings that must stay,
+    the object counts and places, the material routes and the light plan are
+    decisions. Review them as numbers and pictures, record every accepted
+    departure from the concept, and revisit the check in the parity loop. A
+    wrong dimension is a shell rebuild and a light rebake.
+24. **Carry an itemised inventory for every judged view, and run the loop.**
+    List every concept item with its asset id or the word missing, its size and
+    its status; a count is not evidence. Draw, inventory, measure, fix the
+    largest player-facing gap, and draw again until nothing moves. Run it after
+    every build without being asked.
+25. **Check every placed transform.** Position, yaw and pitch, size and scale,
+    support and contact, neighbour gaps and facing are recorded and verified
+    from every judged camera; an item that is wrongly turned, scaled or offset
+    counts as missing, and a reviewer re-derives each transform.
+26. **Remove what a rebuild replaced.** The library holds the build's sources,
+    its current output and the shipped files. Delete superseded levels,
+    replaced maps, tuning backups and models no longer placed, in the same
+    change; keep the licence notes and audit the shipped manifest both ways.
+27. **Ship large assets in parts that load progressively.** Keep a small
+    metadata file and put its payloads in separate binary files, never inside
+    one multi-megabyte JSON and never base64, so each part counts and the
+    loading bar advances part by part. Measure the longest silent gap on a
+    cold start, not only its total.
 
 ## Requirements
 
@@ -278,7 +312,7 @@ over 50 credits, any run on the more expensive P2 model, and any batch over
 ## How it is laid out
 
 `3d-objects-textures-aaa/SKILL.md` takes one model from setup to a finished GLB, and a
-scene from its concept to a verified frame, in 382 lines. The eight files in
+scene from its concept to a verified frame, in 455 lines. The eight files in
 `references/` cover setup, the concept, scenes, input pictures, generation,
 Blender, the scene pipeline and errors, and the agent reads each one only when
 a task needs it.
