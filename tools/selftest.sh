@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Runs the skill's five Blender scripts on a deliberately awkward model and
+# Runs the skill's six Blender scripts on a deliberately awkward model and
 # checks what they produce. Needs Blender 5.x; set BLENDER to its binary if the
 # `blender` command is not on the path. Spends no Tripo3D credits.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
-tools="$here/../tripo3d-blender/tools"
+tools="$here/../3d-objects-textures-aaa/tools"
 blender="${BLENDER:-blender}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -49,4 +49,7 @@ mv "$work/views/right.png" "$work/views/left.png"
 mv "$work/views/swap.png" "$work/views/right.png"
 run "$tools/compare_views.py" -- "$work/game.glb" "$work/views" "$work/baked" --size 256 >/dev/null
 run "$here/selftest.py" -- agreement "$work/baked/compare.json" above 0.9 | grep '^SELFTEST'
-echo "OK: the finishing, preview, view, comparison and bake scripts pass"
+# The measuring script's own negative controls: every metric reads its
+# synthetic control, and every refusal fires.
+run "$tools/measure_frame.py" -- --selftest | grep '^SELFTEST measure_frame'
+echo "OK: the finishing, preview, view, comparison, bake and measuring scripts pass"

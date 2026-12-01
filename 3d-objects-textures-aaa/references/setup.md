@@ -3,6 +3,17 @@
 Everything needed before the first model: the account, the key, the CLI, the
 MCP server, and the routes that look right but fail.
 
+Sections:
+
+- [Accounts and regions](#accounts-and-regions)
+- [Rights to the models](#rights-to-the-models)
+- [Installing the CLI](#installing-the-cli)
+- [Signing in with a key](#signing-in-with-a-key)
+- [Signing in without a key](#signing-in-without-a-key)
+- [The MCP server](#the-mcp-server)
+- [Routes that do not work](#routes-that-do-not-work)
+- [Documentation](#documentation)
+
 ## Accounts and regions
 
 Tripo3D runs two sites, each with its own accounts, keys and billing:

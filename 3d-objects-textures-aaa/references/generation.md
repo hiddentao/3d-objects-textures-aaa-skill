@@ -3,6 +3,18 @@
 How to get the best base model for the fewest credits: the inputs, the
 models, the parameters, Tripo's own processing steps and the costs.
 
+Sections:
+
+- [Inputs](#inputs)
+- [AAA settings](#aaa-settings)
+- [Models](#models)
+- [Parameters](#parameters)
+- [Costs](#costs)
+- [Tripo's own processing steps](#tripos-own-processing-steps)
+- [Tripo direct or fal.ai](#tripo-direct-or-falai)
+- [Keeping results](#keeping-results)
+- [Concurrency](#concurrency)
+
 ## Inputs
 
 `tripo make` reads its inputs and picks the endpoint itself:

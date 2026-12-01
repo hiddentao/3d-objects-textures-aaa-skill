@@ -5,8 +5,10 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../3d-objects-textures-aaa");
-const ORDER = ["setup", "concept", "scenes", "pictures", "generation", "blender", "pipeline", "errors"];
-const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compare_views.py", "bake_maps.py"];
+const ORDER = ["setup", "concept", "scenes", "pictures", "generation", "blender", "pipeline", "craft",
+  "errors"];
+const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compare_views.py", "bake_maps.py",
+  "measure_frame.py"];
 
 // The skill was cut from one machine's working setup. These are the values
 // that must not travel with it: a home folder, the tools that ran it, and the
@@ -29,6 +31,15 @@ const check = (ok, msg) => { if (!ok) fail.push(msg); };
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9 -]/g, "").replace(/ /g, "-");
 // Newline count, so these agree with what `wc -l` reports.
 const lines = (text) => (text.match(/\n/g) || []).length;
+// Every file under a folder, leaving out version control, installed packages
+// and Python's bytecode cache, which are not part of the skill and which git
+// ignores.
+const SKIP = new Set([".git", "node_modules", "__pycache__"]);
+const filesUnder = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+  SKIP.has(e.name) ? []
+    : e.isDirectory() ? filesUnder(`${d}/${e.name}`) : [`${d}/${e.name}`]);
+// Pictures, archives and models are read as bytes, never as text.
+const BINARY = /\.(png|jpg|jpeg|gif|webp|ico|zip|glb|exr|blend)$/i;
 
 // --- frontmatter, against the published spec -------------------------------
 const spine = readFileSync(`${SKILL_DIR}/SKILL.md`, "utf8");
@@ -120,15 +131,7 @@ for (const [file, text] of files) {
 // --- nothing from the machine this was cut from -----------------------------
 // The skill directory and AGENTS.md are the files that travel into other
 // people's tools and repositories.
-const travelling = [];
-(function walk(d) {
-  for (const e of readdirSync(d, { withFileTypes: true })) {
-    if (e.isDirectory()) { walk(`${d}/${e.name}`); continue; }
-    if (/\.(png|jpg|jpeg|gif|webp|ico|zip|glb)$/i.test(e.name)) continue;
-    travelling.push(`${d}/${e.name}`);
-  }
-})(SKILL_DIR);
-travelling.push(`${root}/AGENTS.md`);
+const travelling = [...filesUnder(SKILL_DIR).filter((f) => !BINARY.test(f)), `${root}/AGENTS.md`];
 for (const path of travelling) {
   const text = readFileSync(path, "utf8").replace(LEAK_ALLOWED, "");
   const rel = path.slice(root.length + 1);
@@ -141,13 +144,7 @@ for (const path of travelling) {
 // --- exactly one SKILL.md inside the skill directory ------------------------
 // The Skills API and claude.ai reject an upload containing more than one, so a
 // stray SKILL.md anywhere under the skill directory breaks installation there.
-const nested = [];
-(function walk(d) {
-  for (const e of readdirSync(d, { withFileTypes: true })) {
-    if (e.isDirectory()) walk(`${d}/${e.name}`);
-    else if (e.name === "SKILL.md") nested.push(`${d}/${e.name}`);
-  }
-})(SKILL_DIR);
+const nested = filesUnder(SKILL_DIR).filter((f) => basename(f) === "SKILL.md");
 check(nested.length === 1, `skill directory holds ${nested.length} SKILL.md files, must hold exactly 1`);
 
 // --- the marketplace manifest matches the repo -----------------------------
@@ -162,9 +159,120 @@ for (const plugin of mkt.plugins ?? []) {
   }
 }
 
+// --- AGENTS.md numbers its rules 1 to N -----------------------------------
+// Readers cite a rule by its number, so a gap or a repeat sends them to the
+// wrong rule.
+const agents = readFileSync(`${root}/AGENTS.md`, "utf8");
+const ruleNumbers = [...agents.matchAll(/^\*\*(\d+)\. /gm)].map((m) => Number(m[1]));
+check(ruleNumbers.length > 0, "AGENTS.md: no numbered rules found");
+ruleNumbers.forEach((n, i) => check(n === i + 1,
+  `AGENTS.md: rule ${i + 1} is numbered ${n}; the rules must run 1 to ${ruleNumbers.length}`));
+
+// --- no file names the skill's old folder ----------------------------------
+// The skill directory was renamed once; a path to the old name sends a reader,
+// or a script, to a folder that does not exist. The name is assembled here so
+// this file does not match itself.
+const STALE_FOLDER = ["tripo3d", "blender"].join("-");
+for (const path of filesUnder(root).filter((f) => !BINARY.test(f))) {
+  check(!readFileSync(path, "utf8").includes(STALE_FOLDER),
+    `${path.slice(root.length + 1)}: names the old folder ${STALE_FOLDER}/`);
+}
+
+// --- every threshold in the pipeline says where its number comes from ------
+// The pipeline keeps one table of gates. A number with no source tag cannot be
+// weighed, and an unsourced number read as published is how wrong gates last.
+const SOURCES = new Set(["primary", "practitioner", "synthesis"]);
+const pipeline = readFileSync(`${SKILL_DIR}/references/pipeline.md`, "utf8");
+const gates = pipeline.split(/^## /m).find((part) => part.startsWith("Gates and thresholds\n"));
+check(!!gates, "pipeline.md: no \"Gates and thresholds\" section");
+if (gates) {
+  const rows = gates.split("\n").filter((l) => /^\|/.test(l));
+  const cells = (row) => row.split("|").slice(1, -1).map((c) => c.trim());
+  const header = rows.length ? cells(rows[0]) : [];
+  const col = header.indexOf("Source");
+  const basis = header.indexOf("Basis");
+  check(col >= 0 && basis >= 0, "pipeline.md: the gates table needs Basis and Source columns");
+  const body = rows.slice(2);
+  check(body.length > 0, "pipeline.md: the gates table has no rows");
+  if (col >= 0 && basis >= 0) {
+    for (const row of body) {
+      const c = cells(row);
+      check(c.length === header.length && SOURCES.has(c[col]),
+        `pipeline.md: gate "${c[0]}" has Source "${c[col] ?? ""}"; use primary, practitioner or synthesis`);
+      check(!!c[basis], `pipeline.md: gate "${c[0]}" gives no basis`);
+    }
+  }
+}
+
+// --- claims the skill removed stay removed ----------------------------------
+// Each was checked against its sources and found wrong or unsupported. A later
+// edit that copies one back from an old file would bring the fault back with
+// it, so the check names the reason.
+const REMOVED = [
+  [/\bIRE\b/, "a grey-card or cloth level in IRE, a video unit with no stated value for 18% grey"],
+  [/at least one artist/i, "a blind test passed by one artist's mistake, which chance alone gives"],
+  [/grain 0\.1 to 0\.2|vignette 0\.1 to 0\.3|aberration 0\.1 to 0\.2/i, "post-effect slider values, which mean different things in each engine"],
+  [/same share of pixels glows/i, "bloom matched by a share of pixels"],
+  [/decals per 100/i, "a decal density per area, which no studio publishes"],
+  [/of the main route clear/i, "a clear share of the route, where clearances are widths"],
+  [/silhouette events/i, "silhouette counts in fixed distance bands"],
+  [/published starting figure/i, "1,024 px/m as a published figure"],
+  [/17 MB at 1024|67 MB at 2048/i, "decoded map sizes without their GPU format"],
+  [/two on a\s+phone/i, "a looser silent loading gap on phones"],
+  [/Take the palette from the photo/i, "material colours sampled from a picture"],
+  [/a missing item before a tone/i, "the old loop order; use framing, light, content, materials, post"],
+  [/8 pixels per centimetre/i, "a fixed 8 px/cm texel floor"],
+  [/strongest "game" signal/i, "uniform roughness ranked as the first fault"],
+  [/default remedy for floating/i, "distance-field occlusion as Unreal's default grounding; Epic offers it as an option for moving props"],
+  [/procedural material in the object's coordinates/i, "object-space procedural materials for planks and courses"],
+  [/mean dE00 under 2, max under 5/i, "a colour-chart pass line stricter than a good camera"],
+  [/4,000 px\/m/i, "a detail density said to hold the micro shadows"],
+  [/no ambient fill/i, "no fill of any kind, which over-reads Epic"],
+  [/generated or procedural (maps )?first|Materials start generated/i, "generated or procedural materials first for every class"],
+  [/Real scans first for/i, "scans first for every class"],
+  [/is a soft room/i, "a light-map texel size called soft without saying for what"],
+];
+const claimFiles = [["SKILL.md", spine], ...refs.map((f) => [`references/${f}`, readFileSync(`${SKILL_DIR}/references/${f}`, "utf8")]),
+  ["AGENTS.md", agents], ["README.md", readFileSync(`${root}/README.md`, "utf8")]];
+for (const [file, text] of claimFiles) {
+  for (const [pattern, why] of REMOVED) {
+    const hit = text.match(pattern);
+    check(!hit, `${file}: brings back a removed claim ("${hit?.[0]}"): ${why}`);
+  }
+}
+
+// --- a long reference opens with its sections -------------------------------
+// An agent reads the head of a reference to decide where to go, so every
+// reference over 100 lines lists its sections before the first one starts.
+for (const name of ORDER) {
+  const path = `${SKILL_DIR}/references/${name}.md`;
+  if (!existsSync(path)) continue;
+  const text = readFileSync(path, "utf8");
+  if (lines(text) <= 100) continue;
+  const head = text.split(/^## /m)[0];
+  const listed = new Set([...head.matchAll(/\]\(#([a-z0-9-]+)\)/g)].map((m) => m[1]));
+  for (const [, heading] of text.matchAll(/^## (.+)$/gm)) {
+    check(listed.has(slug(heading)), `references/${name}.md: the section list at its head lacks "${heading}"`);
+  }
+}
+
+// --- the golden set of the metric contract is complete ----------------------
+// The golden pictures define the measurements, so a missing picture breaks the
+// contract and fails the check.
+const goldenDir = `${SKILL_DIR}/tools/golden`;
+check(existsSync(`${goldenDir}/golden.json`), "tools/golden/golden.json is missing");
+if (existsSync(`${goldenDir}/golden.json`)) {
+  const golden = JSON.parse(readFileSync(`${goldenDir}/golden.json`, "utf8"));
+  check((golden.pictures ?? []).length > 0, "tools/golden/golden.json lists no pictures");
+  for (const p of golden.pictures ?? []) {
+    check(existsSync(`${goldenDir}/${p.file}`), `tools/golden/${p.file} is listed but missing`);
+  }
+}
+
 if (fail.length) {
   console.error(`FAIL (${fail.length})`);
   for (const f of fail) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log("OK: frontmatter, references, tools, links, manifest and scrubbing all valid");
+console.log("OK: frontmatter, references, tools, links, manifest, scrubbing, rule numbers, folder names, " +
+  "gate sources, removed claims, section lists and the golden set all valid");

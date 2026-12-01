@@ -11,6 +11,18 @@ In the project this skill comes from, about 200 candidate pictures gave 24
 that passed. Eight models were made from them, one run each, and none has
 needed a second run for its shape so far.
 
+Sections:
+
+- [The loop](#the-loop)
+- [Making the views](#making-the-views)
+- [Kinds of model](#kinds-of-model)
+- [Tripo's own picture tools](#tripos-own-picture-tools)
+- [Preparing the views](#preparing-the-views)
+- [The reviewer](#the-reviewer)
+- [What fails a picture](#what-fails-a-picture)
+- [Measuring](#measuring)
+- [Keeping the pictures](#keeping-the-pictures)
+
 ## The loop
 
 1. **Fix the target.** The target is the accepted concept from

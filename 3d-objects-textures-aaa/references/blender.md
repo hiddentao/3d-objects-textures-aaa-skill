@@ -5,6 +5,20 @@ turning, cleaning, repairing, repainting, cutting levels of detail and
 exporting. Blender work is free and repeatable, so it comes before any new
 paid run.
 
+Sections:
+
+- [Installing Blender](#installing-blender)
+- [The finishing script](#the-finishing-script)
+- [The preview script](#the-preview-script)
+- [Which fix goes where](#which-fix-goes-where)
+- [A repair script](#a-repair-script)
+- [Fixes as code](#fixes-as-code)
+- [Checking the model against the views](#checking-the-model-against-the-views)
+- [Baking onto a game mesh](#baking-onto-a-game-mesh)
+- [For the web](#for-the-web)
+- [Live Blender](#live-blender)
+- [Fitting into a project's build](#fitting-into-a-projects-build)
+
 ## Installing Blender
 
 Use Blender 5.x. On macOS, Homebrew's cask puts the `blender` command on the

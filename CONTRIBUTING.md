@@ -2,7 +2,7 @@
 
 Issues and pull requests are welcome.
 
-The skill is prose and five scripts that an agent runs as written, so a wrong
+The skill is prose and six scripts that an agent runs as written, so a wrong
 command or a stale flag fails on someone else's machine. Three checks stand
 between a change and a merge, and CI runs two of them.
 
@@ -46,7 +46,16 @@ It checks:
 - that nothing from the machine the skill was written on (a home folder, a
   tool's name, a project's name) has reached the files that travel;
 - that the skill directory holds exactly one `SKILL.md`, and that the
-  marketplace manifest matches the repository.
+  marketplace manifest matches the repository;
+- that the rules in `AGENTS.md` are numbered 1 to N with no gap or repeat;
+- that no file names the skill's old folder, `tripo3d` followed by
+  `-blender`;
+- that every row of the pipeline's gates table has a basis and a Source cell
+  of `primary`, `practitioner` or `synthesis`;
+- that no claim the skill removed after checking its sources comes back; the
+  list and the reason for each are in the validator;
+- that every reference over 100 lines opens with a list of its sections;
+- that every picture of the measuring script's golden set is present.
 
 CI runs it on every pull request, and byte-compiles the Python scripts.
 
@@ -56,24 +65,27 @@ CI runs it on every pull request, and byte-compiles the Python scripts.
 ./tools/selftest.sh                 # BLENDER=/path/to/blender if it is not on the path
 ```
 
-It builds an awkward model (four textured parts under a parent that is
-moved, turned and scaled), runs `finish_model.py` and `preview_model.py` on
-it, and fails unless every finished file holds one object with no rotation or
-scale, stands 2 m tall on the ground, is centred, keeps its textures at 512
-texels or less, and has fewer triangles than the level before it. Then it
-renders reference views of the finished model, prepares them with
-`prepare_views.py`, compares the model with them with `compare_views.py`,
-checks that swapped left and right views score low, and bakes the model onto
-a tenth of its triangles with `bake_maps.py`. It takes about 25 seconds and
-spends no Tripo3D credits.
+It builds an awkward model (four textured parts under a parent that is moved,
+turned and scaled), runs `finish_model.py` and `preview_model.py` on it, and
+fails unless every finished file holds one object with no rotation or scale,
+stands 2 m tall on the ground, is centred, keeps its textures at 512 texels or
+less, and has fewer triangles than the level before it. Then it renders
+reference views of the finished model, prepares them with `prepare_views.py`,
+compares the model with them with `compare_views.py`, checks that swapped left
+and right views score low, and bakes the model onto a tenth of its triangles
+with `bake_maps.py`. Last, it runs `measure_frame.py --selftest`, which measures
+the golden pictures in `tools/golden/` against their stored values and proves
+that each refusal fires. The golden set defines the metric contract: a change to
+a formula is a new version of the script, with a new golden set made by
+`--make-golden`. It takes 20 to 70 seconds and spends no Tripo3D credits.
 
 The scripts run on Blender's own Python, with its bundled `numpy` and nothing
 else, so a user needs no other package.
 
 CI cannot run it, because it needs Blender. Run it after any change to
-`tripo3d-blender/tools/`, and say in the pull request which Blender version
-you used. A code snippet you add to a reference must also have run against a
-real model on that version.
+`3d-objects-textures-aaa/tools/`, and say in the pull request which Blender
+version you used. A code snippet you add to a reference must also have run
+against a real model on that version.
 
 ## Tripo3D facts and numbers
 

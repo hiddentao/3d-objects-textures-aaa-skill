@@ -14,11 +14,11 @@ facing, cleanup, repairs, baking onto a game mesh, procedural materials,
 texture size, levels of detail and GLB export.
 
 For a whole scene or room it fixes the order that decides whether the finished
-thing matches its concept, and gates each step on a measurement: the concept is
-measured and its camera fitted, materials and light are settled before any
-model, every model is approved in the game's own renderer at the shipped
-quality preset, objects are placed by camera fit, and the result is verified
-against the concept photos with numbers and a blind comparison.
+thing matches its concept, and gates the costly steps on a measurement: mood
+art, a true-size mock-up lit by its planned fixtures and signed by the author,
+calibrated materials, models, a frozen production bake, parity against
+the concept on matched framing, and final targets painted from the parity
+render.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Validate](https://github.com/hiddentao/3d-objects-textures-aaa-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/hiddentao/3d-objects-textures-aaa-skill/actions/workflows/validate.yml)
@@ -40,15 +40,54 @@ about three times as much as the one most jobs need. And a GLB stores every
 texture seam as separate vertices, which breaks simple Blender repairs unless
 the seams are merged first.
 
-For a whole scene, the skill also treats the concept as a fidelity target,
-not only a mood board. The design's numbers (room dimensions and the space
-around the focal object, openings, object counts, placements, material routes
-and the light plan) are confirmed with the author before building; every judged
-view carries an itemised inventory whose every concept item has an asset id or
-is marked missing; and the render is drawn, inventoried, measured and fixed in
-a loop that runs after every build. Large assets ship as small metadata plus
-binary parts so the loading screen keeps moving. The rules below are the short
-version; the pipeline reference is the long one.
+For a whole scene, such as a furnished room, the skill fixes the order that
+makes the result match its concept. The concept pictures set the mood, the
+palette, the contents and the composition, never the geometry: generated views
+are independent inventions that drift and disagree, and redrawing does not
+reconcile them. So the design's numbers (the room's size, the space around the
+focal object, the openings, the object counts and places, the material routes
+and the light plan) are fixed on a true-size mock-up, with every item as a
+proxy at its planned flat albedo and roughness, lit by the planned fixtures,
+and signed by the author for layout and light together before any final
+picture, paid run or production bake. The light pass runs on that lit mock-up.
+Materials, models and the production bake come after, and every model is judged
+in the target engine's light at the output distance. The scene is measured
+against the concept on matched framing, and each final target is painted from
+that parity render for finish only.
+
+Realism is treated as a lighting problem first: no constant, unoccluded ambient
+term carries the room; a fill is allowed only with a believable source; lights
+go through one tested conversion from lumens and Kelvin under one fixed
+exposure; each area the light plan marks lit has a source close enough for its
+gradient; wall objects cast baked shadows; every visible fixture glows from its
+real output; the light map stores a direction where normal maps must shade;
+every prop takes one light regime and is seated by a contact shadow. The light
+is judged by its edges as well as its brightness: the points of light, the
+contact shadows, the cast shadows and the reflections are each audited against
+the concept.
+
+A material's route follows its surface class, as studios choose it: a calibrated
+scan for natural, irregular surfaces such as stone and rough timber; a
+procedural layout, often with scanned material inside, for tiles, brick bonds,
+boards and trims; a shared base-material library for hard-surface props;
+procedural masks over scanned imperfection layers for wear and damp. A project
+may record its own order. Albedo comes from a calibrated reference inside its
+class band, never from a picture's pixels. Free scans come from Megascans on
+Fab, free since November 2026 and searched with its Free pricing filter, or the
+CC0 Poly Haven and ambientCG libraries, with the licence recorded beside the
+maps.
+
+Every frame number follows one metric contract, with a golden set of pictures
+and expected values that any implementation must reproduce; the skill's
+measuring script refuses mismatched framing and stale captures. Every gate has
+a negative control that must fail and a threshold with its source. Placement
+follows the signed table and the pictures front to back, and
+a reviewer who placed nothing re-derives every transform. Every judged view
+carries an itemised inventory, and the render is drawn, inventoried, measured
+and fixed in a loop after every build. One command rebuilds the scene, and
+every rebuild is diffed. For a browser, large assets ship as small metadata
+plus compressed binary parts, inside a memory budget per device class, so the
+loading screen keeps moving.
 
 The mesh copies its input pictures, so the cheapest fix is a better picture.
 The skill has the agent write a spec, get concept art accepted, and make the
@@ -57,34 +96,6 @@ script measures how far the views agree, and a separate reviewer, another
 agent or a person, tries to fail them against the concept. Only pictures
 that pass go to Tripo3D. In the project this skill comes from, eight models
 made this way each took one run.
-
-For a whole scene, such as a furnished room, the skill fixes the order that
-makes the result match its concept. The concept pictures set the mood, the
-palette, the contents and the composition, never the geometry: generated views
-are independent inventions that drift and disagree, and redrawing does not
-reconcile them. The match target is a set of images painted from renders of the
-real scene, one per camera. Light and materials are settled before any model,
-every model is judged in the target engine's light at the output distance, and
-the scene is verified against its targets with numbers and a blind comparison.
-
-Realism is treated as a lighting problem first: no ambient term carries the
-room, every pool has a visible fixture, the light map stores a direction so
-normal-mapped relief shades, every prop takes one light regime, and contact
-occlusion seats it. The light is judged by its edges, not only its brightness:
-the points of light, the contact shadows, the cast shadows and the reflections
-are each audited against the target. Surface detail and the grade come after
-the light.
-
-Materials start generated or procedural, judged at play distance. Where that
-falls short, a free scan takes over: Megascans on Fab, free since November
-2026 under the Fab Standard License and searched with its Free pricing filter,
-or the CC0 Poly Haven and ambientCG libraries. The route is for every material
-class in a scene, not only walls, and the licence is recorded with the maps.
-
-Placement follows the pictures front to back. What stands in front of what is
-decided from the target, the relatives are placed, and a reviewer who did not
-place them writes the order down and fails any item hidden by something that
-should be behind it.
 
 A scene concept, such as a furnished room, becomes an inventory of items,
 each in a tier the human confirms: interactive items and set dressing get
@@ -105,108 +116,121 @@ The agent gets:
   one before any credits are spent;
 - a generation flow that dry-runs every request for free first, picks the
   model on purpose and asks the human above set credit limits;
-- five Blender scripts that run with no window. They prepare and measure the
+- six Blender scripts that run with no window. They prepare and measure the
   view pictures; finish a raw model (transforms, seams, facing, height,
   ground contact, texture size and levels of detail); render previews;
-  compare the finished model with the views; and bake a detailed model onto
-  a game mesh;
+  compare the finished model with the views; bake a detailed model onto a
+  game mesh; and measure concept pictures, targets and engine frames by one
+  contract, checked against a shipped golden set;
 - the hand-off to a web engine, with one browser engine as a worked example;
 - tested Blender code for common repairs, and a table of when a paid Tripo3D
   step is worth it instead;
 - what to do for every CLI exit code;
 - rules written for any project: nothing here depends on one scene, engine or
   art direction.
-- a pipeline for a whole scene or room, so the finished thing matches its
-  concept pictures in the game: measure the picture and fit its camera, settle
-  materials and light before any model, approve every model in the game's own
-  renderer at the game's preset, place objects by camera fit and front-to-back
-  order, then verify with numbers and a blind comparison;
-- a material reference pass: generated or procedural maps first, judged at
-  play distance, then a free scan from Fab or the CC0 libraries for any item
-  that falls short, with the source and licence recorded and the maps derived
-  by steps another person can rerun.
+- a pipeline for a whole scene or room in seven stages, gating only the costly
+  steps: mood art and cameras, the lit mock-up review, materials, models and
+  dressing, a freeze and the production bake, parity, and final
+  targets with verification;
+- one table of gates and thresholds, each with its source, and a negative
+  control for every gate;
+- a material route by surface class, albedo from a calibrated reference
+  inside its class band, and free scans from Fab or the CC0 libraries with the
+  licence recorded and the maps derived by steps another person can rerun.
 
 ## The rules
+
+These are the same rules, in the same order, as [AGENTS.md](AGENTS.md).
 
 1. **Take the base from Tripo3D, do the fine work in Blender.** Pay for a new
    run only when the shape is wrong.
 2. **Write the spec, then get the concept accepted** by the human.
 3. **Break a scene into items,** and model only what the player cares
    about; the rest stays in the background.
-4. **Have the views reviewed before you pay.** A fault in a picture comes
-   back in the mesh, and a new run costs the credits again.
+4. **Make matched views, and have them reviewed before you pay.** A fault in
+   a picture comes back in the mesh, and a new run costs the credits again.
 5. **Use the official CLI.** `npm install -g tripo-cli`, then
    `tripo login --key` with the key read from the secret store.
-6. **Keep the key out of chat.** The human stores it; the agent never asks
-   for it or prints it.
+6. **Never handle the key in chat.** The human stores it; the agent never
+   asks for it or prints it.
 7. **Name the model and dry-run first.** The default P2 model costs about
    three times as much as H3.1, and a dry run shows the cost for free. With
    both a Tripo and a fal.ai account, compare the two routes' prices before
    paying.
 8. **Keep the raw download.** Links expire in minutes and a model update
    changes the mesh.
-9. **Finish headless from the raw file,** compare it with the views, and look
-   at rendered previews after every change.
+9. **Finish headless, from the raw file,** compare it with the views, and
+   look at rendered previews after every change.
 10. **Merge seams before repairs,** or every seam counts as a hole.
 11. **Bake AAA models onto a game mesh.**
-12. **For the web, hand the engine what it reads.**
-13. **Use live Blender to try things,** then write the steps into the build
-    script.
-14. **Stop on credit errors.** Retries fail the same way.
-15. **Build with one agent, judge with another.** Every stage gets an
-    adversarial reviewer that did not build it and is told to attack the work.
-    A builder never passes its own work.
-16. **Approve in the game, not in the studio.** A model judged under Blender's
-    default light is not judged. Render it in the game's own light, at the
-    game camera's distance, at the shipped quality preset, beside its concept
-    crop.
-17. **Settle materials and light before any model,** and verify a whole scene
-    against its concept photos with measurements, not opinions. See
+12. **Approve in the game, not in the studio.** Render each model in the
+    game's own light, at the game camera's distance, at the shipped preset,
+    beside its concept crop.
+13. **For the web, hand the engine what it reads.**
+14. **Live Blender is for trying things,** then write the steps into the
+    build script.
+15. **Stop on credit errors.** Retries fail the same way.
+16. **Build a scene in seven stages, gating only the costly steps:** a paid
+    run, a production bake and a final target each wait for signed inputs. See
     [the pipeline](3d-objects-textures-aaa/references/pipeline.md).
-18. **A concept picture sets the mood, never the geometry,** and the match
-    target is painted from a render of the scene. It also sets the fidelity
-    standard: measure the concept's object count, edge density, luminance
-    spread and warm-light share, and build the scene to them.
-19. **Realism is light first:** no ambient fill, a visible fixture for every
-    pool, a directional light map, contact occlusion and one light regime per
-    prop. Judge the light by its edges: points of brightness, contact, cast
-    shadows and reflections, audited against the target.
-20. **Choose a material's route by measured detail.** A photoreal surface needs
-    photographed height, albedo and roughness, so free scans come first for
-    every material class that shows at play distance: Megascans on Fab searched
-    with its Free filter, or the CC0 libraries. Generated and procedural work
-    supplies unique forms and wear layers. Record the licence, derive the maps
-    by recorded steps, and never enter the owner's credentials.
-21. **Pass the parity gate before painting a target.** Measure the render
-    against the concept's detail numbers on the same crops; fix the scene, not
-    the picture, when it falls short. A repaint may finish a frame but may not
-    add content it lacks.
-22. **Place by front-to-back order,** and have a reviewer who did not place the
-    items check the order in depth from every judged camera.
-23. **Confirm the measurable design with the author before building.** The
-    room's dimensions and relative dimensions, the openings that must stay,
-    the object counts and places, the material routes and the light plan are
-    decisions. Review them as numbers and pictures, record every accepted
-    departure from the concept, and revisit the check in the parity loop. A
-    wrong dimension is a shell rebuild and a light rebake.
-24. **Carry an itemised inventory for every judged view, and run the loop.**
-    List every concept item with its asset id or the word missing, its size and
-    its status; a count is not evidence. Draw, inventory, measure, fix the
-    largest player-facing gap, and draw again until nothing moves. Run it after
-    every build without being asked.
-25. **Check every placed transform.** Position, yaw and pitch, size and scale,
-    support and contact, neighbour gaps and facing are recorded and verified
-    from every judged camera; an item that is wrongly turned, scaled or offset
-    counts as missing, and a reviewer re-derives each transform.
-26. **Remove what a rebuild replaced.** The library holds the build's sources,
-    its current output and the shipped files. Delete superseded levels,
-    replaced maps, tuning backups and models no longer placed, in the same
-    change; keep the licence notes and audit the shipped manifest both ways.
-27. **Ship large assets in parts that load progressively.** Keep a small
-    metadata file and put its payloads in separate binary files, never inside
-    one multi-megabyte JSON and never base64, so each part counts and the
-    loading bar advances part by part. Measure the longest silent gap on a
-    cold start, not only its total.
+17. **A concept picture sets the mood, never the geometry.** The final target
+    is painted from the parity render for finish only; a paintover of the lit
+    mock-up is a light and colour key with no new content.
+18. **The lit mock-up review:** for a scene with a shell, or with sizes or
+    places the author has not confirmed, a true-size mock-up of proxies at
+    their planned flat albedo and roughness, lit by the planned fixtures with
+    shadows, reflection probes and a fixed exposure; the author reviews layout
+    and light together and signs one sheet (dimensions, light plan,
+    placements, each camera's lens and heading) before any final picture, paid
+    run or production bake.
+19. **Run the light pass on the lit mock-up:** grey at sRGB 128 to judge the
+    light alone, then the planned albedos, then a hue pass; regions within
+    0.5 stop of the concept, and the activity's lighting standard as an
+    illuminance test.
+20. **Realism is light first:** no constant, unoccluded ambient term; fill
+    only from a believable source; one tested conversion for live and baked
+    lights; sources where the light plan marks lit; baked wall-object shadows;
+    openings in the same units; split a number into its sources before
+    changing a light.
+21. **Every visible source glows from its real output,** and bloom is one
+    fixed, threshold-free spread.
+22. **Choose one colour pipeline by test,** and read light ratios on a linear
+    capture.
+23. **Choose a material's route by its surface class,** and take albedo from
+    a calibrated reference inside its class band, never from a picture.
+24. **Judged cameras match the concept's framing** within 5 degrees of lens
+    and heading, or only region-matched measures block.
+25. **Measure by one contract,** with a golden set any implementation must
+    reproduce; stale and mis-sized captures are refused.
+26. **Every gate has a negative control and a threshold fixed in advance,**
+    with its source.
+27. **Every judged view carries an itemised inventory, and the comparison is
+    a loop** run after every build: framing, then light, then content, then
+    materials, then post.
+28. **Check every placed transform** from every judged camera; an item turned,
+    scaled or offset wrongly counts as missing.
+29. **Keep every item out of the zones others own,** with a measured clearance
+    per item and a test over the scene data.
+30. **One command rebuilds the scene, and every rebuild is diffed.**
+31. **Freeze before the production bake, and tie the bake to its sources;**
+    light intensities are scales applied at load.
+32. **Every scene reads its placements from one registry:** a bake, capture or
+    collision scene never holds coordinates of its own, and a test fails when
+    a copy differs by more than 1 cm.
+33. **Fail loudly on missing baked data.** A missing or mismatched bake stops
+    the scene; it never falls back.
+34. **Remove what a rebuild replaced,** in the same change, and audit the
+    shipped manifest both ways.
+35. **For a browser, ship compressed, counted parts inside a budget:** binary
+    payloads beside small metadata, a repacked atlas, compressed HDR light
+    maps, a memory budget per device class, and no silent loading gap over a
+    second on any device.
+36. **Build with one agent, judge with another.** A builder never passes its
+    own work, and the author signs each gated step.
+37. **Know the five changes that do not help:** more polygons everywhere,
+    early targets or redrawn concepts, tuning a number to hit a mean, chasing
+    the concept's object count, and small blind tests or whole-frame scores
+    across framings.
 
 ## Requirements
 
@@ -312,11 +336,11 @@ over 50 credits, any run on the more expensive P2 model, and any batch over
 ## How it is laid out
 
 `3d-objects-textures-aaa/SKILL.md` takes one model from setup to a finished GLB, and a
-scene from its concept to a verified frame, in 455 lines. The eight files in
+scene from its concept to a verified frame, in 440 lines. The nine files in
 `references/` cover setup, the concept, scenes, input pictures, generation,
-Blender, the scene pipeline and errors, and the agent reads each one only when
-a task needs it.
-`tools/` holds the five Blender scripts that the skill runs.
+Blender, the scene pipeline, the studio craft under each scene stage, and
+errors, and the agent reads each one only when a task needs it.
+`tools/` holds the six Blender scripts that the skill runs.
 
 Outside the skill directory, `tools/validate.mjs` checks the skill against the
 spec and its own conventions, and `tools/selftest.sh` runs the Blender scripts
@@ -329,8 +353,9 @@ on a test model.
 ```
 
 It builds an awkward model, finishes it, checks every output file, renders
-the previews, prepares and compares reference views, and bakes the model onto
-a lighter mesh. It takes about 25 seconds and spends no Tripo3D credits.
+the previews, prepares and compares reference views, bakes the model onto a
+lighter mesh, and checks the measuring script against its golden set. It takes
+20 to 70 seconds and spends no Tripo3D credits.
 
 ## Contributing
 
