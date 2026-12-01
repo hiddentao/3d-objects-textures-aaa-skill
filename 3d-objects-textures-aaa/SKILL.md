@@ -102,6 +102,14 @@ behind it.
 [pipeline](references/pipeline.md#front-to-back-order-and-relative-placement)
 has the rules.
 
+**Ship large assets in parts that load progressively.** The loading screen is
+part of the experience: a bar that freezes for seconds reads as a hang. Keep a
+small metadata file and put its payloads in separate binary files beside it,
+never inside one multi-megabyte JSON and never base64, so each part is an item
+the loader counts and the progress advances part by part. Measure the longest
+silent gap on the start timeline, not only its total, and re-measure after
+every asset change.
+
 **A placed item's transform is checked, not assumed.** Record each item's
 position, its yaw and pitch, its size and scale, what it stands on or hangs
 from, and its gap to its nearest neighbours; then check from every judged
@@ -155,7 +163,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 793 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 811 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,

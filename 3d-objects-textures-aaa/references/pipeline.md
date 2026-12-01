@@ -500,7 +500,25 @@ thing the picture shows.
   items writes the order down from the pictures, then checks the build camera by
   camera and fails any place where an item hides one the picture shows.
 
-### Check every placed transform
+### Ship assets as parts that load progressively
+
+The first thing a player sees is the loading screen, so its progress is part of
+the quality bar. A frozen bar for a few seconds reads as a hang.
+
+- Split a large asset into a small metadata file plus binary payloads beside it.
+  Never embed a multi-megabyte payload in JSON and never base64 one: the parse
+  alone blocks the thread that draws.
+- Make each part an item the engine's asset loader counts, and make sure every
+  stage (download, decode, parse, upload) feeds the progress display. A stage
+  the counts cannot see is a stall by definition.
+- Measure the gaps between progress updates on a cold start, not only the total
+  time. Aim for no silent gap over about a second on a desktop and two on a
+  phone, and re-measure after any asset change.
+- For baked data such as a light map, ship the metadata, the radiance and the
+  direction as separate files and fetch them together; a suite for loading and a
+  test that the parts assemble are the proof.
+
+## Check every placed transform
 
 A model is not placed because it is in the scene. For every item write down:
 
