@@ -249,6 +249,25 @@ Room's concept artists paint over the blockout imported into the engine.
 Environment artists move a mannequin through the blockout to check scale. The
 mock-up is the scene's blockout, and the light pass runs on it.
 
+### Confirm the scene with the author before and during the mock-up
+
+The author confirms the scene twice before the sheet asks for a signature:
+
+- **Before the build.** Send the author, in plain words with the concept
+  crops: the full item list, each item's purpose and each `by design`
+  absence; the wall-by-wall story; the focal object at true size; the planned
+  light pools and fixtures; and every open choice. The author says which
+  items and groups are wanted and which light reads are right; record the
+  answers in the sheet. A stand-in the author did not ask for wastes the pass,
+  and a missing group makes a wall read empty.
+- **While it is drawn.** Show the author the engine's renders from every
+  judged camera and from above as soon as each exists, one view at a time,
+  with the plan. Ask what reads empty, wrong, missing or too lit; record each
+  line with its view and item; make the change and re-render. The author sees
+  the scene first here, not at the signature.
+- **At the signature.** The sheet records the decisions already taken
+  together; a later change carries a recorded author decision.
+
 ### Play metrics
 
 - **Fix the sizes every later piece must respect:** the door openings, the

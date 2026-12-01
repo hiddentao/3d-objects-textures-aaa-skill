@@ -42,10 +42,12 @@ costly to undo: a paid generation run, a production bake and a final target.
    bake, the reflection probes and one fixed exposure. The light pass runs on
    it: all surfaces at sRGB 128 to judge the light alone, then the planned
    albedos, then a hue pass. A paintover of it is a light and colour key only.
-   The author reviews layout and light together, from every judged camera and
-   from above, and signs one sheet: the dimension table, the light plan, the
-   placement table and each camera's lens and heading. No final picture, paid
-   run or production bake comes before that signature.
+   Confirm the item list, the wall story and the light pools with the author
+   before the build, and walk the author through each judged view and the plan
+   while it is drawn. The author reviews layout and light together, from every
+   judged camera and from above, and signs one sheet: the dimension table, the
+   light plan, the placement table and each camera's lens and heading. No
+   final picture, paid run or production bake comes before that signature.
 2. **Materials.** The route by surface class, albedo from a calibrated
    reference inside its class band, and a calibration board under a neutral
    test light.

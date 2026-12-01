@@ -179,10 +179,12 @@ These are the same rules, in the same order, as [AGENTS.md](AGENTS.md).
 18. **The lit mock-up review:** for a scene with a shell, or with sizes or
     places the author has not confirmed, a true-size mock-up of proxies at
     their planned flat albedo and roughness, lit by the planned fixtures with
-    shadows, reflection probes and a fixed exposure; the author reviews layout
-    and light together and signs one sheet (dimensions, light plan,
-    placements, each camera's lens and heading) before any final picture, paid
-    run or production bake.
+    shadows, reflection probes and a fixed exposure; the author confirms the
+    item list, the wall story and the light pools before the build and walks
+    every judged view and the plan while it is drawn, then reviews layout and
+    light together and signs one sheet (dimensions, light plan, placements,
+    each camera's lens and heading) before any final picture, paid run or
+    production bake.
 19. **Run the light pass on the lit mock-up:** grey at sRGB 128 to judge the
     light alone, then the planned albedos, then a hue pass; regions within
     0.5 stop of the concept, and the activity's lighting standard as an
