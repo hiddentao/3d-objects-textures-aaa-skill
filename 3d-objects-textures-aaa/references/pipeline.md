@@ -500,7 +500,27 @@ thing the picture shows.
   items writes the order down from the pictures, then checks the build camera by
   camera and fails any place where an item hides one the picture shows.
 
-### Reserve the zones something else owns
+### Check every placed transform
+
+A model is not placed because it is in the scene. For every item write down:
+
+- its position in the room's frame, its yaw and pitch, its size and scale;
+- what it stands on, rests against or hangs from, and where it touches;
+- its gap to its nearest neighbours and its place in the front-to-back order;
+- from each judged camera, its apparent size in pixels, the angle at which its
+  faces show, and which way it faces (front, handle, opening).
+
+Check contact: no item floats above its support or sinks into it. Check
+alignment: frames and shelves parallel to their walls, furniture square to the
+room, posts vertical. Check the relation: a chair tucked to the furniture line,
+a board behind a lantern, a coil clear of a bay. An item turned, scaled or
+offset wrongly fails the view exactly as a missing one does.
+
+A reviewer who did not place the items measures each transform independently
+from the concept and the plan and fails any it cannot reproduce. A screenshot
+alone does not pass a placement.
+
+## Reserve the zones something else owns
 
 Some space in a scene is not yours to fill. It belongs to a player, a camera, a
 door or a fixture, and an item placed in it is misplaced even when one frame

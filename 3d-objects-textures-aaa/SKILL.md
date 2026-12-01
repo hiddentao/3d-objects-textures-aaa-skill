@@ -102,6 +102,15 @@ behind it.
 [pipeline](references/pipeline.md#front-to-back-order-and-relative-placement)
 has the rules.
 
+**A placed item's transform is checked, not assumed.** Record each item's
+position, its yaw and pitch, its size and scale, what it stands on or hangs
+from, and its gap to its nearest neighbours; then check from every judged
+camera its apparent size, the angle at which its faces show, which way it
+faces, its contact with its support and its alignment to the wall, floor or
+furniture line. An item that exists but is turned, scaled or offset wrongly
+counts as missing. A reviewer who did not place it re-derives each transform
+from the concept and the plan and fails what the numbers cannot reproduce.
+
 **Keep every item out of the zones other things own.** Player bays, camera
 paths, the drop of a hanging fixture, door swings, fixture extents and judged
 sight lines each belong to something else. Write a placement table with a
@@ -146,7 +155,7 @@ when the task needs its detail.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 376 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 226 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 458 |
-| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 773 |
+| [pipeline](references/pipeline.md) | building a scene or a room for a game, lighting it and detailing its materials so it reads as real, placing items clear of the zones others own, judging a finished scene against its concept pictures, or setting up the measurement harness | 793 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
 The five scripts this file runs are in `tools/` beside it. Below,
