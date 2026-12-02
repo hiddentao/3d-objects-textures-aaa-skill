@@ -577,9 +577,9 @@ surface detail.
     reflection probe or environment reflections, or give the object a material
     path that keeps those reflections while the rest takes the map. A metal
     that must sit in the baked group gets its own live fill and reflections,
-    with the reason recorded. Judge it at the scene's camera against its material reference:
-    the highlight shape, roughness variation and bevel highlights are the tell,
-    not the mean brightness.
+    with the reason recorded. Judge it at the scene's camera against its
+    material reference: the highlight shape, roughness variation and bevel
+    highlights are the tell, not the mean brightness.
 
 ### Every visible source glows from its real output
 
@@ -883,6 +883,12 @@ measured against.
 
 A surface reads as real when the light finds something to catch at every scale
 the camera resolves. The light pass makes relief visible; it cannot invent it.
+**Every light map, material, reflection and surface effect is set to the
+photoreal standard.** The map's density and direction, the albedo and
+roughness, the reflection source, the normal and detail maps and the post
+chain are chosen for high fidelity at the judged cameras, never for
+convenience, speed or a flatter look. A shortcut that leaves a metal dull, a
+cloth flat or a stone waxy is a defect even when it costs less.
 
 - **Glossy focal surfaces reflect the lights.** Give a glossy focal surface a
   reflection source captured with the fixtures in it and the fill out of it,
