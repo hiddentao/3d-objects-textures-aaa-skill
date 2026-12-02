@@ -186,11 +186,11 @@ One model from setup to a finished GLB; open references only as needed.
 | --- | --- | --- |
 | [setup](references/setup.md) | installing or signing in, adding the MCP server, working on Linux, or tempted by another Tripo route | 167 |
 | [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 195 |
-| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 360 |
+| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 362 |
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1606 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1608 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 521 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
