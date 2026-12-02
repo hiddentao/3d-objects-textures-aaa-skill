@@ -77,67 +77,60 @@ specular when it is faint. Lights go through one tested conversion from
 lumens and Kelvin, shared by live and baked lights, and the light-map strength
 stays at its physical value. Each area the light plan marks lit has a source
 close enough for the planned gradient; areas marked dark get none. Bake the
-static shadows of wall objects at about 0.75 cm a texel on the lit patches.
-Openings show the outside in the same units and exposure, and every visible
+static shadows of wall objects at about 0.75 cm a texel on the lit patches;
+openings show the outside in the same units and exposure; every visible
 fixture glows from its real output. Split a number into its sources before
 changing a light, and read light ratios on a linear capture.
 [pipeline](references/pipeline.md#the-light-rules) has the rules and their
 sources.
 
 **Realism is also use.** Light makes a surface believable; use makes a place
-believable. A working workshop or kitchen shows gear left in
-clusters, wear where hands and feet pass, dust, salt, soot and repairs. A
-formal hall, a showroom or a hero product shot stays clean. The amount is a
-design value for the scene and the shot, recorded with the design, never a
-default applied to every scene. Say it in the concept brief, carry the same
-items into the mock-up's proxy list, turn the wear into material masks and
-roughness painted into the maps or built as geometry, never live decals over
-baked light; keep each map's mean inside its measured band, and compare it at
-parity. Wear and tear is the second realism indicator beside clutter: the
-right light with no use reads new, and the right wear under flat light still
-reads plastic. A room that is clean in the concept must
-not gain clutter later, and one that is lived-in must not lose it at the
-mock-up. Clutter stays out of the zones others own, so the clear play space
-still wins. [concept](references/concept.md#show-the-place-in-use) has the
-concept rules and [pipeline](references/pipeline.md#realism-is-also-use)
-carries them through the stages.
+believable. A working workshop or kitchen shows gear left in clusters, wear
+where hands and feet pass, dust, salt, soot and repairs; a formal hall or a
+showroom stays clean. The amount is a design value recorded with the design,
+never a default: say it in the brief, carry the items into the mock-up, paint
+wear into the maps or build it as geometry, never as live decals over baked
+light, keep each map's mean in its band, and compare it at parity. The right
+light with no use reads new; the right wear under flat light still reads
+plastic. A room clean in the concept gains no clutter, a lived-in one loses
+none, and clutter stays out of the reserved zones.
+[concept](references/concept.md#show-the-place-in-use) and
+[pipeline](references/pipeline.md#realism-is-also-use) carry the rules.
 
 **Make one dressed picture, then rotate it.** When a scene needs several
-concept views, dress one picture fully and derive the other views from it
-with a multi-angle model, rather than generating each view from the brief.
-fal.ai hosts these, for example `fal-ai/qwen-image-edit-2511-multiple-angles`,
-with azimuth, elevation and zoom controls; other services carry equivalents.
-A rotation keeps the props, their places and the light consistent across the
-set. Correct the source before rotating, because a mistake in the source
-repeats in every view. Review each output for invented, moved or lost items,
-and use the rotations as concept art, never as geometry.
+concept views, dress one picture fully and derive the others from it with a
+multi-angle model, rather than generating each view from the brief. fal.ai
+hosts these, for example `fal-ai/qwen-image-edit-2511-multiple-angles`, with
+azimuth, elevation and zoom controls. A rotation keeps the props, places and
+light consistent; correct the source first, because its mistakes repeat in
+every view. Review each output for invented, moved or lost items, and use the
+rotations as concept art, never as geometry.
 [concept](references/concept.md#one-dressed-picture-many-views) has the
 method.
 
 **Choose each material's route by its surface class.** Natural, irregular
 surfaces (stone, rock, ground, bark, rough timber, concrete, plaster) start
 from a calibrated scan. Patterned man-made layouts (tiles, brick bonds, board
-layouts, trims) are procedural, often with scanned material inside. Hard-surface
-props are painted from a shared base-material library. Wear, dirt and damp are
-procedural masks over scanned imperfection layers. A project may record its
-own order, with its reason. Albedo comes from a calibrated reference and sits
-in its class band; a colour picked from concept art or a repaint holds that
-picture's light. Set texel density from the screen's pixels per metre at the
-closest camera. Free scans: the Megascans library on Fab (free since November
-2026; search with its Free pricing filter) and the CC0 Poly Haven and
-ambientCG libraries. Record each licence and route, and never enter the
-owner's credentials. When in doubt whether a material is good enough, ask the
-owner. [pipeline](references/pipeline.md#stage-2-materials) has the bands, the
-boards and the checks.
+layouts, trims) are procedural, often with scanned material inside.
+Hard-surface props are painted from a shared base-material library. Wear,
+dirt and damp are procedural masks over scanned imperfection layers. A
+project may record its own order. Albedo comes from a calibrated reference
+and sits in its class band; a colour picked from concept art or a repaint
+holds that picture's light. Set texel density from the screen's pixels per
+metre at the closest camera. Free scans: Megascans on Fab (free since
+November 2026; use its Free pricing filter), Poly Haven and ambientCG.
+Record each licence and route, never enter credentials, and ask the owner
+when in doubt. [pipeline](references/pipeline.md#stage-2-materials) has the
+bands, boards and checks.
 
 **Measure by one contract.** Every frame number has one definition, and a
-golden set of pictures with their expected values ships in `tools/golden/`;
-any implementation must reproduce them within 1%. `tools/measure_frame.py` is
-the reference implementation: it refuses mismatched framing or size and a
-capture older than the build, and records its version, the capture mode and
-the build's hashes. Every gate also has a negative control that must fail, and
-its threshold is fixed before measuring.
-[pipeline](references/pipeline.md#measure-by-one-contract) has the contract.
+golden set with its expected values ships in `tools/golden/`; any
+implementation must reproduce them within 1%. `tools/measure_frame.py`
+refuses mismatched framing or size and a capture older than the build, and
+records its version, capture mode and the build's hashes. Every gate has a
+negative control that must fail, and its threshold is fixed before
+measuring. [pipeline](references/pipeline.md#measure-by-one-contract) has the
+contract.
 
 **Every judged view carries an itemised inventory, and the comparison is a
 loop.** List every item as a row with its asset id or the word missing and its
@@ -154,24 +147,24 @@ scores across framings.
 [pipeline](references/pipeline.md#what-does-not-help) gives the reasons.
 
 **Place by the signed table, then check it.** Record each item's position,
-yaw, pitch, scale, support, contact and gaps, and check from every judged
-camera its size, facing, front-to-back order and alignment; an item turned,
-scaled or offset wrongly counts as missing. Keep every item out of the zones
-others own: player bays, camera paths, hanging fixtures, door swings, fixture
-extents and judged sight lines. A reviewer who placed nothing re-derives every
-transform.
+yaw, pitch, scale, support, contact and gaps, and check its size, facing,
+order and alignment from every judged camera; an item turned, scaled or
+offset wrongly counts as missing. Keep every item out of the zones others
+own: player bays, camera paths, hanging fixtures, door swings, fixture
+extents and judged sight lines. A reviewer who placed nothing re-derives
+every transform.
 [pipeline](references/pipeline.md#reserve-the-zones-something-else-owns) has
-the zones and the placement table.
+the zones and the table.
 
 **Test a stand-in's real bounds, not only its anchor.** Measure each placed
 mesh's world box from its geometry and transforms, and check it against the
 walls, the floor and every reserved zone; declare each wall item's mount face
-and allowed recess, and declare the signed pieces that may enter a zone. An
-anchor test passes a wide item whose box crosses a line. One mock-up passed
-every anchor check while a bench crossed the cue reserve, two wall decals
-stood edge-on to their wall and a chair reached into it.
+and allowed recess, and the signed pieces that may enter a zone. An anchor
+test passes a wide item whose box crosses a line: one mock-up passed every
+anchor check while a bench crossed the cue reserve, two wall decals stood
+edge-on and a chair reached into it.
 [pipeline](references/pipeline.md#a-stand-in-is-a-low-fidelity-model-of-the-real-one)
-has the method and the origin conventions.
+has the method.
 
 **For a browser, ship compressed, counted parts inside a budget.** Keep a small
 metadata file with binary payloads beside it, never base64 inside JSON. Repack
@@ -181,26 +174,23 @@ to a second on every device. After each rebuild, delete what it replaced, in
 the same change. [pipeline](references/pipeline.md#delivery-to-a-browser) has
 the formats and budgets.
 
-Tested on 2026-11-20 with `tripo-cli` 0.11.2, Blender 5.3.0 and Node 24 on
-macOS. The path from concept to finished model was tested on 2026-11-27 on
-Linux, with Blender 5.3.0, dry runs of `tripo-cli` 0.11.4, and one real H3.1
-run through fal.ai. If `tripo --version` prints a newer version, trust
-`tripo docs --topic commands/make` over this file for flags.
+Tested on 2026-11-20 with `tripo-cli` 0.11.2, Blender 5.3.0 and Node 24, and
+the scene path on 2026-11-27 with `tripo-cli` 0.11.4 and one real H3.1 run.
+For a newer `tripo`, trust `tripo docs --topic commands/make` over this file.
 
 ## Reference files
 
-This file takes one model from setup to a finished GLB. Open a reference only
-when the task needs its detail.
+One model from setup to a finished GLB; open references only as needed.
 
 | Reference | Open it when you are | Lines |
 | --- | --- | --- |
 | [setup](references/setup.md) | installing or signing in, adding the MCP server, working on Linux, or tempted by another Tripo route | 167 |
 | [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 195 |
-| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 279 |
+| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 355 |
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1554 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1576 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 521 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
@@ -277,37 +267,33 @@ picture). When an item is unclear, put it in the background. The human moves
 items between tiers before anything is spent. A separate run for each item
 gives better models than one run for a group.
 
-**Low-fidelity meshes first, the paid pipeline after approval.** Once the
-author approves the item list and its tiers, walk every concept picture, the
-messy-detail and wall-band pictures included. Crop each item from its
-clearest picture and build a low-fidelity Blender mesh: its envelope, the
-parts that read, its origin and mount. Every mock-up, of one item, a group or
-the whole scene, is a low-fidelity Blender render, never a card and never a
-final picture: a rough flat-albedo approximation that tests size, contact and
-order. Give each group of neighbours a close mock-up at true size in the
-planned light, let the author pass the groups before the full room, then
-approve the full mock-up and its placements. The reference picture for the
-mesh run is the opposite: high fidelity, the item alone and whole in neutral
-light, drawn from the scene and its crop, with views approved before the run.
-Feed the views to Tripo3D and Blender, then assemble the scene from the
-finished items. Never send a crop or the scene to Tripo3D, and never run a
-paid item before the mock-up and its reference pictures are approved.
-[scenes](references/scenes.md) has the tiers, the inventory, how to measure
-each item, and how to draw each item on its own from the scene.
+**Low-fidelity meshes first, the paid pipeline after approval.** After the
+author approves the item list and tiers, walk every concept picture and build
+each item as a low-fidelity Blender mesh: envelope, reading parts, origin and
+mount. Every mock-up, of an item, a group or the whole scene, is a
+low-fidelity flat-albedo render that tests size, contact, order and place,
+never a card and never a final picture. The author passes each group of
+neighbours at true size in the planned light, then the full room and its
+placements. The mesh run's reference is the opposite: the item alone and
+whole, high fidelity, neutral-lit, its views approved before the run. Never
+feed a crop or the scene to Tripo3D, and never run a paid item before the
+mock-up and its references are approved. [scenes](references/scenes.md) has
+the tiers, inventory, measuring and drawing.
 
 **The final scene ships production meshes only.** No proxy, low-fidelity
 mesh, flat class-albedo surface, card or impostor survives into the final
 render, and a freestanding item the camera can circle is real geometry at
-every judged angle. Placement is approved, not inferred: the author passes
-the region mock-ups and the full-scene mock-up to confirm that every item
-stands where the concept pictures put it, and a move forced by clearance is a
-recorded departure the author approves. Before the scene is called finished,
-run the mock-up-to-final parity check: draw the approved mock-up frame and the
-final frame from the same camera, then pass or fail each item on presence,
-approved place, finish, overlap, hanging square, real geometry, light,
-reserved spaces, missing faces and the focal surface's even light. The checks and the
-record are in
-[scenes](references/scenes.md#the-mock-up-to-final-parity-check).
+every judged angle. For a scene meant to resemble real life, judge each
+object in its real place: supported or hung by something that can hold it,
+oriented as gravity and its mount take it, clear of and scaled against its
+neighbours, lit and shadowed as it would be there, at the place the author
+approved on the region and full-scene mock-ups. Before the scene is finished,
+run the mock-up-to-final parity check: the approved mock-up frame and the
+final frame from the same camera, judged item by item on presence, approved
+place, finish, overlap, hanging square, real geometry, light, reserved
+spaces, missing faces and the focal surface's even light.
+[scenes](references/scenes.md#the-mock-up-to-final-parity-check) holds the
+checks.
 ## 4. Make the concept art
 
 The concept is the design target. The human gives it, or you make two to four

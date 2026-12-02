@@ -1208,10 +1208,13 @@ finish (no flat-shaded or class-albedo surface, no proxy or card), no
 interpenetration, hung items square on their mounts from two angles, real
 geometry for every freestanding item at every judged angle, light on every
 item in a lit pool, reserved spaces free of wear, no holes or black triangles,
-and the focal surface's own light even across it. A failure returns that group
-to the mock-up stage for a fresh approval; it is a production defect, never a
-design change. [scenes](scenes.md#the-mock-up-to-final-parity-check) holds the
-checklist and the record.
+the focal surface's own light even across it, and every object able to exist
+where it stands (supported, oriented under gravity and its mount, clear of
+and scaled against its neighbours, lit and shadowed as it would be there).
+A failure returns that group to the mock-up stage for a fresh approval; it
+is a production defect, never a design change.
+[scenes](scenes.md#the-mock-up-to-final-parity-check) holds the checklist and
+the record.
 
 ### Compare like with like
 

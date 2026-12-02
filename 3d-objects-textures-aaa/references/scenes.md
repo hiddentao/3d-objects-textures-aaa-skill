@@ -19,6 +19,9 @@ Sections:
 - [Choose how each item is made](#choose-how-each-item-is-made)
 - [Measure each item](#measure-each-item)
 - [The low-fidelity item pass](#the-low-fidelity-item-pass)
+- [The final scene ships no stand-in](#the-final-scene-ships-no-stand-in)
+- [Does it make sense where it is?](#does-it-make-sense-where-it-is)
+- [The mock-up-to-final parity check](#the-mock-up-to-final-parity-check)
 - [The high-fidelity pass](#the-high-fidelity-pass)
 - [Put the scene back together](#put-the-scene-back-together)
 
@@ -178,8 +181,9 @@ The final render holds production meshes only. A proxy, a low-fidelity mesh,
 a flat class-albedo surface, a card or a billboard that survives into the
 final scene is a defect, not a placeholder: the mock-up's stand-ins are
 disposable, and every one is replaced before the scene is called finished.
-Freestanding items that a player or the camera can circle — lamps, chairs,
-buckets, motors, crates — are real 3D objects at every judged angle.
+Freestanding items that a player or the camera can circle, such as lamps,
+chairs, buckets, motors and crates, are real 3D objects at every judged
+angle.
 
 The follow-on faults are the same class and are judged with them: a part
 that floats instead of meeting its mount; a hung item that hangs at an angle
@@ -188,6 +192,21 @@ item that reads black beside a lit wall with no reason in the design; wear,
 dirt or a decal in a space the author reserved as empty; a missing, inverted
 or overlapping face that draws as a black triangle; and a focal surface whose
 light is uneven or dimmer than its signed rig.
+
+## Does it make sense where it is?
+
+An object is never approved in isolation. For a scene meant to resemble real
+life, judge every object at the scene's cameras as a thing that exists in
+that place: its position (does it stand on, hang from or lean on something
+that can hold it?), its orientation (does gravity and its mount take it the
+way it is drawn: a tool hangs down, a ladder leans, a boat sits in the
+water?), its relationship to its neighbours (clearance, contact, order and
+scale against them), and the light it actually receives (is it lit as that
+object would be at that spot, and does it cast the shadow it should?). A
+tool that hangs at an angle, a lamp in mid-air, a box through a bench, an
+item black beside a lit wall, a crate floating above the floor: each is a
+defect even when the model itself is finished. Fix the scene, never the
+picture.
 
 ## The mock-up-to-final parity check
 
@@ -207,10 +226,15 @@ through the approved mock-up and mark each check pass or fail:
 5. No freestanding item is a card or impostor at any judged angle.
 6. Every item in a lit pool reads as lit, and any item left dark has the
    design's reason recorded.
-7. The reserved spaces — empty display spaces, waiting areas, the play zones
-   and any area the author reserves — carry no wear, dirt or decal.
+7. The reserved spaces, such as empty display spaces, waiting areas, the
+   play zones and any area the author reserves, carry no wear, dirt or decal.
 8. No black triangle, hole or flipped face is visible.
 9. The focal surface's own light matches its signed rig and is even across it.
+10. Each object can exist as drawn where it stands: supported, oriented by
+    gravity and its mount, clear of its neighbours, scaled against them, and
+    lit and shadowed as it would be in the real place. For a scene meant to
+    resemble real life this check is critical: it is the one an isolated
+    model review cannot make.
 
 A failed check returns that group to the mock-up stage: fix the group, have
 the author pass it again, and redraw the final frame. Record the checks with
