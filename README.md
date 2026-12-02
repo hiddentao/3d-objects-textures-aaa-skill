@@ -47,9 +47,13 @@ are independent inventions that drift and disagree, and redrawing does not
 reconcile them. So the design's numbers (the room's size, the space around the
 focal object, the openings, the object counts and places, the material routes
 and the light plan) are fixed on a true-size mock-up, with every item as a
-proxy at its planned flat albedo and roughness, lit by the planned fixtures,
+low-fidelity mesh built in Blender from the finished model's envelope, origin
+and mount (never a flat card), at its planned flat albedo and roughness, lit by the planned fixtures,
 and signed by the author for layout and light together before any final
-picture, paid run or production bake. The light pass runs on that lit mock-up.
+picture, paid run or production bake. Each group of neighbours gets its own
+close mock-up at true size before the whole room, and every mock-up is a
+low-fidelity render; the reference picture that feeds an item's run is a
+separate, high-fidelity drawing. The light pass runs on that lit mock-up.
 Materials, models and the production bake come after, and every model is judged
 in the target engine's light at the output distance. The scene is measured
 against the concept on matched framing, and each final target is painted from
@@ -181,8 +185,10 @@ These are the same rules, in the same order, as [AGENTS.md](AGENTS.md).
     contents stay consistent; the rotations are still concept art, not
     geometry.
 18. **The lit mock-up review:** for a scene with a shell, or with sizes or
-    places the author has not confirmed, a true-size mock-up of proxies at
-    their planned flat albedo and roughness, lit by the planned fixtures with
+    places the author has not confirmed, a true-size mock-up of low-fidelity
+    meshes built from each item extracted from the approved concept pictures,
+    with its envelope and origin, at their planned flat albedo and roughness,
+    lit by the planned fixtures with
     shadows, reflection probes and a fixed exposure; the author confirms the
     item list, the wall story and the light pools before the build and walks
     every judged view and the plan while it is drawn, then reviews layout and

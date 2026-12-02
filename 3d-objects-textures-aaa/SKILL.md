@@ -1,6 +1,6 @@
 ---
 name: 3d-objects-textures-aaa
-description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and the reference views; Tripo3D makes the base mesh; Blender does the finish; the engine draws it. Covers the spec, the concept review before credits, AAA settings and every Blender refinement: size, facing, repairs, baking to a game mesh, procedural materials, LODs and export. For a whole scene it fixes the order: mood art, a true-size mock-up lit by its planned fixtures and signed by the author, then materials, models, a frozen bake, parity on matched framing and final targets. Realism is light first, and use alongside it: no constant ambient term, sources the light plan places, a fixed exposure, glowing fixtures, one regime per prop; clutter and wear at the level the scene's story supports, carried from concept through mock-up to materials. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge, Tripo credits or Blender MCP.
+description: Make AAA-quality 3D models and whole scenes from concept pictures. An image model makes the concept art and reference views; Tripo3D makes the base mesh; Blender does the finish; the engine draws it. Covers the spec, the concept review before credits, AAA settings and every Blender refinement: size, facing, repairs, baking to a game mesh, procedural materials, LODs and export. For a whole scene it fixes the order: mood art, a true-size low-fidelity mock-up lit by planned fixtures and signed by the author, then materials, models, a frozen bake, parity and final targets. Realism is light first, and use alongside it: no constant ambient term, motivated sources, a fixed exposure, one regime per prop; clutter and wear at the level the story supports. Use for a 3D model, prop, character, building or environment from text, concept art or a photo; for Tripo3D setup (API key, keychain, tripo-cli, login, MCP server); when a model needs fixing, baking, LODs or export; or for tripo-mcp, Tripo Bridge or Blender MCP.
 license: MIT
 metadata:
   repository: https://github.com/hiddentao/3d-objects-textures-aaa-skill
@@ -35,9 +35,12 @@ costly to undo: a paid generation run, a production bake and a final target.
    heading.
 1. **The lit mock-up review.** For any scene with a shell, or with items whose
    sizes or places the author has not confirmed at true size, a true-size
-   mock-up from the one placement registry: every item as a proxy at its real
-   size, place and facing, with its class's planned albedo and roughness as
-   flat values and no textures; a human-height figure; the reserved zones; and
+   mock-up from the one placement registry: every item as a low-fidelity mesh
+   built in Blender from the finished model's envelope, origin and mount, at
+   its real size, place and facing, with its class's planned albedo and
+   roughness as flat values and no textures; never a flat card or a mesh
+   whose bounds or origin differ from the finished piece; a human-height
+   figure; the reserved zones; and
    the planned fixtures in lumens and Kelvin with their shadows, a preview
    bake, the reflection probes and one fixed exposure. The light pass runs on
    it: all surfaces at sRGB 128 to judge the light alone, then the planned
@@ -88,8 +91,8 @@ formal hall, a showroom or a hero product shot stays clean. The amount is a
 design value for the scene and the shot, recorded with the design, never a
 default applied to every scene. Say it in the concept brief, carry the same
 items into the mock-up's proxy list, turn the wear into material masks and
-roughness painted into the maps or built as geometry — never live decals over
-baked light — keep each map's mean inside its measured band, and compare it at
+roughness painted into the maps or built as geometry, never live decals over
+baked light; keep each map's mean inside its measured band, and compare it at
 parity. Wear and tear is the second realism indicator beside clutter: the
 right light with no use reads new, and the right wear under flat light still
 reads plastic. A room that is clean in the concept must
@@ -160,6 +163,16 @@ transform.
 [pipeline](references/pipeline.md#reserve-the-zones-something-else-owns) has
 the zones and the placement table.
 
+**Test a stand-in's real bounds, not only its anchor.** Measure each placed
+mesh's world box from its geometry and transforms, and check it against the
+walls, the floor and every reserved zone; declare each wall item's mount face
+and allowed recess, and declare the signed pieces that may enter a zone. An
+anchor test passes a wide item whose box crosses a line. One mock-up passed
+every anchor check while a bench crossed the cue reserve, two wall decals
+stood edge-on to their wall and a chair reached into it.
+[pipeline](references/pipeline.md#a-stand-in-is-a-low-fidelity-model-of-the-real-one)
+has the method and the origin conventions.
+
 **For a browser, ship compressed, counted parts inside a budget.** Keep a small
 metadata file with binary payloads beside it, never base64 inside JSON. Repack
 the light-map atlas, store light maps as compressed HDR textures, set memory
@@ -182,12 +195,12 @@ when the task needs its detail.
 | Reference | Open it when you are | Lines |
 | --- | --- | --- |
 | [setup](references/setup.md) | installing or signing in, adding the MCP server, working on Linux, or tempted by another Tripo route | 167 |
-| [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 143 |
-| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 214 |
+| [concept](references/concept.md) | writing the spec, choosing a quality tier, or making and accepting concept art | 195 |
+| [scenes](references/scenes.md) | making the items of a scene or environment, such as a furnished room, from one scene concept | 279 |
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1411 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1554 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 521 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
@@ -263,9 +276,38 @@ picture on a card or in the wall's texture, no run) or backdrop (one wide
 picture). When an item is unclear, put it in the background. The human moves
 items between tiers before anything is spent. A separate run for each item
 gives better models than one run for a group.
+
+**Low-fidelity meshes first, the paid pipeline after approval.** Once the
+author approves the item list and its tiers, walk every concept picture, the
+messy-detail and wall-band pictures included. Crop each item from its
+clearest picture and build a low-fidelity Blender mesh: its envelope, the
+parts that read, its origin and mount. Every mock-up, of one item, a group or
+the whole scene, is a low-fidelity Blender render, never a card and never a
+final picture: a rough flat-albedo approximation that tests size, contact and
+order. Give each group of neighbours a close mock-up at true size in the
+planned light, let the author pass the groups before the full room, then
+approve the full mock-up and its placements. The reference picture for the
+mesh run is the opposite: high fidelity, the item alone and whole in neutral
+light, drawn from the scene and its crop, with views approved before the run.
+Feed the views to Tripo3D and Blender, then assemble the scene from the
+finished items. Never send a crop or the scene to Tripo3D, and never run a
+paid item before the mock-up and its reference pictures are approved.
 [scenes](references/scenes.md) has the tiers, the inventory, how to measure
 each item, and how to draw each item on its own from the scene.
 
+**The final scene ships production meshes only.** No proxy, low-fidelity
+mesh, flat class-albedo surface, card or impostor survives into the final
+render, and a freestanding item the camera can circle is real geometry at
+every judged angle. Placement is approved, not inferred: the author passes
+the region mock-ups and the full-scene mock-up to confirm that every item
+stands where the concept pictures put it, and a move forced by clearance is a
+recorded departure the author approves. Before the scene is called finished,
+run the mock-up-to-final parity check: draw the approved mock-up frame and the
+final frame from the same camera, then pass or fail each item on presence,
+approved place, finish, overlap, hanging square, real geometry, light,
+reserved spaces, missing faces and the table's even light. The checks and the
+record are in
+[scenes](references/scenes.md#the-mock-up-to-final-parity-check).
 ## 4. Make the concept art
 
 The concept is the design target. The human gives it, or you make two to four
