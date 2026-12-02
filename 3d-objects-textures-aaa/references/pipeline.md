@@ -1215,6 +1215,16 @@ as a hang. Other targets keep the rules that apply to them.
 - Fix what fails in the scene, with the lever named, and draw again. A
   shortfall is never painted over.
 
+### Audit the placed meshes before approval
+
+Before a reviewer judges a frame, `tools/audit_scene.py` reads the placed
+models as geometry and reports each card standing in for a solid object (under
+eight triangles, or thinner than 1% of its longest side) and each pair of
+props whose boxes interpenetrate by more than 5% of the smaller. Paper, wear
+decals and distant backdrops are named with their reason in the scene file,
+and built-to-touch pairs are listed. A surviving stand-in fails here, before
+anyone spends time judging a frame that cannot be finished.
+
 ### Mock-up-to-final parity
 
 The concept comparison does not catch a stand-in that survived, or an item
