@@ -80,9 +80,10 @@ close enough for the planned gradient; areas marked dark get none. Bake the
 static shadows of wall objects at about 0.75 cm a texel on the lit patches;
 openings show the outside in the same units and exposure; every visible
 fixture glows from its real output. Split a number into its sources before
-changing a light, and read light ratios on a linear capture.
-[pipeline](references/pipeline.md#the-light-rules) has the rules and their
-sources.
+changing a light, and read light ratios on a linear capture. Every light map,
+material, reflection and surface effect is set to the photoreal standard,
+never to convenience. [pipeline](references/pipeline.md#the-light-rules) has
+the rules and their sources.
 
 **Realism is also use.** Light makes a surface believable; use makes a place
 believable. A working workshop or kitchen shows gear left in clusters, wear
@@ -174,9 +175,8 @@ to a second on every device. After each rebuild, delete what it replaced, in
 the same change. [pipeline](references/pipeline.md#delivery-to-a-browser) has
 the formats and budgets.
 
-Tested on 2026-11-20 with `tripo-cli` 0.11.2, Blender 5.3.0 and Node 24, and
-the scene path on 2026-11-27 with `tripo-cli` 0.11.4 and one real H3.1 run.
-For a newer `tripo`, trust `tripo docs --topic commands/make` over this file.
+Tested on 2026-11-20 with `tripo-cli` 0.11.2 and Blender 5.3.0; the scene path
+on 2026-11-27 with `tripo-cli` 0.11.4. For newer flags, trust `tripo docs`.
 
 ## Reference files
 
@@ -190,7 +190,7 @@ One model from setup to a finished GLB; open references only as needed.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1587 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1593 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 521 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
