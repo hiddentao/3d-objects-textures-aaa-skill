@@ -8,7 +8,7 @@ const SKILL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../3d-object
 const ORDER = ["setup", "concept", "scenes", "pictures", "generation", "blender", "pipeline", "craft",
   "errors"];
 const TOOLS = ["finish_model.py", "preview_model.py", "prepare_views.py", "compare_views.py", "bake_maps.py",
-  "measure_frame.py"];
+  "measure_frame.py", "audit_scene.py"];
 
 // The skill was cut from one machine's working setup. These are the values
 // that must not travel with it: a home folder, the tools that ran it, and the
