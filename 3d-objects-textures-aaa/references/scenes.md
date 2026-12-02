@@ -206,7 +206,9 @@ object would be at that spot, and does it cast the shadow it should?). A
 tool that hangs at an angle, a lamp in mid-air, a box through a bench, an
 item black beside a lit wall, a crate floating above the floor: each is a
 defect even when the model itself is finished. Fix the scene, never the
-picture.
+picture. Judge and audit at the placed position, never the file at its
+origin: a check that cannot see where an item stands cannot see it float or
+interpenetrate.
 
 ## The mock-up-to-final parity check
 
