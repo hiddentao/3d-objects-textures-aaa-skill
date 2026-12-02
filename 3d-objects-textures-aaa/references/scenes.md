@@ -18,7 +18,8 @@ Sections:
 - [Sort the items into tiers](#sort-the-items-into-tiers)
 - [Choose how each item is made](#choose-how-each-item-is-made)
 - [Measure each item](#measure-each-item)
-- [Draw each item on its own](#draw-each-item-on-its-own)
+- [The low-fidelity item pass](#the-low-fidelity-item-pass)
+- [The high-fidelity pass](#the-high-fidelity-pass)
 - [Put the scene back together](#put-the-scene-back-together)
 
 ## Ask about the scene
@@ -106,7 +107,7 @@ confirms the inventory before you spend anything on it.
 
 A background card is a flat plane that shows the item's picture, with a
 transparent background, placed where the item stands. Make the picture as in
-[Draw each item on its own](#draw-each-item-on-its-own), facing the camera,
+[The high-fidelity pass](#the-high-fidelity-pass), facing the camera,
 name it `front.png`, and cut it out with `prepare_views.py --alpha`. A card
 looks right only from the front, so use it for items that the camera sees
 from one side.
@@ -129,18 +130,72 @@ camera, because perspective shrinks the far ones. Write each size into the
 inventory and ask the human to confirm the sizes that matter, such as a
 table that must fit the room.
 
-## Draw each item on its own
+## The low-fidelity item pass
 
-Each item that gets a run needs its own concept: the item alone, whole, in
-the scene's design. Make it from the scene picture:
+The mock-up's stand-ins are low-fidelity meshes of the real items, not boxes
+and not flat cards. Make them in Blender before any paid run, from the item
+list the author approved:
+
+1. Walk the whole approved concept set, the messy-detail and wall-band
+   pictures included. For each item, record the pictures that show it and cut
+   a crop of it from the clearest one.
+2. Build a low-fidelity mesh of the item in Blender from the crop and the
+   inventory's measured size: its envelope, the parts that read at play
+   distance, and its origin and mount (the base, the hook or the wall face).
+   Keep it low-poly and untextured, with its class's planned albedo as a flat
+   value.
+3. Group the items that stand together in one part of the scene, a
+   windowsill set, a tool board, a bench run, a shelf, a wall band, and give
+   each group its own close mock-up at true size, in the planned light and
+   from the camera that judges that area. The author checks each group's
+   sizes, contact, spacing and front-to-back order before the whole scene is
+   assembled. Fix a group before the full mock-up is drawn.
+4. Place every item in the full mock-up and check its size, contact and
+   clearances. The author approves the mock-up and the placements.
+
+Record per item: the source pictures, the crop, the low-fidelity mesh and its
+size, and the author's approval. Record per group: its items, its judging
+camera and the author's approval. A wrong item costs one group check; found
+only in the full room, it costs a rebuild of the room's review. No item gets
+a paid run before this pass is approved.
+
+Every mock-up in this pass, of one item, a group or the whole scene, is a
+low-fidelity render: rough untextured Blender meshes at flat class albedo,
+made only to judge size, contact, order and composition. It is never a
+reference picture and never a final image. The picture that feeds an item's
+mesh run is the opposite, drawn in the high-fidelity pass: the item alone and
+whole, clean and neutral-lit at high resolution.
+
+## The high-fidelity pass
+
+After the mock-up and placements are approved, each item that gets a run
+needs its own concept: the item alone, whole, in the scene's design.
+
+**Only after the author approves the item list.** The inventory and each
+item's tier are signed off first. Then walk the whole approved concept set,
+not one picture: the wide master, the messy-detail picture, the wall-band and
+any close pictures. For every item, record which pictures show it and crop it
+from the clearest one; a part hidden in that picture may show in another, so
+keep the others beside it. An item no picture shows whole gets a close design
+from the author before its drawing.
+
+The crop and the scene are inputs to the drawing. The drawing and the views
+made from it are the mesh run's inputs. Never feed Tripo3D a scene or a crop.
 
 1. Crop the item from the scene, with some margin. The crop is a reference
    for you and the reviewer. It is not an input for Tripo3D.
 2. Give an image model the whole scene and the crop, and ask for the item
    alone (the prompt is below). The result is the item's concept, and the
    human accepts it as in [concept](concept.md#accepting-the-concept).
+   For an item with lettering, a tin's label or a sign, feed the mesh run the
+   single approved picture, not a generated four-view sheet: the sheet can
+   garble the lettering even when each view looks right. Keep a label as a
+   decal in Blender when the mesh's own texture still smears it, and read the
+   lettering on the finished model at its output size.
 3. Make the item's views from that concept, as in
    [pictures](pictures.md).
+4. Show the item's drawing and its views to the author. The author approves
+   them before the item's run; record the approval with the item.
 
 A prompt for drawing an item out of a scene. It passed in a test on
 2026-11-27 with a games room picture, for a pool table and a tall chair:
@@ -192,6 +247,9 @@ Rules for this step:
   perspective picture.
 - **Leave out what Blender builds.** Chains, ropes, glass and lamp rods stay
   out of the item's pictures, as the inventory says.
+- **Record the chain per item.** The source pictures, the crop, the drawing
+  and its acceptance, the views, and the run's output. A reviewer follows
+  the record; an item with no approved drawing does not run.
 
 ## Put the scene back together
 

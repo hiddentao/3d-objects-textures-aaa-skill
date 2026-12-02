@@ -124,19 +124,32 @@ it adds no content, and content parity is still judged by the inventory.
 before any final picture, paid run or production bake.** For any scene with a
 shell, or with sizes or places the author has not confirmed at true size, build
 a mock-up that reads the one placement registry: the shell, every item as a
-proxy at its real size, place and facing, with its class's planned albedo and
-roughness as flat values and no textures, a human-height figure, the focal
+low-fidelity mesh built in Blender from the item extracted from the approved
+concept pictures, with its envelope, origin and mount, at its real size,
+place and facing, with its class's planned albedo
+and roughness as flat values and no textures (never a flat card or a mesh
+whose bounds or origin differ from the finished piece), a human-height figure, the focal
 object and the zones other things own. Light it with the planned fixtures in
 physical units and their shadows, a preview bake, the reflection probes and a
-fixed exposure. Items absent by design are listed, not drawn. Render it from
-every judged camera and from above; the author checks the layout and the light
+fixed exposure. Items absent by design are listed, not drawn. Before the whole
+room, give each group of neighbours (a windowsill, a tool board, a bench run, a
+shelf) its own close mock-up from the camera that judges that area, and have
+the author pass the group. Every one of these mock-ups is a low-fidelity
+render: the reference picture that feeds an item's run is a separate,
+high-fidelity drawing, never a mock-up frame. Render it from every judged
+camera and from above; the author checks the layout and the light
 together (pools and falloff, contact and cast shadows, reflections on glossy
 proxies, the view through each opening), and the agent changes it and renders
 again until the author signs one sheet: the dimension table, the light plan,
 the placement table, and each judged camera's lens and heading. The
 signed placement table is a file the placement test reads: no item more than 1
 cm or 1 degree from its row without the author's recorded decision, and no item
-the author ruled out present in the scene.
+the author ruled out present in the scene. No paid item run starts before this
+mock-up is approved. After the approval, draw each item alone from the scene
+and its crop, make its reference views, have the author approve them, then run
+the item through Tripo3D and Blender with its materials and textures (sourcing
+photoreal references where needed), and assemble the scene from the finished
+items.
 
 **19. Run the light pass on the lit mock-up.** First bake every surface at
 sRGB 128 to judge the light alone; a grey shader over a coloured bake keeps
@@ -207,7 +220,11 @@ the signed table and fails what the numbers cannot reproduce.
 **29. Keep every item out of the zones others own.** Player bays, camera
 paths, the drop of a hanging fixture, door swings, fixture extents and judged
 sight lines belong to something else. Keep a placement table with a measured
-clearance per item to every reserved zone, and assert it in a test.
+clearance per item to every reserved zone, and assert it in a test. Test the
+anchors first, then each placed mesh's real box from its geometry and
+transforms against the walls, the floor and every zone; an anchor test passes
+a wide item whose box crosses the line. Declare each wall item's mount face
+and allowed recess, and the signed pieces that may enter a zone.
 
 **30. One command rebuilds the scene, and every rebuild is diffed.** Build
 from committed sources only. A structural diff of materials, meshes, triangles

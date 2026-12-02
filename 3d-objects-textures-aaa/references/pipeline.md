@@ -104,7 +104,7 @@ default that every scene receives.
   UVs or maps cannot carry it, so model the pieces that must show wear. Keep
   each map's mean inside its measured albedo band: wear is local variation,
   never a darkened base. Wear and tear is the second realism indicator beside
-  clutter — the right light with no use reads new, and the right wear under
+  clutter; the right light with no use reads new, and the right wear under
   flat light still reads plastic.
 - **Stage 5, parity.** Compare the use layer with the concept as well as the
   light: the clutter items, their clusters and the wear's read at the judged
@@ -279,12 +279,15 @@ by its planned fixtures, and drawn by the engine from its own judged cameras
 and from above. It tests the layout and the light together:
 
 - **The shell at true size,** with its openings.
-- **Every inventory item as a proxy:** a box, a cylinder or a simple shape at
-  its real size, place and facing. Each proxy carries its class's planned
-  albedo and roughness as flat values, with no textures, so light, shadow and
-  reflection behave as they will on the finished surfaces. The inventory may
-  come from the mood pictures. Items absent by the author's decision are
-  listed as `by design` rows and not drawn.
+- **Every inventory item as a stand-in mesh, never a card:** a low-fidelity
+  model built in Blender from the finished model's envelope, at its real size,
+  place and facing, with the same origin convention: the base for a grounded
+  piece, the hook or hanger for a hanging one, the mount face for a wall item.
+  Each stand-in carries its class's planned albedo and roughness as flat
+  values, with no textures, so light, shadow and reflection behave as they
+  will on the finished surfaces. The inventory may come from the mood
+  pictures. Items absent by the author's decision are listed as `by design`
+  rows and not drawn.
 - **A human-height figure** (about 1.8 m), with objects of known size: a door
   about 2 m tall, a seat about 0.45 m high.
 - **The focal object at its true size.**
@@ -301,6 +304,54 @@ and from above. It tests the layout and the light together:
 - **The zones other things own:** the focal object's working space, the
   camera paths and limits, the drop of a hanging fixture, player bays and door
   swings ([below](#reserve-the-zones-something-else-owns)).
+
+### The groups of neighbours pass before the whole room
+
+A room has natural groups: the sill set under one window, a tool board, a
+bench run, a shelf's props, a wall band. Give each group its own close
+mock-up at true size, in the planned light and from the camera that judges
+that area, and put the group in front of the author before the whole room.
+The group checks relative size, contact, spacing and front-to-back order
+while the pieces are few and cheap to move. A group that passes is not
+re-checked in the full mock-up; a group that fails is fixed there, not in
+the room review. Record the group, its items, its camera and its approval
+beside the item list. Every one of these mock-ups is a low-fidelity render:
+rough meshes at flat albedo, never a reference picture. The reference that
+feeds a mesh run is drawn separately, at high fidelity, with the item alone
+and whole in neutral light.
+
+### A stand-in is a low-fidelity model of the real one
+
+Build each stand-in in Blender from the mesh it stands for: the same envelope,
+origin, mount and facing, with the polygons and the texture detail removed.
+Do not use a flat card for a solid piece, an arbitrary cube for a shaped one,
+or a different origin convention from the finished model. The mock-up's whole
+job is to test the real size, place, contact and clearance, and a stand-in
+whose origin or bounds differ from the finished model tests a different
+object.
+
+One room pass showed why: a bench 4 cm deeper than the signed depth crossed
+the cue reserve, two decals were turned across their wall and stood edge-on as
+blades, a chair reached 6 cm into the wall, and three hanging props placed at
+floor height stood buried half a metre deep. Every anchor was inside its zone;
+the mock-up and its anchor test passed. The defects surfaced only when each
+placed mesh's real box was measured against the walls, the floor and the
+reserved zones.
+
+Then audit the placed stand-ins by their real bounds, not their anchors:
+
+- Measure each mesh's world box from its GLB accessor bounds and node
+  transforms, and check it against the wall planes, the floor and every
+  reserved zone.
+- Declare each wall item's mount face and allowed recess. A raw wall-plane
+  test fails brackets, back plates and recessed pieces that correctly sit
+  inside the wall while nothing visible crosses the surface.
+- Declare the signed pieces that may enter a reserved zone, with the reason,
+  and fail the audit on any other entry.
+- A fixture whose direct light must stay off the focal object gets its range
+  set below the measured nearest point of that surface, and a test holds it
+  there. A range that only looks right washes the focal surface and defeats
+  the light plan.
 
 A proxy costs minutes and no credits; a wrong size or a flat light found after
 a model, a bake or a texture pass costs a rebuild. Studios work the same way.
@@ -372,7 +423,10 @@ compares. A row with no measured clearance fails.
 Assert the table in a test over the scene data: every placed item matches its
 signed row within 1 cm and 1 degree, no `by design` item is in the scene, and
 no item's anchor lies inside a reserved zone, at any height, with one test per
-zone. Check the
+zone. The anchor is the first test, not the last: a wide item's real box can
+cross the line while its anchor is clear. Measure each placed mesh's box from
+its geometry and transforms as well, and fail on any unsigned entry (the
+stand-in section above has the method). Check the
 drawn result in the browser too. Then walk the whole item list against the table
 in one pass, nearest first, and walk it again after any rebuild, new prop or
 change of a bay, camera or light. Misplacement returns with the next placement,
@@ -1034,6 +1088,14 @@ cast light where nothing stands, and no picture of the room catches it.
   an export of it, and never holds coordinates of its own.
 - **A test compares each copy with the registry** and fails when any placement
   differs by more than 1 cm.
+- **The bake's lights are the registry's lights.** Derive every contributing
+  light's position, cone, shadow flag, group and value from the registry, and
+  rebuild the list after any light decision. A copied list, or values from
+  before a change, leaves the map under-baked: the engine draws the direct
+  light live, so the error shows as a room that reads dark against the focal
+  surface rather than as a missing lamp. One production bake omitted the
+  wall lamps and the later dressing's lights entirely, and under-valued the
+  fire and the bay strips that the light decision had raised.
 
 ### Tie the bake to its sources, and fail loudly
 
