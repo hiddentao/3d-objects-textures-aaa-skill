@@ -569,6 +569,17 @@ surface detail.
     vertex-baked light. Never neither, and never a shaded copy at a different
     density from the surface it stands on: keep neighbouring light-map densities
     within a factor of 2.
+12. **A baked light map carries diffuse light only; metals need live specular.**
+    A metal with metalness near 1 has almost no diffuse response, so a metal
+    object in a light-mapped group loses its sheen and reads flat or black,
+    however bright the bake. Keep specular-dominant surfaces, such as
+    polished or brushed metal, glass and glazed ceramic, on live light with a
+    reflection probe or environment reflections, or give the object a material
+    path that keeps those reflections while the rest takes the map. A metal
+    that must sit in the baked group gets its own live fill and reflections,
+    with the reason recorded. Judge it at the scene's camera against its material reference:
+    the highlight shape, roughness variation and bevel highlights are the tell,
+    not the mean brightness.
 
 ### Every visible source glows from its real output
 
