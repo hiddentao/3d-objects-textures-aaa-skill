@@ -186,8 +186,8 @@ that floats instead of meeting its mount; a hung item that hangs at an angle
 instead of straight down from its hook; two meshes that interpenetrate; an
 item that reads black beside a lit wall with no reason in the design; wear,
 dirt or a decal in a space the author reserved as empty; a missing, inverted
-or overlapping face that draws as a black triangle; and a table or hero
-surface whose light is uneven or dimmer than its signed rig.
+or overlapping face that draws as a black triangle; and a focal surface whose
+light is uneven or dimmer than its signed rig.
 
 ## The mock-up-to-final parity check
 
@@ -207,10 +207,10 @@ through the approved mock-up and mark each check pass or fail:
 5. No freestanding item is a card or impostor at any judged angle.
 6. Every item in a lit pool reads as lit, and any item left dark has the
    design's reason recorded.
-7. The reserved spaces — empty bays, trophy and cue spaces, the play zones —
-   carry no wear, dirt or decal.
+7. The reserved spaces — empty display spaces, waiting areas, the play zones
+   and any area the author reserves — carry no wear, dirt or decal.
 8. No black triangle, hole or flipped face is visible.
-9. The table's own light matches its signed rig and is even across the cloth.
+9. The focal surface's own light matches its signed rig and is even across it.
 
 A failed check returns that group to the mock-up stage: fix the group, have
 the author pass it again, and redraw the final frame. Record the checks with

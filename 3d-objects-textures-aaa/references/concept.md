@@ -82,7 +82,7 @@ A concept for a single prop shows the object. A concept for a scene shows the
 place being used, because the eye reads realism from use as well as from
 light.
 
-- **Choose the amount from the scene and the shot.** A working boathouse,
+- **Choose the amount from the scene and the shot.** A working workshop,
   workshop or kitchen carries its gear, its marks and its repairs; a formal
   hall, a showroom or a hero product shot stays clean. State the amount in the
   brief in words the picture can show, such as "a tidied working room, gear in

@@ -1208,7 +1208,7 @@ finish (no flat-shaded or class-albedo surface, no proxy or card), no
 interpenetration, hung items square on their mounts from two angles, real
 geometry for every freestanding item at every judged angle, light on every
 item in a lit pool, reserved spaces free of wear, no holes or black triangles,
-and the table's own light even across the cloth. A failure returns that group
+and the focal surface's own light even across it. A failure returns that group
 to the mock-up stage for a fresh approval; it is a production defect, never a
 design change. [scenes](scenes.md#the-mock-up-to-final-parity-check) holds the
 checklist and the record.
