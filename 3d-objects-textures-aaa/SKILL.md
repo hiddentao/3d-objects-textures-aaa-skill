@@ -85,7 +85,7 @@ changing a light, and read light ratios on a linear capture.
 sources.
 
 **Realism is also use.** Light makes a surface believable; use makes a place
-believable. A working boathouse, workshop or kitchen shows gear left in
+believable. A working workshop or kitchen shows gear left in
 clusters, wear where hands and feet pass, dust, salt, soot and repairs. A
 formal hall, a showroom or a hero product shot stays clean. The amount is a
 design value for the scene and the shot, recorded with the design, never a
@@ -305,7 +305,7 @@ recorded departure the author approves. Before the scene is called finished,
 run the mock-up-to-final parity check: draw the approved mock-up frame and the
 final frame from the same camera, then pass or fail each item on presence,
 approved place, finish, overlap, hanging square, real geometry, light,
-reserved spaces, missing faces and the table's even light. The checks and the
+reserved spaces, missing faces and the focal surface's even light. The checks and the
 record are in
 [scenes](references/scenes.md#the-mock-up-to-final-parity-check).
 ## 4. Make the concept art
