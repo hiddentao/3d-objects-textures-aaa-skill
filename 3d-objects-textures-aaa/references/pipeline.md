@@ -1219,11 +1219,14 @@ as a hang. Other targets keep the rules that apply to them.
 
 Before a reviewer judges a frame, `tools/audit_scene.py` reads the placed
 models as geometry and reports each card standing in for a solid object (under
-eight triangles, or thinner than 1% of its longest side) and each pair of
-props whose boxes interpenetrate by more than 5% of the smaller. Paper, wear
-decals and distant backdrops are named with their reason in the scene file,
-and built-to-touch pairs are listed. A surviving stand-in fails here, before
-anyone spends time judging a frame that cannot be finished.
+eight triangles, or thinner than 1% of its longest side), each pair of props
+whose boxes interpenetrate by more than 5% of the smaller, and, when the scene
+file gives a floor plane, each prop whose lowest point floats above the floor
+with nothing under it. Paper, wear decals and distant backdrops are named with
+their reason; built-to-touch pairs are listed, and suspended or stacked props
+are named in the scene file's `allow_air` list. A surviving stand-in or a
+floating prop fails here, before anyone spends time judging a frame that
+cannot be finished.
 
 ### Mock-up-to-final parity
 

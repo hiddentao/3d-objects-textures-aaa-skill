@@ -228,6 +228,9 @@ through the approved mock-up and mark each check pass or fail:
    design's reason recorded.
 7. The reserved spaces, such as empty display spaces, waiting areas, the
    play zones and any area the author reserves, carry no wear, dirt or decal.
+   Every display space is lit as a display: a trophy bay and the cue holder's
+   niche each carry a visible light bar and its pool. A display space that
+   stands dark is a defect, not a mood.
 8. No black triangle, hole or flipped face is visible.
 9. The focal surface's own light matches its signed rig and is even across it.
 10. Each object can exist as drawn where it stands: supported, oriented by
@@ -267,7 +270,9 @@ made from it are the mesh run's inputs. Never feed Tripo3D a scene or a crop.
    single approved picture, not a generated four-view sheet: the sheet can
    garble the lettering even when each view looks right. Keep a label as a
    decal in Blender when the mesh's own texture still smears it, and read the
-   lettering on the finished model at its output size.
+   lettering on the finished model at its output size. Generated lettering in
+   a baked texture never passes unless it reads cleanly at play distance; a
+   label is a decal with a type render, not a texture the mesh improvised.
 3. Make the item's views from that concept, as in
    [pictures](pictures.md).
 4. Show the item's drawing and its views to the author. The author approves

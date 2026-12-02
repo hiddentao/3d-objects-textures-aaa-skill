@@ -1,6 +1,7 @@
 """Audits a scene's placed meshes for the faults that make a final frame read
 as a mock-up: a card standing in for a solid object, a mesh too thin to have
-volume, and two props whose boxes interpenetrate.
+volume, two props whose boxes interpenetrate, and a prop that floats above the
+floor with nothing under it.
 
     blender -b --factory-startup --python tools/audit_scene.py -- scene.json
     blender -b --factory-startup --python tools/audit_scene.py -- --dir models/
@@ -9,14 +10,21 @@ scene.json:
 {
   "allow_cards": {"chart": "a printed paper chart"},
   "touch": [["crate-a", "crate-b"]],
-  "models": [{"name": "lantern", "file": "lantern.glb"},
-             {"name": "chart", "file": "chart.glb", "allowed_card": "a printed paper chart"}]
+  "floor": 0.0,
+  "allow_air": ["dinghy", "lamp-rig"],
+  "models": [{"name": "lantern", "file": "lantern.glb", "at": [1.2, -2.0, 0.0]},
+             {"name": "chart", "file": "chart.glb", "at": [4.0, 2.8, 1.8],
+              "allowed_card": "a printed paper chart"}]
 }
 
 A model under eight triangles, or thinner than 1% of its longest side, is a
 card unless it names its reason. Two boxes that share more than 5% of the
-smaller volume fail unless their pair is listed in "touch". Prints the
-findings as JSON and exits 1 when any is found.
+smaller volume fail unless their pair is listed in "touch". With "floor": a
+model whose lowest point stands more than 3 cm above it fails unless another
+placed box holds it up or its name is in "allow_air" (a suspended fixture, a
+prop on a fit-out shelf). "at" is the model's placement in world metres;
+without it the model is audited at the origin. Prints the findings as JSON
+and exits 1 when any is found.
 """
 import argparse
 import glob
@@ -69,6 +77,8 @@ def main():
     allow_cards = {}
     touch = set()
     models = []
+    floor = None
+    allow_air = set()
     if args.dir:
         for path in sorted(glob.glob(os.path.join(args.dir, '*.glb'))):
             models.append({'name': os.path.basename(path), 'file': path})
@@ -79,6 +89,8 @@ def main():
             scene = json.load(handle)
         allow_cards = scene.get('allow_cards', {})
         touch = {tuple(sorted(pair)) for pair in scene.get('touch', [])}
+        floor = scene.get('floor')
+        allow_air = set(scene.get('allow_air', []))
         models = scene.get('models', [])
 
     findings = []
@@ -91,6 +103,9 @@ def main():
             findings.append({'model': name, 'fault': 'no mesh'})
             continue
         triangles, lo, hi = measured
+        at = model.get('at', [0.0, 0.0, 0.0])
+        lo = [lo[i] + at[i] for i in range(3)]
+        hi = [hi[i] + at[i] for i in range(3)]
         allowed = reason is not None
         if triangles < 8 and not allowed:
             findings.append({'model': name, 'fault': f'{triangles} triangles is a card',
@@ -104,6 +119,27 @@ def main():
                              'reason': reason})
         if not allowed:
             placed.append({'name': name, 'lo': lo, 'hi': hi})
+
+    if floor is not None:
+        for entry in placed:
+            if entry['name'] in allow_air:
+                continue
+            bottom = entry['lo'][2]
+            if bottom <= floor + 0.03:
+                continue
+            held = False
+            for other in placed:
+                if other is entry:
+                    continue
+                if not (other['lo'][2] <= bottom + 0.03 and other['hi'][2] >= bottom - 0.25):
+                    continue
+                if (min(entry['hi'][0], other['hi'][0]) > max(entry['lo'][0], other['lo'][0])
+                        and min(entry['hi'][1], other['hi'][1]) > max(entry['lo'][1], other['lo'][1])):
+                    held = True
+                    break
+            if not held:
+                findings.append({'model': entry['name'],
+                                 'fault': f"floats {round((bottom - floor) * 1000)} mm above the floor"})
 
     for i in range(len(placed)):
         for j in range(i + 1, len(placed)):
