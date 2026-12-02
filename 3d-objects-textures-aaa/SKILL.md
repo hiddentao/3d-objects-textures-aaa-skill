@@ -308,6 +308,14 @@ approved place, finish, overlap, hanging square, real geometry, light,
 reserved spaces, missing faces and the focal surface's even light. The checks and the
 record are in
 [scenes](references/scenes.md#the-mock-up-to-final-parity-check).
+
+**Judge every object in its real place.** A scene meant to resemble real life
+is judged as a place, not as a set of models: each object must be supported or
+hung by something that can hold it, oriented as gravity and its mount take
+it, clear of and scaled against its neighbours, and lit and shadowed as it
+would be there. A finished model in the wrong place or under the wrong light
+is still a defect. [scenes](references/scenes.md#does-it-make-sense-where-it-is)
+has the checks.
 ## 4. Make the concept art
 
 The concept is the design target. The human gives it, or you make two to four

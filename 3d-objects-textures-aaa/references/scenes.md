@@ -189,6 +189,21 @@ dirt or a decal in a space the author reserved as empty; a missing, inverted
 or overlapping face that draws as a black triangle; and a focal surface whose
 light is uneven or dimmer than its signed rig.
 
+## Does it make sense where it is?
+
+An object is never approved in isolation. For a scene meant to resemble real
+life, judge every object at the scene's cameras as a thing that exists in
+that place: its position (does it stand on, hang from or lean on something
+that can hold it?), its orientation (does gravity and its mount take it the
+way it is drawn — a tool hangs down, a ladder leans, a boat sits in the
+water?), its relationship to its neighbours (clearance, contact, order and
+scale against them), and the light it actually receives (is it lit as that
+object would be at that spot, and does it cast the shadow it should?). A
+tool that hangs at an angle, a lamp in mid-air, a box through a bench, an
+item black beside a lit wall, a crate floating above the floor: each is a
+defect even when the model itself is finished. Fix the scene, never the
+picture.
+
 ## The mock-up-to-final parity check
 
 Before a scene is called finished, draw the approved mock-up frame and the
@@ -211,6 +226,11 @@ through the approved mock-up and mark each check pass or fail:
    and any area the author reserves — carry no wear, dirt or decal.
 8. No black triangle, hole or flipped face is visible.
 9. The focal surface's own light matches its signed rig and is even across it.
+10. Each object can exist as drawn where it stands: supported, oriented by
+    gravity and its mount, clear of its neighbours, scaled against them, and
+    lit and shadowed as it would be in the real place. For a scene meant to
+    resemble real life this check is critical: it is the one an isolated
+    model review cannot make.
 
 A failed check returns that group to the mock-up stage: fix the group, have
 the author pass it again, and redraw the final frame. Record the checks with
