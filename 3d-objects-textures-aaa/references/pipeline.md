@@ -579,7 +579,13 @@ surface detail.
     that must sit in the baked group gets its own live fill and reflections,
     with the reason recorded. Judge it at the scene's camera against its
     material reference: the highlight shape, roughness variation and bevel
-    highlights are the tell, not the mean brightness.
+    highlights are the tell, not the mean brightness. A format's default is
+    not a material's default: glTF calls a material that names no metallic
+    factor fully metal, while a standard material starts dielectric. Code that
+    rebuilds a material for the bake must take the dielectric default unless
+    the source names a factor or the object keeps live reflections; otherwise
+    every prop in the baked group draws black through the map. Check the
+    rebuilt material, not only its texture, with a test.
 
 ### Every visible source glows from its real output
 
@@ -921,6 +927,10 @@ cloth flat or a stone waxy is a defect even when it costs less.
 - **A baked-light set is judged by the drawn frame.** Where the albedo carries
   the room's light, its roughness and occlusion numbers are light terms, not
   material values; only the rendered result can be trusted.
+- **Every light-mapped material reads dielectric.** A rebuilt material takes
+  the dielectric default unless its file names a metallic factor or the object
+  keeps live reflections. A metallic surface in a baked group with the sky
+  locked out draws black however bright the bake.
 - **Close the audit in a table.** Item, shipping file, map size, density,
   normal tilt, verdict (hold, short, weak or geometry), route and cost, ranked
   by value per megabyte. Every "short" has a change; every "hold" is recorded
