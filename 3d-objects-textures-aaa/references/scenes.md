@@ -150,8 +150,14 @@ list the author approved:
    from the camera that judges that area. The author checks each group's
    sizes, contact, spacing and front-to-back order before the whole scene is
    assembled. Fix a group before the full mock-up is drawn.
-4. Place every item in the full mock-up and check its size, contact and
-   clearances. The author approves the mock-up and the placements.
+4. Place every item in the full mock-up and check its size, contact,
+   clearances and its place in the concept picture. An item that the concept
+   draws on a wall, a corner, a sill or beside another item is mocked there,
+   not near there: walk the concept region by region and match the placement
+   first, then check clearance. Where a measured clearance forces a move, the
+   move is recorded as a departure and the author approves it. The author
+   approves the mock-up and the placements, and that approval fixes the final
+   placement.
 
 Record per item: the source pictures, the crop, the low-fidelity mesh and its
 size, and the author's approval. Record per group: its items, its judging
@@ -165,6 +171,52 @@ made only to judge size, contact, order and composition. It is never a
 reference picture and never a final image. The picture that feeds an item's
 mesh run is the opposite, drawn in the high-fidelity pass: the item alone and
 whole, clean and neutral-lit at high resolution.
+
+## The final scene ships no stand-in
+
+The final render holds production meshes only. A proxy, a low-fidelity mesh,
+a flat class-albedo surface, a card or a billboard that survives into the
+final scene is a defect, not a placeholder: the mock-up's stand-ins are
+disposable, and every one is replaced before the scene is called finished.
+Freestanding items that a player or the camera can circle — lamps, chairs,
+buckets, motors, crates — are real 3D objects at every judged angle.
+
+The follow-on faults are the same class and are judged with them: a part
+that floats instead of meeting its mount; a hung item that hangs at an angle
+instead of straight down from its hook; two meshes that interpenetrate; an
+item that reads black beside a lit wall with no reason in the design; wear,
+dirt or a decal in a space the author reserved as empty; a missing, inverted
+or overlapping face that draws as a black triangle; and a table or hero
+surface whose light is uneven or dimmer than its signed rig.
+
+## The mock-up-to-final parity check
+
+Before a scene is called finished, draw the approved mock-up frame and the
+final render from the same camera and put them side by side. Go item by item
+through the approved mock-up and mark each check pass or fail:
+
+1. Every item approved in the mock-up is in the final frame, at its approved
+   size and place, as its production model; no stand-in or extra card appears.
+   Its place is the one the author approved on the region mock-up and the
+   concept picture, not merely a place that clears the play zones.
+2. No surface is flat-shaded or an untextured class albedo.
+3. No two meshes interpenetrate, and the clearance table still holds.
+4. A hung or mounted item meets its mount and hangs square: a tool hangs down
+   from its hole, a rail item hangs vertical, a shelf item sits on its shelf.
+   Check from two angles, not only the master.
+5. No freestanding item is a card or impostor at any judged angle.
+6. Every item in a lit pool reads as lit, and any item left dark has the
+   design's reason recorded.
+7. The reserved spaces — empty bays, trophy and cue spaces, the play zones —
+   carry no wear, dirt or decal.
+8. No black triangle, hole or flipped face is visible.
+9. The table's own light matches its signed rig and is even across the cloth.
+
+A failed check returns that group to the mock-up stage: fix the group, have
+the author pass it again, and redraw the final frame. Record the checks with
+the frame numbers, the reviewer and the result. A group that passes in the
+mock-up and fails here is a production defect, not a design change, and the
+same class of defect is added to this list.
 
 ## The high-fidelity pass
 

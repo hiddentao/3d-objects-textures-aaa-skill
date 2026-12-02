@@ -311,8 +311,12 @@ A room has natural groups: the sill set under one window, a tool board, a
 bench run, a shelf's props, a wall band. Give each group its own close
 mock-up at true size, in the planned light and from the camera that judges
 that area, and put the group in front of the author before the whole room.
-The group checks relative size, contact, spacing and front-to-back order
-while the pieces are few and cheap to move. A group that passes is not
+The group checks relative size, contact, spacing and front-to-back order,
+and its place in the concept picture: an item the concept draws in a corner,
+on a sill or beside another item is mocked there, not near there, and the
+author's approval of the region and then the full scene fixes the final
+placement. A move forced by a measured clearance is recorded as a departure
+for the author to approve. A group that passes is not
 re-checked in the full mock-up; a group that fails is fixed there, not in
 the room review. Record the group, its items, its camera and its approval
 beside the item list. Every one of these mock-ups is a low-fidelity render:
@@ -1193,6 +1197,21 @@ as a hang. Other targets keep the rules that apply to them.
 - Audit the light by its edges against the concept.
 - Fix what fails in the scene, with the lever named, and draw again. A
   shortfall is never painted over.
+
+### Mock-up-to-final parity
+
+The concept comparison does not catch a stand-in that survived, or an item
+that broke while it was rebuilt. Before the final targets are painted, put the
+approved mock-up frame and the final frame from the same camera side by side
+and go item by item: presence at the approved size and place, production
+finish (no flat-shaded or class-albedo surface, no proxy or card), no
+interpenetration, hung items square on their mounts from two angles, real
+geometry for every freestanding item at every judged angle, light on every
+item in a lit pool, reserved spaces free of wear, no holes or black triangles,
+and the table's own light even across the cloth. A failure returns that group
+to the mock-up stage for a fresh approval; it is a production defect, never a
+design change. [scenes](scenes.md#the-mock-up-to-final-parity-check) holds the
+checklist and the record.
 
 ### Compare like with like
 

@@ -294,6 +294,20 @@ finished items. Never send a crop or the scene to Tripo3D, and never run a
 paid item before the mock-up and its reference pictures are approved.
 [scenes](references/scenes.md) has the tiers, the inventory, how to measure
 each item, and how to draw each item on its own from the scene.
+
+**The final scene ships production meshes only.** No proxy, low-fidelity
+mesh, flat class-albedo surface, card or impostor survives into the final
+render, and a freestanding item the camera can circle is real geometry at
+every judged angle. Placement is approved, not inferred: the author passes
+the region mock-ups and the full-scene mock-up to confirm that every item
+stands where the concept pictures put it, and a move forced by clearance is a
+recorded departure the author approves. Before the scene is called finished,
+run the mock-up-to-final parity check: draw the approved mock-up frame and the
+final frame from the same camera, then pass or fail each item on presence,
+approved place, finish, overlap, hanging square, real geometry, light,
+reserved spaces, missing faces and the table's even light. The checks and the
+record are in
+[scenes](references/scenes.md#the-mock-up-to-final-parity-check).
 ## 4. Make the concept art
 
 The concept is the design target. The human gives it, or you make two to four
