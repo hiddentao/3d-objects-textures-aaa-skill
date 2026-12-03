@@ -604,6 +604,10 @@ surface detail.
     the owner. A black silhouette in a scene that shows its neighbours is a
     defect, not a mood.
 
+### Bake on the GPU; a wedged pass is retried or split
+
+A light bake runs on the GPU. A pass that stops reporting is retried with a watchdog or split into a smaller page; it is never moved to the CPU, where the same pass takes hours to days for no gain in quality. The CPU path is a diagnostic only. Record the GPU pass time beside the map so a slow run is judged against a known figure.
+
 ### Capacity shortfalls are weighed, not defaulted away
 
 When a pipeline limit is reached — an atlas that no longer holds the props at the chosen density, a texture or memory budget, a bake time — enumerate the routes before choosing one: another atlas page, a larger page, splitting by surface class, a shared page across items, level of detail, or more time. Weigh each against fidelity, cost and the engine's limits, choose the route that keeps the judged look, and record the trade-off with its numbers. A fallback that silently coarsens the map or drops detail is not a choice; it is a defect in waiting.
