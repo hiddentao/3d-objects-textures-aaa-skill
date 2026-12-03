@@ -616,6 +616,10 @@ A light bake runs on the GPU. A pass that stops reporting is retried with a watc
 
 When a pipeline limit is reached — an atlas that no longer holds the props at the chosen density, a texture or memory budget, a bake time — enumerate the routes before choosing one: another atlas page, a larger page, splitting by surface class, a shared page across items, level of detail, or more time. Weigh each against fidelity, cost and the engine's limits, choose the route that keeps the judged look, and record the trade-off with its numbers. A fallback that silently coarsens the map or drops detail is not a choice; it is a defect in waiting.
 
+### A placement failure with free space is a packing fault, not capacity
+
+When a packer reports that an island does not fit while the atlas still holds free area, the cause is fragmentation, not capacity. Each island needs one contiguous rectangle, and a packer that orders islands by their source UV area, or seats them in raster first-fit order, leaves narrow gaps and then fails on a large or long island late in the list. Order islands largest first by their pixel area at the target density, try both orientations, and lower the density only after that ordering is in place. Do not split the atlas or coarsen the map on a placement failure until the ordering is right and a measured density still cannot hold the set.
+
 ### Audit baked light for noise, not only brightness
 
 Sampling noise in a baked indirect pass does not show in a mean brightness; it shows as blotches on large flat surfaces at the density the props are given. Measure it: the mean absolute difference between neighbouring lit texels of the shipped map, and per-island variance at each prop's texel density. Keep the shipped map under a recorded ceiling and aim for a clean target in low single digits of 255; a noisy map is fixed in the bake — more samples, a denoise step — or by raising the prop density on its own page, never by accepting the blotches. Check the drawn result too: a flat prop at close camera distance must read even, not mottled. A texture audit that judges only the mean misses this class.
