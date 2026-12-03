@@ -620,6 +620,10 @@ A source model can carry more than one second UV set: an older light map's, a de
 
 A flat decal, stain or wear patch that dresses a surface sits in that surface's plane, so as an occluder in the bake it would cut the very light it should receive; leaving it out leaves a dark patch. Bake it with the surfaces, on the page that carries them, with shadow casting turned off for that mesh: it takes the light and casts none. Do the same for small placeholders that stand in a surface's plane. A decal with no light regime of its own is a dark patch waiting to happen.
 
+### A baked map lights diffuse surfaces only; metals keep their reflections
+
+A baked irradiance map carries no specular response. Turning a baked material's environment reflections off is right for dielectrics, whose light is the map, and wrong for metals: with nothing to reflect they draw black, which reads as a defect on a bucket, a bolt, an oar's fitting or an iron edge. Zero the environment only where the material is dielectric; a material whose file names a metallic factor or carries a metalness map keeps the scene's reflections, and a unit test should hold both cases. The same rule applies to the room's own metalwork, not only to props.
+
 ### Bake on the GPU; a wedged pass is retried or split
 
 A light bake runs on the GPU. A pass that stops reporting is retried with a watchdog or split into a smaller page; it is never moved to the CPU, where the same pass takes hours to days for no gain in quality. The CPU path is a diagnostic only. Record the GPU pass time beside the map so a slow run is judged against a known figure.
