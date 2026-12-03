@@ -606,63 +606,212 @@ surface detail.
 
 ### A calibrated map stays fixed; new surfaces get their own page
 
-When a room's light map is approved and the surfaces it shares it with are still changing, split the bake by surface class: the room keeps its calibrated page, and the props that take the bake pack into a page of their own, sized to what they need. Both pages come from the same bake scene and the same compose settings, so the lighting agrees across them; the material path binds each surface to its page, and the tests and audits cover both. The gain is that the approved look never moves, density is not traded for space, a prop cannot overflow the room's page, and a prop page bakes in a fraction of the room's cost. The cost is one more texture pair and binding, and two pack, bake and compose runs to keep consistent; weigh that against a single shared page and record the choice. A page is a unit of change, not only of space.
+When a room's light map is approved and the surfaces it shares it with are still
+changing, split the bake by surface class: the room keeps its calibrated page,
+and the props that take the bake pack into a page of their own, sized to what
+they need. Both pages come from the same bake scene and the same compose
+settings, so the lighting agrees across them; the material path binds each
+surface to its page, and the tests and audits cover both. The gain is that the
+approved look never moves, density is not traded for space, a prop cannot
+overflow the room's page, and a prop page bakes in a fraction of the room's
+cost. The cost is one more texture pair and binding, and two pack, bake and
+compose runs to keep consistent; weigh that against a single shared page and
+record the choice. A page is a unit of change, not only of space.
 
 ### Fidelity sets the density; the page count is a cost, not a limit
 
-Set the texel density a surface needs from the judged cameras, not from the atlas: a light map carries smooth indirect light, so past a few hundred texels per metre extra density stops changing the drawn result. Then split into as many pages as the density needs — two is not a target — splitting by surface class rather than per object, and count every page against a stated budget: a full-size page is a fixed texture-memory and download cost for the whole venue, and the bake, pack and compose runs multiply with each one. Below the budget, split to keep the density; above it, lower the page size, move the closest surfaces to a finer detail pass, or reduce samples — never coarsen every surface to fit one page. Record the chosen density per class, the budget and the pages against it in the venue's own notes.
+Set the texel density a surface needs from the judged cameras, not from the
+atlas: a light map carries smooth indirect light, so past a few hundred texels
+per metre extra density stops changing the drawn result. Then split into as many
+pages as the density needs (two is not a target), splitting by surface class
+rather than per object, and count every page against a stated budget: a
+full-size page is a fixed texture-memory and download cost for the whole venue,
+and the bake, pack and compose runs multiply with each one. Below the budget,
+split to keep the density; above it, lower the page size, move the closest
+surfaces to a finer detail pass, or reduce samples, never coarsen every surface
+to fit one page. Record the chosen density per class, the budget and the pages
+against it in the venue's own notes.
 
 ### Select every light-map UV set by name, and keep one
 
-A source model can carry more than one second UV set: an older light map's, a decal's or a previous bake's. A packer that creates a new light set without removing the old ones, or a bake that takes the second layer by position, maps surfaces through the wrong coordinates and fills the page with the wrong layout; the result reads as blotches or bright patches and costs a full rebake to find. Strip every non-texture UV set before creating the light set, keep exactly one named light set, assert the pair at pack time, select it by name in every bake, mask and export step, and switch the other layers' render flags off — comparing by name, never by object identity, which a scripted API may rebuild on each access. Have the bake prove it: after the first pass, compare the share of the page it lit with the packed coverage the packer recorded, and stop when the light reaches far beyond it. The exporter takes its object list from the packer, so the two can never disagree about a source. When an exporter reads vertex buffers directly, it decompresses an optimized source first with a lossless copy that keeps node names and vertex order; the runtime keeps the compressed file, so the picture the author judges is the one that ships.
+A source model can carry more than one second UV set: an older light map's, a
+decal's or a previous bake's. A packer that creates a new light set without
+removing the old ones, or a bake that takes the second layer by position, maps
+surfaces through the wrong coordinates and fills the page with the wrong layout;
+the result reads as blotches or bright patches and costs a full rebake to find.
+Strip every non-texture UV set before creating the light set, keep exactly one
+named light set, assert the pair at pack time, select it by name in every bake,
+mask and export step, and switch the other layers' render flags off, comparing
+by name, never by object identity, which a scripted API may rebuild on each
+access. Have the bake prove it: after the first pass, compare the share of the
+page it lit with the packed coverage the packer recorded, and stop when the
+light reaches far beyond it. The exporter takes its object list from the packer,
+so the two can never disagree about a source. When an exporter reads vertex
+buffers directly, it decompresses an optimized source first with a lossless copy
+that keeps node names and vertex order; the runtime keeps the compressed file,
+so the picture the author judges is the one that ships.
 
 ### A decal bakes with its shadow off
 
-A flat decal, stain or wear patch that dresses a surface sits in that surface's plane, so as an occluder in the bake it would cut the very light it should receive; leaving it out leaves a dark patch. Bake it with the surfaces, on the page that carries them, with shadow casting turned off for that mesh: it takes the light and casts none. Do the same for small placeholders that stand in a surface's plane. A decal with no light regime of its own is a dark patch waiting to happen.
+A flat decal, stain or wear patch that dresses a surface sits in that surface's
+plane, so as an occluder in the bake it would cut the very light it should
+receive; leaving it out leaves a dark patch. Bake it with the surfaces, on the
+page that carries them, with shadow casting turned off for that mesh: it takes
+the light and casts none. Do the same for small placeholders that stand in a
+surface's plane. A decal with no light regime of its own is a dark patch waiting
+to happen.
 
 ### No black surface: check the object, the material and the drawn frame
 
-A black surface is a defect unless the reference frames show that surface dark, and the expensive way to find one is after the production bake, where the fix costs a rebake. Find it before any light is traced, in this order, and each gate catches what the previous misses. First read the model files: an unpainted proxy, a near-black colour with no texture, a metal (which a light map cannot light) or a transparent material is visible from the material table in seconds. Then draw the venue live-lit by its lamps at the judged cameras, with no bake, and look: black parts show at once, because nothing about them depends on the bake. Then run a quarter-density preview bake and audit its frames — a connected near-black region whose ring is lit is a hole in the light, not a shadow; keep a recorded allowance of legitimately dark surfaces per camera and let it only shrink. Only sources that pass all three reach the production bake. Every drawn object must also declare a regime — map, glow, sky or unlit — and every baked material must be dielectric with its environment off or metal with its reflections kept; both are code rules with tests, and both cost nothing when they fail.
+A black surface is a defect unless the reference frames show that surface dark,
+and the expensive way to find one is after the production bake, where the fix
+costs a rebake. Find it before any light is traced, in this order, and each gate
+catches what the previous misses. First read the model files: an unpainted
+proxy, a near-black colour with no texture, a metal (which a light map cannot
+light) or a transparent material is visible from the material table in seconds.
+Then draw the venue live-lit by its lamps at the judged cameras, with no bake,
+and look: black parts show at once, because nothing about them depends on the
+bake. Then run a quarter-density preview bake and audit its frames: a connected
+near-black region whose ring is lit is a hole in the light, not a shadow; keep a
+recorded allowance of legitimately dark surfaces per camera and let it only
+shrink. Only sources that pass all three reach the production bake. Every drawn
+object must also declare a regime (map, glow, sky or unlit), and every baked
+material must be dielectric with its environment off or metal with its
+reflections kept; both are code rules with tests, and both cost nothing when
+they fail.
 
 ### Every texture carries a gutter
 
-A game texture packs its UV islands close together, and mip filtering reads across the gaps: with a black background between islands, the smallest mip levels bleed black into every seam, and a chair's limbs or a crate's edges show dark bands at play distance. Padding is part of the texture — dilate each island's colour outward, at least as far as the deepest mip level reads — and make it before encoding, because a codec cannot invent what the image does not hold; a power-of-two resize or a block codec can widen a seam that was already thin. Bake a margin when the maps are authored, pad the exported texture, and check a close-range render of a UV-seamed object before a model ships. A texture audit that judges only mean colour misses this class; look at the seams. The gutter is also the map's border, so a UV coordinate that passes 0 or 1 samples it and draws it as a line across the surface. A re-unwrap, including an optimizer's own, can put a panel's range across the edge — one packed paint panel took a u range of 0.82 to 1.18, which wrapped across the border and drew a hard dark line down the niche's centre. The fix belongs on the model: repoint those prims at a plain UV accessor over the safe square of the same texture, 0.02 to 0.98, and leave the compressed geometry alone. Before blaming a light or a bake for a straight dark line, read the UV range against the texture's border: a border fault shows in every frame at every light.
+A game texture packs its UV islands close together, and mip filtering reads
+across the gaps: with a black background between islands, the smallest mip
+levels bleed black into every seam, and a chair's limbs or a crate's edges show
+dark bands at play distance. Padding is part of the texture: dilate each
+island's colour outward, at least as far as the deepest mip level reads, and
+make it before encoding, because a codec cannot invent what the image does not
+hold; a power-of-two resize or a block codec can widen a seam that was already
+thin. Bake a margin when the maps are authored, pad the exported texture, and
+check a close-range render of a UV-seamed object before a model ships. A texture
+audit that judges only mean colour misses this class; look at the seams. The
+gutter is also the map's border, so a UV coordinate that passes 0 or 1 samples
+it and draws it as a line across the surface. A re-unwrap, including an
+optimizer's own, can put a panel's range across the edge: one packed paint panel
+took a u range of 0.82 to 1.18, which wrapped across the border and drew a hard
+dark line down the niche's centre. The fix belongs on the model: repoint those
+prims at a plain UV accessor over the safe square of the same texture, 0.02 to
+0.98, and leave the compressed geometry alone. Before blaming a light or a bake
+for a straight dark line, read the UV range against the texture's border: a
+border fault shows in every frame at every light.
 
 ### Light every display space from the top
 
-A display niche, trophy cabinet or cue rack holds items that change, so its light cannot be painted into what stands there; it belongs to the space. Give each niche one visible strip under its head and one bright spot standing at that strip, aimed straight down the back lining to the floor, wide and soft-edged, with shadows off. The spot's place does more than its power: a source set behind the back panel is 0.2 m from the head and 2 m from the floor, so the light dies at mid-height and the niche reads black below it, while the same source at the mouth keeps those distances within one order and the wash reaches the floor. One source is enough: a second spot that washes the same lining lights it twice and fights the first, so it goes. Give every venue the same arrangement so an item that moves between venues meets the same light, and include the source in the bake so its bounce is in the map. A niche lit only from outside the room reads black inside, and a black niche cannot show whichever item later stands in it.
+A display niche, trophy cabinet or cue rack holds items that change, so its
+light cannot be painted into what stands there; it belongs to the space. Give
+each niche one visible strip under its head and one bright spot standing at that
+strip, aimed straight down the back lining to the floor, wide and soft-edged,
+with shadows off. The spot's place does more than its power: a source set behind
+the back panel is 0.2 m from the head and 2 m from the floor, so the light dies
+at mid-height and the niche reads black below it, while the same source at the
+mouth keeps those distances within one order and the wash reaches the floor. One
+source is enough: a second spot that washes the same lining lights it twice and
+fights the first, so it goes. Give every venue the same arrangement so an item
+that moves between venues meets the same light, and include the source in the
+bake so its bounce is in the map. A niche lit only from outside the room reads
+black inside, and a black niche cannot show whichever item later stands in it.
 
 ### Rebuild a model's materials once, never once per placement
 
-A renderer's material table is a fixed resource. Rebuilding materials for every placement of the same model spends it once per copy, and a venue that looked fine grows past the limit the moment every prop takes its bake — the failure is a whole-scene one, not a warning. Key the rebuild by the model's own file: placements that share a model share its materials, textures and shader. Count materials when props are added, and when the table fills, share what repeats before reaching for a renderer setting: a material table, like memory and draw lists, is a budget that a scene either stays inside or fails on.
+A renderer's material table is a fixed resource. Rebuilding materials for every
+placement of the same model spends it once per copy, and a venue that looked
+fine grows past the limit the moment every prop takes its bake, and the failure
+is a whole-scene one, not a warning. Key the rebuild by the model's own file:
+placements that share a model share its materials, textures and shader. Count
+materials when props are added, and when the table fills, share what repeats
+before reaching for a renderer setting: a material table, like memory and draw
+lists, is a budget that a scene either stays inside or fails on.
 
 ### Hold the live scene to the look frame it was chosen from
 
-A look is chosen by comparing candidate frames, and the live scene drifts from the chosen one as the room, its bake and its props change. Keep the chosen look's own frame and compare the live render at the same camera with it, numerically: mean luminance and the tonal histogram, not an impression. A large gap is a global problem, and the global controls — exposure first, then the calibrated map share and the rig scale — are what correct it. Do not tune a lamp while the whole frame sits off its chosen exposure; the local fix then fights the global one, and the approved look is the reference that decides which is right.
+A look is chosen by comparing candidate frames, and the live scene drifts from
+the chosen one as the room, its bake and its props change. Keep the chosen
+look's own frame and compare the live render at the same camera with it,
+numerically: mean luminance and the tonal histogram, not an impression. A large
+gap is a global problem, and the global controls (exposure first, then the
+calibrated map share and the rig scale) are what correct it. Do not tune a lamp
+while the whole frame sits off its chosen exposure; the local fix then fights
+the global one, and the approved look is the reference that decides which is
+right.
 
 ### A baked map lights diffuse surfaces only; metals keep their reflections
 
-A baked irradiance map carries no specular response. Turning a baked material's environment reflections off is right for dielectrics, whose light is the map, and wrong for metals: with nothing to reflect they draw black, which reads as a defect on a bucket, a bolt, an oar's fitting or an iron edge. Scope the rule to the page that carries the props: there, zero the environment for dielectrics and keep it for metals, and hold both cases in a test. A page whose look is already calibrated keeps the environment setting it was calibrated with, even for metals: nearly every optimized material ships a metalness map, so switching the environment on by map presence re-exposes the whole page and loses the approved brightness. A page, like a light regime, is a unit of calibration. A packed metalness map is not proof of metal: one image often carries metalness, roughness and occlusion, and its values can mark parts of a wooden surface as metal; keep the environment only where the surface is metal by design, and settle a suspect material with a flat-colour render — colour map only, metal map removed — before it ships. No material rule can read inside a texture, so the drawn-frame audit is the check that catches what the map hides.
+A baked irradiance map carries no specular response. Turning a baked material's
+environment reflections off is right for dielectrics, whose light is the map,
+and wrong for metals: with nothing to reflect they draw black, which reads as a
+defect on a bucket, a bolt, an oar's fitting or an iron edge. Scope the rule to
+the page that carries the props: there, zero the environment for dielectrics and
+keep it for metals, and hold both cases in a test. A page whose look is already
+calibrated keeps the environment setting it was calibrated with, even for
+metals: nearly every optimized material ships a metalness map, so switching the
+environment on by map presence re-exposes the whole page and loses the approved
+brightness. A page, like a light regime, is a unit of calibration. A packed
+metalness map is not proof of metal: one image often carries metalness,
+roughness and occlusion, and its values can mark parts of a wooden surface as
+metal; keep the environment only where the surface is metal by design, and
+settle a suspect material with a flat-colour render (colour map only, metal map
+removed) before it ships. No material rule can read inside a texture, so the
+drawn-frame audit is the check that catches what the map hides.
 
 ### Bake on the GPU; a wedged pass is retried or split
 
-A light bake runs on the GPU. A pass that stops reporting is retried with a watchdog or split into a smaller page; it is never moved to the CPU, where the same pass takes hours to days for no gain in quality. The CPU path is a diagnostic only. Record the GPU pass time beside the map so a slow run is judged against a known figure.
+A light bake runs on the GPU. A pass that stops reporting is retried with a
+watchdog or split into a smaller page; it is never moved to the CPU, where the
+same pass takes hours to days for no gain in quality. The CPU path is a
+diagnostic only. Record the GPU pass time beside the map so a slow run is judged
+against a known figure.
 
 ### Capacity shortfalls are weighed, not defaulted away
 
-When a pipeline limit is reached — an atlas that no longer holds the props at the chosen density, a texture or memory budget, a bake time — enumerate the routes before choosing one: another atlas page, a larger page, splitting by surface class, a shared page across items, level of detail, or more time. Weigh each against fidelity, cost and the engine's limits, choose the route that keeps the judged look, and record the trade-off with its numbers. A fallback that silently coarsens the map or drops detail is not a choice; it is a defect in waiting.
+When a pipeline limit is reached (an atlas that no longer holds the props at the
+chosen density, a texture or memory budget, a bake time), enumerate the routes
+before choosing one: another atlas page, a larger page, splitting by surface
+class, a shared page across items, level of detail, or more time. Weigh each
+against fidelity, cost and the engine's limits, choose the route that keeps the
+judged look, and record the trade-off with its numbers. A fallback that silently
+coarsens the map or drops detail is not a choice; it is a defect in waiting.
 
 ### A placement failure with free space is a packing fault, not capacity
 
-When a packer reports that an island does not fit while the atlas still holds free area, the cause is fragmentation, not capacity. Each island needs one contiguous rectangle, and a packer that orders islands by their source UV area, or seats them in raster first-fit order, leaves narrow gaps and then fails on a large or long island late in the list. Order islands largest first by their pixel area at the target density, try both orientations, and lower the density only after that ordering is in place. Do not split the atlas or coarsen the map on a placement failure until the ordering is right and a measured density still cannot hold the set.
+When a packer reports that an island does not fit while the atlas still holds
+free area, the cause is fragmentation, not capacity. Each island needs one
+contiguous rectangle, and a packer that orders islands by their source UV area,
+or seats them in raster first-fit order, leaves narrow gaps and then fails on a
+large or long island late in the list. Order islands largest first by their
+pixel area at the target density, try both orientations, and lower the density
+only after that ordering is in place. Do not split the atlas or coarsen the map
+on a placement failure until the ordering is right and a measured density still
+cannot hold the set.
 
 ### Audit baked light for noise, not only brightness
 
-Sampling noise in a baked indirect pass does not show in a mean brightness; it shows as blotches on large flat surfaces at the density the props are given. Measure it: the mean absolute difference between neighbouring lit texels of the shipped map, and per-island variance at each prop's texel density. Keep the shipped map under a recorded ceiling and aim for a clean target in low single digits of 255; a noisy map is fixed in the bake — more samples, a denoise step — or by raising the prop density on its own page, never by accepting the blotches. Check the drawn result too: a flat prop at close camera distance must read even, not mottled. A texture audit that judges only the mean misses this class.
+Sampling noise in a baked indirect pass does not show in a mean brightness; it
+shows as blotches on large flat surfaces at the density the props are given.
+Measure it: the mean absolute difference between neighbouring lit texels of the
+shipped map, and per-island variance at each prop's texel density. Keep the
+shipped map under a recorded ceiling and aim for a clean target in low single
+digits of 255; a noisy map is fixed in the bake (more samples, a denoise step),
+or by raising the prop density on its own page, never by accepting the blotches.
+Check the drawn result too: a flat prop at close camera distance must read even,
+not mottled. A texture audit that judges only the mean misses this class.
 
 ### The fidelity review is a gate of the venue pipeline
 
-Checking the actual visual fidelity belongs to the venue development pipeline, not only to its tests. Before a venue or a change to one is called finished, render it at the judged cameras and stand each frame beside its reference; judge every visible item at the camera distance the player meets it — value, albedo, highlight shape and contact shadow — not only whether it draws. A scene that passes its tests but reads wrong beside its reference is not finished. Record the frames and the judgement with the venue; this gate runs during development, not in CI.
+Checking the actual visual fidelity belongs to the venue development pipeline,
+not only to its tests. Before a venue or a change to one is called finished,
+render it at the judged cameras and stand each frame beside its reference; judge
+every visible item at the camera distance the player meets it (value, albedo,
+highlight shape and contact shadow), not only whether it draws. A scene that
+passes its tests but reads wrong beside its reference is not finished. Record
+the frames and the judgement with the venue; this gate runs during development,
+not in CI.
 
 ### Every visible source glows from its real output
 
