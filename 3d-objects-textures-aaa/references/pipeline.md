@@ -608,6 +608,10 @@ surface detail.
 
 When a pipeline limit is reached — an atlas that no longer holds the props at the chosen density, a texture or memory budget, a bake time — enumerate the routes before choosing one: another atlas page, a larger page, splitting by surface class, a shared page across items, level of detail, or more time. Weigh each against fidelity, cost and the engine's limits, choose the route that keeps the judged look, and record the trade-off with its numbers. A fallback that silently coarsens the map or drops detail is not a choice; it is a defect in waiting.
 
+### Audit baked light for noise, not only brightness
+
+Sampling noise in a baked indirect pass does not show in a mean brightness; it shows as blotches on large flat surfaces at the density the props are given. Measure it: the mean absolute difference between neighbouring lit texels of the shipped map, and per-island variance at each prop's texel density. Keep the shipped map under a recorded ceiling and aim for a clean target in low single digits of 255; a noisy map is fixed in the bake — more samples, a denoise step — or by raising the prop density on its own page, never by accepting the blotches. Check the drawn result too: a flat prop at close camera distance must read even, not mottled. A texture audit that judges only the mean misses this class.
+
 ### The fidelity review is a gate of the venue pipeline
 
 Checking the actual visual fidelity belongs to the venue development pipeline, not only to its tests. Before a venue or a change to one is called finished, render it at the judged cameras and stand each frame beside its reference; judge every visible item at the camera distance the player meets it — value, albedo, highlight shape and contact shadow — not only whether it draws. A scene that passes its tests but reads wrong beside its reference is not finished. Record the frames and the judgement with the venue; this gate runs during development, not in CI.
