@@ -626,7 +626,7 @@ A black surface is a defect unless the reference frames show that surface dark, 
 
 ### Light every display space from the top
 
-A display niche, trophy cabinet or cue rack holds items that change, so its light cannot be painted into what stands there; it belongs to the space. Put a bright source inside the niche's head, aimed down, and a visible strip under the lip as the fixture the source stands for; light the lining and the floor of the space, not only its mouth. Give every venue the same arrangement so an item that moves between venues meets the same light, and include the source in the bake so its bounce is in the map. A niche lit only from outside the room reads black inside, and a black niche cannot show whichever item later stands in it.
+A display niche, trophy cabinet or cue rack holds items that change, so its light cannot be painted into what stands there; it belongs to the space. Put one bright source inside the niche's head — a point that fills the back, the sides and the floor, not a spot aimed at the mouth — and a visible strip under the lip as the fixture the source stands for. One source inside is enough: an exterior spot that washes the same lining only lights it twice and fights the interior one, so it goes when the interior source arrives. Give every venue the same arrangement so an item that moves between venues meets the same light, and include the source in the bake so its bounce is in the map. A niche lit only from outside the room reads black inside, and a black niche cannot show whichever item later stands in it.
 
 ### Rebuild a model's materials once, never once per placement
 
