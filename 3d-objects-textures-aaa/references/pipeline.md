@@ -579,7 +579,28 @@ surface detail.
     that must sit in the baked group gets its own live fill and reflections,
     with the reason recorded. Judge it at the scene's camera against its
     material reference: the highlight shape, roughness variation and bevel
-    highlights are the tell, not the mean brightness.
+    highlights are the tell, not the mean brightness. A format's default is
+    not a material's default: glTF calls a material that names no metallic
+    factor fully metal, while a standard material starts dielectric. Code that
+    rebuilds a material for the bake must take the dielectric default unless
+    the source names a factor or the object keeps live reflections; otherwise
+    every prop in the baked group draws black through the map. Check the
+    rebuilt material, not only its texture, with a test.
+13. **Every visible surface declares a light regime, and the scene proves it.**
+    A surface takes one of four: the baked map, its own glow, the sky outdoors,
+    or an unlit draw. A surface with none draws black, and a venue is not
+    finished while one does. Make the scene report every placed object and the
+    table that declares no regime, and fail a test on any of them; keep a
+    registry-level test that fails an object with no regime, with the objects
+    still owed the bake in one list that may only shrink. Fix a missing
+    regime by lighting the surface or adding it to the bake, never by naming
+    its black a look.
+14. **Fidelity and photorealism decide dark materials.** A material that is
+    dark by default is not therefore right for the scene. Judge it at the
+    judged cameras and lift it with fill, a retuned albedo or exposure until
+    it reads as the real thing does; where the right look is not clear, ask
+    the owner. A black silhouette in a scene that shows its neighbours is a
+    defect, not a mood.
 
 ### Every visible source glows from its real output
 
@@ -921,6 +942,18 @@ cloth flat or a stone waxy is a defect even when it costs less.
 - **A baked-light set is judged by the drawn frame.** Where the albedo carries
   the room's light, its roughness and occlusion numbers are light terms, not
   material values; only the rendered result can be trusted.
+- **Every light-mapped material reads dielectric.** A rebuilt material takes
+  the dielectric default unless its file names a metallic factor or the object
+  keeps live reflections. A metallic surface in a baked group with the sky
+  locked out draws black however bright the bake.
+- **Every surface has a light path, and the scene proves it.** Report the
+  placed objects and the table that declare no regime; fail a test on any.
+  Check the drawn frame too: a surface reads at the judged camera, not merely
+  in its own studio render.
+- **Every light-mapped material reads dielectric.** A rebuilt material takes
+  the dielectric default unless its file names a metallic factor or the object
+  keeps live reflections. A metallic surface in a baked group with the sky
+  locked out draws black however bright the bake.
 - **Close the audit in a table.** Item, shipping file, map size, density,
   normal tilt, verdict (hold, short, weak or geometry), route and cost, ranked
   by value per megabyte. Every "short" has a change; every "hold" is recorded
