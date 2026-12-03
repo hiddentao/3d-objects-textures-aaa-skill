@@ -626,7 +626,7 @@ A black surface is a defect unless the reference frames show that surface dark, 
 
 ### A baked map lights diffuse surfaces only; metals keep their reflections
 
-A baked irradiance map carries no specular response. Turning a baked material's environment reflections off is right for dielectrics, whose light is the map, and wrong for metals: with nothing to reflect they draw black, which reads as a defect on a bucket, a bolt, an oar's fitting or an iron edge. Zero the environment only where the material is dielectric; a material whose file names a metallic factor or carries a metalness map keeps the scene's reflections, and a unit test should hold both cases. The same rule applies to the room's own metalwork, not only to props.
+A baked irradiance map carries no specular response. Turning a baked material's environment reflections off is right for dielectrics, whose light is the map, and wrong for metals: with nothing to reflect they draw black, which reads as a defect on a bucket, a bolt, an oar's fitting or an iron edge. Scope the rule to the page that carries the props: there, zero the environment for dielectrics and keep it for metals, and hold both cases in a test. A page whose look is already calibrated keeps the environment setting it was calibrated with, even for metals: nearly every optimized material ships a metalness map, so switching the environment on by map presence re-exposes the whole page and loses the approved brightness. A page, like a light regime, is a unit of calibration.
 
 ### Bake on the GPU; a wedged pass is retried or split
 
