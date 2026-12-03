@@ -604,6 +604,10 @@ surface detail.
     the owner. A black silhouette in a scene that shows its neighbours is a
     defect, not a mood.
 
+### The fidelity review is a gate of the venue pipeline
+
+Checking the actual visual fidelity belongs to the venue development pipeline, not only to its tests. Before a venue or a change to one is called finished, render it at the judged cameras and stand each frame beside its reference; judge every visible item at the camera distance the player meets it — value, albedo, highlight shape and contact shadow — not only whether it draws. A scene that passes its tests but reads wrong beside its reference is not finished. Record the frames and the judgement with the venue; this gate runs during development, not in CI.
+
 ### Every visible source glows from its real output
 
 A pool with no visible source breaks the first rule of a lit room. Each
