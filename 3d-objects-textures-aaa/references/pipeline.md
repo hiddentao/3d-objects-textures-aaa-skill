@@ -604,6 +604,10 @@ surface detail.
     the owner. A black silhouette in a scene that shows its neighbours is a
     defect, not a mood.
 
+### A calibrated map stays fixed; new surfaces get their own page
+
+When a room's light map is approved and the props it shares it with are still changing, bakes the room and the props on two pages: the room keeps its calibrated page, and every prop that takes the bake packs into its own page at full density, sized to what the props need. Both pages come from the same bake scene and the same compose settings, so the lighting agrees across them; the material path binds each surface to its page, and the tests and audits cover both. The gain is that the approved look never moves, density is not traded for space, a prop cannot overflow the room's page, and the prop page bakes in a fraction of the room's cost. The cost is one more texture pair and binding, and two pack, bake and compose runs to keep consistent; weigh that against a single shared page and record the choice. A page is a unit of change, not only of space.
+
 ### Bake on the GPU; a wedged pass is retried or split
 
 A light bake runs on the GPU. A pass that stops reporting is retried with a watchdog or split into a smaller page; it is never moved to the CPU, where the same pass takes hours to days for no gain in quality. The CPU path is a diagnostic only. Record the GPU pass time beside the map so a slow run is judged against a known figure.
