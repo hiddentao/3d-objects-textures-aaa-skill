@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the skill's six Blender scripts on a deliberately awkward model and
+# Runs the skill's seven Blender scripts on a deliberately awkward model and
 # checks what they produce. Needs Blender 5.x; set BLENDER to its binary if the
 # `blender` command is not on the path. Spends no Tripo3D credits.
 set -euo pipefail
@@ -52,4 +52,7 @@ run "$here/selftest.py" -- agreement "$work/baked/compare.json" above 0.9 | grep
 # The measuring script's own negative controls: every metric reads its
 # synthetic control, and every refusal fires.
 run "$tools/measure_frame.py" -- --selftest | grep '^SELFTEST measure_frame'
-echo "OK: the finishing, preview, view, comparison, bake and measuring scripts pass"
+# The placed-mesh audit's own rules: overlaps, support declarations and the
+# derived support a scene file omits.
+run "$tools/audit_scene.py" -- --selftest | grep '^SELFTEST audit_scene'
+echo "OK: the finishing, preview, view, comparison, bake, audit and measuring scripts pass"
