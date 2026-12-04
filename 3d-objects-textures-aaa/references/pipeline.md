@@ -1276,6 +1276,30 @@ alone does not pass a placement. Every other scene file takes these
 placements from the same registry
 ([Stage 4](#one-registry-for-every-placement)).
 
+### No item overlaps another, and every item names what holds it
+
+A placement is two facts, not one: where the item is, and what keeps it there.
+Check both from the geometry, before anyone judges a frame.
+
+- **No item mesh enters another.** The allowance is a stated tolerance, not a
+  visible share: no two item meshes share space beyond it, however small or
+  well hidden the overlap. A pair that touches by design is a declared
+  exception in the scene file, with its reason: a rope wound on a bollard, a
+  chair pushed under a table, a tool lying in its tray. A pair that overlaps
+  without one is an accident.
+- **Every item is held by something named.** Its support is the floor, the top
+  of another item, a wall or a fixing on it, or a named suspension such as a
+  chain, a rail or a bracket. An item floats when none of these lies within
+  the tolerance stated for it, and a floating item fails the build.
+- **A prop with an obvious natural support belongs on it.** Boots, crates,
+  tools, sacks and coils stand on the floor or on the surface a person would
+  put them on. They never hang in mid-air because the picture's depth is
+  unclear.
+- **Ask when the support, the touching pair or the intent is unclear.** The
+  author knows how the place is used. Ask, then record the answer in the scene
+  notes against the item. Never settle it by taste, and never let a derived
+  support stand in for a decision the author has not made.
+
 ### The itemised inventory, and the loop that uses it
 
 The content list from Stage 0 is a list of kinds. The inventory is a list of
@@ -1464,15 +1488,20 @@ as a hang. Other targets keep the rules that apply to them.
 Before a reviewer judges a frame, `tools/audit_scene.py` reads the placed
 models as geometry and reports each card standing in for a solid object (under
 eight triangles, or thinner than 1% of its longest side), each pair of props
-whose boxes interpenetrate by more than 5% of the smaller, and, when the scene
-file gives a floor plane, each prop whose lowest point floats above the floor
-with nothing under it. The audit judges every box at its placed position, so
-each model gives its `at` in world metres: a model audited at the origin can
-never show a floating or overlapping placement, the fault the owner sees in a
-frame. Paper, wear decals and distant backdrops are named with their reason;
-built-to-touch pairs are listed, and suspended or stacked props are named in
-the scene file's `allow_air` list. A surviving stand-in or a floating prop
-fails here, before anyone spends time judging a frame that cannot be finished.
+whose boxes interpenetrate by more than 0.1% of the smaller, and every item
+that nothing holds. Each model names its support: `floor`, `wall`,
+`suspended`, or the model it rests on. The audit checks that declaration
+against the boxes and fails a `floor` item above or below the floor, a stacked
+item whose named support does not meet it, and a `wall` or `suspended` item
+that rests on the floor or on another item. A model with no declaration gets
+one derived from the geometry, and the report says so; the author still
+confirms it in the scene notes. The audit judges every box at its placed
+position, so each model gives its `at` in world metres: a model audited at the
+origin can never show a floating or overlapping placement, the fault the owner
+sees in a frame. Paper, wear decals and distant backdrops are named with their
+reason, and a built-to-touch pair is declared in `touch` with its reason. A
+surviving stand-in, a floating prop or an undeclared overlap fails here,
+before anyone spends time judging a frame that cannot be finished.
 
 ### Mock-up-to-final parity
 
@@ -1776,6 +1805,7 @@ and the risk.
 | Model colour | Mean dE00 3 or less on the masked albedo; fail above 5 | 3 | A starting value; risk: the reference crop holds the scene's light | synthesis |
 | Render similarity | SSIM 0.85 or more at the play camera | 3, 6 | A starting value; risk: SSIM rewards blur | synthesis |
 | Contact | No gap wider than one pixel at the nearest judged camera; no hard prop sunk into a hard floor; soft items may sink 5 to 10 mm; a deliberate lean carries a waiver | 3 | No studio publishes a tolerance; risk: one pixel depends on the lens and the resolution | synthesis |
+| Interpenetration and support | 0 undeclared overlaps above 0.1% of the smaller box; every item's declared support matches its geometry; 0 items held by nothing | 3 | A visible overlap or an unsupported prop passes its own render; risk: a box test misses a concave shape, and a derived support is not the author's decision | synthesis |
 | Inventory | 0 rows missing; every present row's apparent size within half to twice the concept's | 3, 5 | A starting value; risk: a generated concept may overfill | synthesis |
 | Scene rebuild | 0 losses the change does not name; a clean rebuild reproduces the shipped file's hashes | 3 | A rebuild from an older script reverts finished work unseen; risk: a tool that writes timestamps breaks the hash | synthesis |
 | Placement copies | 0 placements in a bake, capture or collision scene more than 1 cm from the registry | 4 | A copied placement stays behind when the original moves; risk: none beyond keeping the test | synthesis |
