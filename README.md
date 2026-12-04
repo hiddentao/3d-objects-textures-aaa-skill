@@ -55,9 +55,16 @@ close mock-up at true size before the whole room, and every mock-up is a
 low-fidelity render; the reference picture that feeds an item's run is a
 separate, high-fidelity drawing. The light pass runs on that lit mock-up.
 Materials, models and the production bake come after, and every model is judged
-in the target engine's light at the output distance. The scene is measured
-against the concept on matched framing, and each final target is painted from
-that parity render for finish only.
+in the target engine's light at the output distance. Before the production bake,
+three gates find a surface that would draw black: the material audit, live-lit
+frames, and a quarter-density preview bake audited frame by frame against a
+recorded allowance of dark surfaces. The room keeps its calibrated page while
+the props pack into their own, both from the same bake scene; density sets the
+split and every page is a cost against a budget. Every bake names its one light
+UV set and proves it lit the packed layout, and every texture pads each island
+into a gutter before the mips and the codec. The scene is measured against the
+concept on matched framing, and each final target is painted from that parity
+render for finish only.
 
 Realism is treated as a lighting problem first: no constant, unoccluded ambient
 term carries the room; a fill is allowed only with a believable source; lights
@@ -65,10 +72,13 @@ go through one tested conversion from lumens and Kelvin under one fixed
 exposure; each area the light plan marks lit has a source close enough for its
 gradient; wall objects cast baked shadows; every visible fixture glows from its
 real output; the light map stores a direction where normal maps must shade;
-every prop takes one light regime and is seated by a contact shadow. The light
-is judged by its edges as well as its brightness: the points of light, the
-contact shadows, the cast shadows and the reflections are each audited against
-the concept.
+every prop takes one light regime and is seated by a contact shadow. A display
+space carries one visible strip and one source at it, aimed down the lining, so
+an item that moves meets the same light. The live scene is held to its chosen
+look frame by mean luminance and tonal histogram; a whole-frame gap is fixed at
+exposure before any lamp. The light is judged by its edges as well as its
+brightness: the points of light, the contact shadows, the cast shadows and the
+reflections are each audited against the concept.
 
 A material's route follows its surface class, as studios choose it: a calibrated
 scan for natural, irregular surfaces such as stone and rough timber; a
@@ -85,8 +95,11 @@ Every frame number follows one metric contract, with a golden set of pictures
 and expected values that any implementation must reproduce; the skill's
 measuring script refuses mismatched framing and stale captures. Every gate has
 a negative control that must fail and a threshold with its source. Placement
-follows the signed table and the pictures front to back, and
-a reviewer who placed nothing re-derives every transform. Every judged view
+follows the signed table and the pictures front to back; each placed mesh is
+audited by its real box, with no pair interpenetrating beyond a declared
+tolerance, every item naming what holds it, and the author settling an unclear
+support or touch. A reviewer who placed nothing re-derives every transform.
+Every judged view
 carries an itemised inventory, and the render is drawn, inventoried, measured
 and fixed in a loop after every build. One command rebuilds the scene, and
 every rebuild is diffed. For a browser, large assets ship as small metadata
@@ -120,11 +133,13 @@ The agent gets:
   one before any credits are spent;
 - a generation flow that dry-runs every request for free first, picks the
   model on purpose and asks the human above set credit limits;
-- six Blender scripts that run with no window. They prepare and measure the
+- seven Blender scripts that run with no window. They prepare and measure the
   view pictures; finish a raw model (transforms, seams, facing, height,
   ground contact, texture size and levels of detail); render previews;
   compare the finished model with the views; bake a detailed model onto a
-  game mesh; and measure concept pictures, targets and engine frames by one
+  game mesh; audit a placed scene for a card standing in for a solid object,
+  interpenetrating props, an item nothing holds and a support its geometry
+  contradicts; and measure concept pictures, targets and engine frames by one
   contract, checked against a shipped golden set;
 - the hand-off to a web engine, with one browser engine as a worked example;
 - tested Blender code for common repairs, and a table of when a paid Tripo3D
@@ -140,7 +155,9 @@ The agent gets:
   control for every gate;
 - a material route by surface class, albedo from a calibrated reference
   inside its class band, and free scans from Fab or the CC0 libraries with the
-  licence recorded and the maps derived by steps another person can rerun.
+  licence recorded and the maps derived by steps another person can rerun;
+- a texture-padding pass for a game asset: bake a margin, dilate each UV
+  island before the mips and the codec, and check the seams at play distance.
 
 ## The rules
 
@@ -177,13 +194,14 @@ These are the same rules, in the same order, as [AGENTS.md](AGENTS.md).
 16. **Build a scene in seven stages, gating only the costly steps:** a paid
     run, a production bake and a final target each wait for signed inputs. See
     [the pipeline](3d-objects-textures-aaa/references/pipeline.md).
-17. **A concept picture sets the mood, never the geometry.** The final target
-    is painted from the parity render for finish only; a paintover of the lit
-    mock-up is a light and colour key with no new content. For several views
-    of one scene, dress one picture and rotate its camera with a multi-angle
-    model (fal.ai's Qwen Image Edit Multiple Angles and equivalents), so the
-    contents stay consistent; the rotations are still concept art, not
-    geometry.
+17. **A concept picture sets the mood, never the geometry.** Make a few mood
+    and colour-key pictures; read them for palette, contents and composition,
+    and count what they hold. The final target is painted from the parity
+    render for finish only; a paintover of the lit mock-up is a light and
+    colour key with no new content. For several views of one scene, dress one
+    picture and rotate its camera with a multi-angle model (fal.ai's Qwen Image
+    Edit Multiple Angles and equivalents), so the contents stay consistent;
+    the rotations are still concept art, not geometry.
 18. **The lit mock-up review:** for a scene with a shell, or with sizes or
     places the author has not confirmed, a true-size mock-up of low-fidelity
     meshes built from each item extracted from the approved concept pictures,
@@ -353,11 +371,11 @@ over 50 credits, any run on the more expensive P2 model, and any batch over
 ## How it is laid out
 
 `3d-objects-textures-aaa/SKILL.md` takes one model from setup to a finished GLB, and a
-scene from its concept to a verified frame, in 440 lines. The nine files in
+scene from its concept to a verified frame, in 500 lines. The nine files in
 `references/` cover setup, the concept, scenes, input pictures, generation,
 Blender, the scene pipeline, the studio craft under each scene stage, and
 errors, and the agent reads each one only when a task needs it.
-`tools/` holds the six Blender scripts that the skill runs.
+`tools/` holds the seven Blender scripts that the skill runs.
 
 Outside the skill directory, `tools/validate.mjs` checks the skill against the
 spec and its own conventions, and `tools/selftest.sh` runs the Blender scripts

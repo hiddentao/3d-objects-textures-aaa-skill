@@ -1161,10 +1161,6 @@ cloth flat or a stone waxy is a defect even when it costs less.
   placed objects and the table that declare no regime; fail a test on any.
   Check the drawn frame too: a surface reads at the judged camera, not merely
   in its own studio render.
-- **A material rebuilt for the bake states its own metalness.** Take the
-  dielectric value unless the source names a factor or the object keeps live
-  reflections, never the file format's default. A metallic surface in a baked
-  group with the sky locked out draws black however bright the bake.
 - **Close the audit in a table.** Item, shipping file, map size, density,
   normal tilt, verdict (hold, short, weak or geometry), route and cost, ranked
   by value per megabyte. Every "short" has a change; every "hold" is recorded
@@ -1769,7 +1765,7 @@ and the risk.
 | Focal framing guard | Whole-frame numbers withheld when the focal object's share of the frame differs by more than 25% | 5 | Catches a gross framing error without a camera fit; risk: a coarse proxy for the 5-degree rule | synthesis |
 | Mock-up review | The author's dated signature on the sheet, for layout and light together, before any final picture, paid run or production bake | 1 | A proxy costs minutes; a size or a flat light found after a bake costs a rebuild; risk: a slow author holds the work | synthesis |
 | Signed placement table | 0 placed items more than 1 cm or 1 degree from their signed row without a recorded decision; 0 `by design` items in the scene | 1, 3 | One pixel at a judged camera is a few millimetres; risk: a leaning or settled item needs a recorded waiver | synthesis |
-| Reserved zones | 0 item anchors inside a reserved zone, at any height | 1, 3 | A misplaced item still passes its own render; risk: none beyond drawing the zones right | synthesis |
+| Reserved zones | 0 item anchors or placed boxes inside a reserved zone, at any height | 1, 3 | A misplaced item still passes its own render, and an anchor test passes a wide item whose box crosses the line; risk: none beyond drawing the zones right | synthesis |
 | Region values | Each region, including the shadow under the focal object, within 0.5 stop of the concept's, in display stops against the focal surface, on matched framing; adopted only after every concept view passes and the known flat renders fail | 1, 5 | A starting band that the two controls test before it blocks anything; risk: a painted concept is not a photometric record | synthesis |
 | Key-to-median ratio | Reported, never gated | 1, 5 | It ignores where the light is, and an opening or a lit niche can set it; risk: none | synthesis |
 | Bands against photographs | The bands hold at least 80% of held-out photographs of comparable spaces and every concept view, and fail the known flat renders, with openings masked | 1 | A painted concept is not a photometric record; risk: it needs 20 to 30 licensed photographs | synthesis |
