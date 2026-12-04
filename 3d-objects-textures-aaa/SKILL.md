@@ -190,11 +190,11 @@ One model from setup to a finished GLB; open references only as needed.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1882 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1878 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 521 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 
-The six scripts this file runs are in `tools/` beside it. Below,
+The seven scripts this file runs are in `tools/` beside it. Below,
 `<skill-dir>` means the folder that holds this `SKILL.md`.
 
 ## 1. What a human must do first
@@ -415,7 +415,7 @@ and never the network, so a rebuild gives the same files.
 
 ## 7. Finish it in Blender
 
-All six scripts run with no window and never use the network.
+All seven scripts run with no window and never use the network.
 
 **Find the front.** Tripo's docs give +x as a generated model's forward axis,
 and the test run on 2026-11-27 faced +x. Blender's front view looks along +y

@@ -5,7 +5,7 @@ written spec to an engine-ready GLB.
 
 This file is for agents without Agent Skills support. If your tool supports
 skills, install the `3d-objects-textures-aaa/` directory instead. It has the
-full detail in nine reference files and six Blender scripts, and the agent
+full detail in nine reference files and seven Blender scripts, and the agent
 reads each reference only when a task needs it.
 
 ## The rules
@@ -119,6 +119,9 @@ read them for palette, contents and composition, and count what they hold.
 The final target for each judged view is painted from the parity render, for
 finish only. A paintover of the lit mock-up is a light and colour key only:
 it adds no content, and content parity is still judged by the inventory.
+For several views of one scene, dress one picture and rotate its camera with
+a multi-angle model, so the contents stay consistent; the rotations are still
+concept art, not geometry.
 
 **18. The lit mock-up review: the author signs one sheet, for layout and light,
 before any final picture, paid run or production bake.** For any scene with a
@@ -159,14 +162,20 @@ focal surface. Each measured region sits within 0.5 stop of the concept's on
 matched framing, and the activity's own lighting standard passes as an
 illuminance unit test.
 
-**20. Realism is light first.** No constant, unoccluded ambient term carries
-the room; a fill needs a believable source and direction, and no specular when
-it is faint. Live and baked lights share one tested conversion from lumens and
-Kelvin, and the light-map strength stays at its physical value. Each area the
-light plan marks lit gets a source close enough for its planned gradient;
-areas marked dark get none. Bake the static shadows of wall objects at about
-0.75 cm a texel on the lit patches. Openings show the outside in the same units
-and exposure. Split a number into its sources before changing a light.
+**20. Realism is light first, and use alongside it.** No constant, unoccluded
+ambient term carries the room; a fill needs a believable source and direction,
+and no specular when it is faint. Live and baked lights share one tested
+conversion from lumens and Kelvin, and the light-map strength stays at its
+physical value. Each area the light plan marks lit gets a source close enough
+for its planned gradient; areas marked dark get none. Bake the static shadows
+of wall objects at about 0.75 cm a texel on the lit patches. Openings show the
+outside in the same units and exposure. Split a number into its sources before
+changing a light. The scene's amount of clutter and wear is chosen with its
+design and carried from the concept through the mock-up to the materials and
+parity. Wear and tear is the second realism indicator beside clutter: paint it
+into the albedo, roughness and normal maps or build it as geometry, keep each
+map's mean inside its measured band, and never rely on live decals over baked
+light.
 
 **21. Every visible source glows from its real output.** A fixture's emissive
 luminance comes from its light's output and the fixed exposure. Shades are

@@ -2,7 +2,7 @@
 
 Issues and pull requests are welcome.
 
-The skill is prose and six scripts that an agent runs as written, so a wrong
+The skill is prose and seven scripts that an agent runs as written, so a wrong
 command or a stale flag fails on someone else's machine. Three checks stand
 between a change and a merge, and CI runs two of them.
 
