@@ -1,11 +1,12 @@
 # From a concept picture to an engine scene
 
 A model can pass every check and the room still look wrong. This reference
-gives the order that stops that. The design numbers and the light are fixed
-together on a true-size mock-up, lit by its planned fixtures, that the author
-signs; the scene is measured against the concept on matched framing before any
-final target is painted. Only three steps are gated, because only they are
-costly to undo: paid generation runs, production bakes and final targets.
+gives the order that stops that. The design numbers are fixed on a true-size
+clay mock-up that the author signs for placement alone; the light is then
+fixed on the same mock-up lit by its planned fixtures and signed on its own.
+The scene is measured against the concept on matched framing before any final
+target is painted. Three steps gate money or days of work, because only they
+are costly to undo: paid generation runs, production bakes and final targets.
 
 Open this reference when you are building a scene or a room for a game,
 product or film, lighting it, detailing its materials, placing its items,
@@ -16,7 +17,7 @@ Sections:
 - [The rule that this file exists for](#the-rule-that-this-file-exists-for)
 - [The order of work](#the-order-of-work)
 - [Stage 0: mood art and cameras](#stage-0-mood-art-and-cameras)
-- [Stage 1: the lit mock-up review](#stage-1-the-lit-mock-up-review)
+- [Stage 1: the mock-up review](#stage-1-the-mock-up-review)
 - [Stage 2: materials](#stage-2-materials)
 - [Stage 3: models and dressing](#stage-3-models-and-dressing)
 - [Stage 4: freeze and production bake](#stage-4-freeze-and-production-bake)
@@ -42,18 +43,18 @@ with the output's post-processing. Judge it there or not at all.
 ## The order of work
 
 The stages run in this order, and passes overlap where studios overlap them:
-the light is blocked in while the space is still being solved. Only three
-steps wait for a signature, because only they cost money or days to undo: a
-paid generation run, a production bake and a final target. Each waits until
-its inputs are signed. Every gate is a number with a threshold fixed before
-measuring and a negative control that must fail
-([gates and thresholds](#gates-and-thresholds)). A gate that has never failed
-is not a gate.
+the light is blocked in while the space is still being solved, after the clay
+pass has signed the placement. Three steps wait for a signature that releases
+money or days of work: a paid generation run, a production bake and a final
+target. Each waits until its inputs are signed. Every gate is a
+number with a threshold fixed before measuring and a negative control that
+must fail ([gates and thresholds](#gates-and-thresholds)). A gate that has
+never failed is not a gate.
 
 | Stage | What comes out | What it gates |
 | --- | --- | --- |
 | 0. Mood art and cameras | A few mood and colour-key pictures, never geometry; the content list; the judged cameras with lens and heading | Nothing |
-| 1. The lit mock-up review | The true-size mock-up, read from the one placement registry, its proxies at their planned flat albedo and roughness, lit by the planned fixtures with shadows, a preview bake, reflection probes and a fixed exposure; the grey, value and hue passes; the light and colour key; one signed sheet for layout and light | No final picture, paid run or production bake before the signature; the light gates pass before it |
+| 1. The mock-up review | The true-size mock-up, read from the one placement registry: first the clay placement pass, every proxy at one flat mid-grey under neutral shading, drawn as wall elevations, a plan and the judged views, signed for placement alone; then the same proxies at their planned flat albedo and roughness, lit by the planned fixtures with shadows, a preview bake, reflection probes and a fixed exposure; the grey, value and hue passes; the light and colour key; a second signature for light alone | No final picture, paid run or production bake before the placement signature; the light gates pass before the light signature |
 | 2. Materials | The material standard, the calibration board, the approval board, the path-traced reference | Every albedo in its band before the production bake |
 | 3. Models and dressing | One engine-ready model per item; every item placed by the signed table, checked and inventoried | A paid model run only from passed views of a signed item |
 | 4. Freeze and production bake | The frozen shell, props and light geometry with their hashes; the production bake | The production bake waits for the freeze |
@@ -88,9 +89,9 @@ default that every scene receives.
   for that room.
 - **Stage 1, mock-up.** The use items are inventory items like any other:
   every loose item gets a proxy, a place and a tier, and every wear mark gets
-  its place on a surface. The author reviews the clutter and the light
-  together. A clean mock-up of a working room fails the review before the
-  signature.
+  its place on a surface. The author signs the clutter on the clay placement
+  sheet, then the light that falls on it on the lit review. A clean clay
+  mock-up of a working room fails the placement review.
 - **Stage 2, materials.** The wear in the concept becomes masks and roughness:
   edge wear, foot paths, handle sheen, salt bloom, soot, dust in joints. Match
   the amount to the concept; do not add generic grime, and do not remove the
@@ -265,7 +266,7 @@ taken. Draw it to the dimensions the project has.
 Output of the stage: the mood pictures, the content list, the look numbers and
 the camera file, checked in beside the scene.
 
-## Stage 1: the lit mock-up review
+## Stage 1: the mock-up review
 
 The craft for this stage is in [craft](craft.md): blockout, scale and metrics,
 light in practice, probes, shadows and reflections, and the cheap tests before
@@ -273,21 +274,23 @@ the light gates block anything.
 
 Any scene with a shell, such as a room or a street, or with items whose sizes
 or places the author has not yet confirmed at true size, gets a mock-up review
-before any final picture, paid run or production bake. The mock-up is a very
-low-fidelity 3D model of the scene, read from the one placement registry, lit
-by its planned fixtures, and drawn by the engine from its own judged cameras
-and from above. It tests the layout and the light together:
+before any final picture, paid run or production bake. The review has two
+sign-offs on one very low-fidelity 3D model of the scene, read from the one
+placement registry and drawn by the engine from its own judged cameras and
+from above: the clay pass first, for placement alone, then the lit review, for
+light alone. The stand-ins, the shell, the human figure and the reserved zones
+are common to both; the lit review adds the light:
 
 - **The shell at true size,** with its openings.
 - **Every inventory item as a stand-in mesh, never a card:** a low-fidelity
   model built in Blender from the finished model's envelope, at its real size,
   place and facing, with the same origin convention: the base for a grounded
   piece, the hook or hanger for a hanging one, the mount face for a wall item.
-  Each stand-in carries its class's planned albedo and roughness as flat
-  values, with no textures, so light, shadow and reflection behave as they
-  will on the finished surfaces. The inventory may come from the mood
-  pictures. Items absent by the author's decision are listed as `by design`
-  rows and not drawn.
+  In the clay pass it is one flat mid-grey. In the lit review it carries its
+  class's planned albedo and roughness as flat values, with no textures, so
+  light, shadow and reflection behave as they will on the finished surfaces.
+  The inventory may come from the mood pictures. Items absent by the author's
+  decision are listed as `by design` rows and not drawn.
 - **A human-height figure** (about 1.8 m), with objects of known size: a door
   about 2 m tall, a seat about 0.45 m high.
 - **The focal object at its true size.**
@@ -305,21 +308,42 @@ and from above. It tests the layout and the light together:
   camera paths and limits, the drop of a hanging fixture, player bays and door
   swings ([below](#reserve-the-zones-something-else-owns)).
 
+### Sign the placement on a clay pass first
+
+The first of the two signatures is a clay placement pass. Draw the shell and
+every inventory item as its low-fidelity envelope mesh at true size, place and
+facing, at one flat mid-grey albedo under neutral shading: no designed
+fixture, no light map, no colour and no reflection. Draw an orthographic
+elevation of every wall, a top-down plan, and the judged-camera views at low
+fidelity. The pass judges placement alone: the item list, each size, the
+clearances to neighbours and to every reserved zone, the supports and the
+touching pairs.
+
+Before the author sees it, run the placed-mesh audit under
+[the stand-in audit](#a-stand-in-is-a-low-fidelity-model-of-the-real-one):
+no undeclared interpenetration, every item's declared support consistent with
+its geometry, and no item held by nothing. The author then signs the placement
+sheet. Where a support or a touching pair is unclear, record the author's
+answer in the sheet; never settle it by taste. The signed layout is frozen
+before any light is traced, and a later move reopens this signature, not the
+light review.
+
 ### The groups of neighbours pass before the whole room
 
 A room has natural groups: the sill set under one window, a tool board, a
 bench run, a shelf's props, a wall band. Give each group its own close
-mock-up at true size, in the planned light and from the camera that judges
-that area, and put the group in front of the author before the whole room.
-The group checks relative size, contact, spacing and front-to-back order,
-and its place in the concept picture: an item the concept draws in a corner,
-on a sill or beside another item is mocked there, not near there, and the
-author's approval of the region and then the full scene fixes the final
-placement. A move forced by a measured clearance is recorded as a departure
-for the author to approve. A group that passes is not
-re-checked in the full mock-up; a group that fails is fixed there, not in
-the room review. Record the group, its items, its camera and its approval
-beside the item list. Every one of these mock-ups is a low-fidelity render:
+mock-up at true size, in the clay pass for placement and then in the planned
+light from the camera that judges that area, and put the group in front of the
+author before the whole room. The group checks relative size, contact, spacing
+and front-to-back order, and its place in the concept picture: an item the
+concept draws in a corner, on a sill or beside another item is mocked there,
+not near there, and the author's approval of the region and then the full
+scene fixes the final placement. A move forced by a measured clearance is
+recorded as a departure for the author to approve. A group that passes both
+its clay and lit reviews is not re-checked in the full mock-up; a group that
+fails is fixed there, not in the room review. Record the group, its items, its
+camera and its approval beside the item list. Every one of these mock-ups is a
+low-fidelity render:
 rough meshes at flat albedo, never a reference picture. The reference that
 feeds a mesh run is drawn separately, at high fidelity, with the item alone
 and whole in neutral light.
@@ -347,6 +371,11 @@ Then audit the placed stand-ins by their real bounds, not their anchors:
 - Measure each mesh's world box from its GLB accessor bounds and node
   transforms, and check it against the wall planes, the floor and every
   reserved zone.
+- Fail any overlap above 0.1% of the smaller box between two placed boxes
+  unless the pair is declared and signed.
+- Declare what holds every item. Fail the audit when the declared support is
+  not what its geometry rests on or touches, and when an item is held by
+  nothing.
 - Declare each wall item's mount face and allowed recess. A raw wall-plane
   test fails brackets, back plates and recessed pieces that correctly sit
   inside the wall while nothing visible crosses the surface.
@@ -368,7 +397,7 @@ mock-up is the scene's blockout, and the light pass runs on it.
 
 ### Confirm the scene with the author before and during the mock-up
 
-The author confirms the scene twice before the sheet asks for a signature:
+The author confirms the scene twice before either sheet asks for a signature:
 
 - **Before the build.** Send the author, in plain words with the concept
   crops: the full item list, each item's purpose and each `by design`
@@ -382,8 +411,9 @@ The author confirms the scene twice before the sheet asks for a signature:
   with the plan. Ask what reads empty, wrong, missing or too lit; record each
   line with its view and item; make the change and re-render. The author sees
   the scene first here, not at the signature.
-- **At the signature.** The sheet records the decisions already taken
-  together; a later change carries a recorded author decision.
+- **At each signature.** The placement sheet records the layout decisions and
+  the lit sheet the light decisions; a later change carries a recorded author
+  decision.
 
 ### Play metrics
 
@@ -438,6 +468,9 @@ not with the item that failed before.
 
 ### The light pass on the mock-up
 
+The light pass runs only after the clay placement is signed, on the same
+stand-ins now lit by the planned fixtures.
+
 1. **Grey, to judge the light alone.** Bake with every surface at a grey of
    sRGB 128 (linear 0.21). Switching the shader to grey over a coloured bake is
    not the same: the map keeps the coloured bounce. With one albedo
@@ -458,7 +491,7 @@ Preview bakes are free to repeat. Epic's preview builds "do not do a very good
 job" of occlusion, so judge the rig on a preview and the contact detail on the
 production bake.
 
-**The light gates,** before the author signs the sheet, measured by the
+**The light gates,** before the author signs the lit sheet, measured by the
 [metric contract](#measure-by-one-contract) from every judged camera on
 matched framing ([Stage 5](#compare-like-with-like)):
 
@@ -899,34 +932,46 @@ shows and the mock-up lacks is ignored, not built. The key is not a target.
 The final targets are painted after parity, for finish only
 ([Stage 6](#stage-6-final-targets-and-verification)).
 
-### The signed sheet
+### The two signed sheets
 
-The author reviews the layout and the light together, marks the mock-up up,
-and the agent changes it and renders again, until the author signs one sheet.
-From every judged camera and from above, the author checks:
+The author marks the clay pass up and the agent changes it and renders again,
+until the author signs the placement sheet. From every wall elevation, the
+plan and every judged camera, the author checks:
 
-- the sizes, places and counts against the tables;
-- the pools of light and their falloff;
-- the contact shadows and the cast shadows;
-- the reflections on glossy proxies;
-- the view through each opening.
+- the item list, the sizes and the counts against the tables;
+- the clearances to neighbours and to every reserved zone;
+- each support, and each touching pair.
 
-The sheet holds:
+The placement sheet holds:
 
+- **The item list:** every item, its size, its place and facing, its class,
+  its support, and the pairs that touch.
 - **The dimension table:** the room's inside size; the distance from the focal
   object to every wall, and whether it sits visually centred; each opening
   that must stay and each that may shrink from the concept; each hero
   object's size; per wall, the object counts and places, and what is absent by
   design; and the material class and route of every surface
   ([Stage 2](#choose-the-route-by-surface-class)).
-- **The light plan:** each fixture's place, its lumens and Kelvin, its shade
-  and its shadows; the areas that must read lit and dark; the lighting states
-  and their exposures; and the activity's own lighting standard.
 - **The placement table,** one row per item, as described
   [above](#reserve-the-zones-something-else-owns).
 - **The lens and heading of each judged camera.**
 
-The signed placement table is a file that a placement test reads. Record the
+With the placement signed, the light pass runs. The author marks the lit
+mock-up up and the agent changes it and renders again, until the author signs
+the light sheet. From every judged camera and from above, the author checks:
+
+- the pools of light and their falloff;
+- the contact shadows and the cast shadows;
+- the reflections on glossy proxies;
+- the view through each opening.
+
+The light sheet holds:
+
+- **The light plan:** each fixture's place, its lumens and Kelvin, its shade
+  and its shadows; the areas that must read lit and dark; the lighting states
+  and their exposures; and the activity's own lighting standard.
+
+The signed placement table is a file that a placement test reads. Record each
 signature and its date in the stage log, and every accepted departure from the
 concept with its reason. A later change to a signed size, place, count or
 light carries the author's recorded decision; a design that drifts without a
@@ -1763,7 +1808,8 @@ and the risk.
 | Camera fit, RMS reprojection | 4 px or less at 2,000 px wide | 0, 6 | A fit in the hundreds of pixels means the picture contradicts itself; risk: a few pixels may be loose for a close detail view | synthesis |
 | Judged camera | Within 5 degrees of the concept's lens and heading; otherwise only region-matched measures block | 0, 5 | A framing gap moves whole-frame numbers as much as a gap in the light; risk: some concepts imply no buildable camera | synthesis |
 | Focal framing guard | Whole-frame numbers withheld when the focal object's share of the frame differs by more than 25% | 5 | Catches a gross framing error without a camera fit; risk: a coarse proxy for the 5-degree rule | synthesis |
-| Mock-up review | The author's dated signature on the sheet, for layout and light together, before any final picture, paid run or production bake | 1 | A proxy costs minutes; a size or a flat light found after a bake costs a rebuild; risk: a slow author holds the work | synthesis |
+| Clay placement review | The author's dated signature on the placement sheet, for placement alone: the item list, sizes, clearances, supports and touching pairs; the placed-mesh audit passes before the sheet is shown; before any light work, final picture, paid run or production bake | 1 | A wrong size or place found after a bake costs a rebuild; risk: a slow author holds the work, and a derived support is not the author's decision | synthesis |
+| Lit mock-up review | The author's dated signature on the light sheet, for light alone, after the clay placement is frozen, before any final picture, paid run or production bake | 1 | A flat light found after a bake costs a rebuild; risk: a slow author holds the work | synthesis |
 | Signed placement table | 0 placed items more than 1 cm or 1 degree from their signed row without a recorded decision; 0 `by design` items in the scene | 1, 3 | One pixel at a judged camera is a few millimetres; risk: a leaning or settled item needs a recorded waiver | synthesis |
 | Reserved zones | 0 item anchors or placed boxes inside a reserved zone, at any height | 1, 3 | A misplaced item still passes its own render, and an anchor test passes a wide item whose box crosses the line; risk: none beyond drawing the zones right | synthesis |
 | Region values | Each region, including the shadow under the focal object, within 0.5 stop of the concept's, in display stops against the focal surface, on matched framing; adopted only after every concept view passes and the known flat renders fail | 1, 5 | A starting band that the two controls test before it blocks anything; risk: a painted concept is not a photometric record | synthesis |
@@ -1801,7 +1847,7 @@ and the risk.
 | Model colour | Mean dE00 3 or less on the masked albedo; fail above 5 | 3 | A starting value; risk: the reference crop holds the scene's light | synthesis |
 | Render similarity | SSIM 0.85 or more at the play camera | 3, 6 | A starting value; risk: SSIM rewards blur | synthesis |
 | Contact | No gap wider than one pixel at the nearest judged camera; no hard prop sunk into a hard floor; soft items may sink 5 to 10 mm; a deliberate lean carries a waiver | 3 | No studio publishes a tolerance; risk: one pixel depends on the lens and the resolution | synthesis |
-| Interpenetration and support | 0 undeclared overlaps above 0.1% of the smaller box; every item's declared support matches its geometry; 0 items held by nothing | 3 | A visible overlap or an unsupported prop passes its own render; risk: a box test misses a concave shape, and a derived support is not the author's decision | synthesis |
+| Interpenetration and support | 0 undeclared overlaps above 0.1% of the smaller box; every item's declared support matches its geometry; 0 items held by nothing; the audit passes before the clay placement signature | 1, 3 | A visible overlap or an unsupported prop passes its own render; risk: a box test misses a concave shape, and a derived support is not the author's decision | synthesis |
 | Inventory | 0 rows missing; every present row's apparent size within half to twice the concept's | 3, 5 | A starting value; risk: a generated concept may overfill | synthesis |
 | Scene rebuild | 0 losses the change does not name; a clean rebuild reproduces the shipped file's hashes | 3 | A rebuild from an older script reverts finished work unseen; risk: a tool that writes timestamps breaks the hash | synthesis |
 | Placement copies | 0 placements in a bake, capture or collision scene more than 1 cm from the registry | 4 | A copied placement stays behind when the original moves; risk: none beyond keeping the test | synthesis |
@@ -1835,7 +1881,7 @@ measuring is the skill's own script; the rest are per project.
 | Camera fit | Recovers a camera from landmarks, fits each concept to its judged camera, and checks a repaint's geometry |
 | Render compare | Renders the judged cameras headless at the pinned size, then calls the measure tool |
 | Material board | The calibration board and the material samples in the engine |
-| Reference store | The signed sheet, the signed targets, the approved frames and their reports, with a regression check |
+| Reference store | The signed sheets, the signed targets, the approved frames and their reports, with a regression check |
 
 The project's tools that render need the browser the project already ships, or
 Blender, to draw the frames; the measuring needs only Blender.

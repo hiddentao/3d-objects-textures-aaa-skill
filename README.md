@@ -48,12 +48,15 @@ reconcile them. So the design's numbers (the room's size, the space around the
 focal object, the openings, the object counts and places, the material routes
 and the light plan) are fixed on a true-size mock-up, with every item as a
 low-fidelity mesh built in Blender from the finished model's envelope, origin
-and mount (never a flat card), at its planned flat albedo and roughness, lit by the planned fixtures,
-and signed by the author for layout and light together before any final
-picture, paid run or production bake. Each group of neighbours gets its own
-close mock-up at true size before the whole room, and every mock-up is a
-low-fidelity render; the reference picture that feeds an item's run is a
-separate, high-fidelity drawing. The light pass runs on that lit mock-up.
+and mount (never a flat card). The mock-up carries two sign-offs: first a clay
+pass at one flat mid-grey under neutral shading, drawn as wall elevations and
+a plan, signed by the author for placement alone; then the same meshes at
+their planned flat albedo and roughness, lit by the planned fixtures, signed
+again for light alone. Both come before any final picture, paid run or
+production bake. Each group of neighbours gets its own close mock-up at true
+size before the whole room, and every mock-up is a low-fidelity render; the
+reference picture that feeds an item's run is a separate, high-fidelity
+drawing. The light pass runs on the lit mock-up.
 Materials, models and the production bake come after, and every model is judged
 in the target engine's light at the output distance. Before the production bake,
 three gates find a surface that would draw black: the material audit, live-lit
