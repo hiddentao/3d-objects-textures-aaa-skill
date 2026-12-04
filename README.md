@@ -56,7 +56,9 @@ again for light alone. Both come before any final picture, paid run or
 production bake. Each group of neighbours gets its own close mock-up at true
 size before the whole room, and every mock-up is a low-fidelity render; the
 reference picture that feeds an item's run is a separate, high-fidelity
-drawing. The light pass runs on the lit mock-up.
+drawing. The light pass runs on the lit mock-up. The placement sheet also names
+the set the opening camera must see, and only that set is measured against the
+first-frame budget; everything else is staged to arrive after it.
 Materials, models and the production bake come after, and every model is judged
 in the target engine's light at the output distance. Before the production bake,
 three gates find a surface that would draw black: the material audit, live-lit
@@ -217,7 +219,10 @@ These are the same rules, in the same order, as [AGENTS.md](AGENTS.md).
     holds. The author confirms the item list, the wall story and the light
     pools before the build and walks every judged view and the plan while it
     is drawn, then signs the placement sheet for the item list, sizes,
-    clearances, supports and touching pairs. The lit review follows: the same
+    clearances, supports and touching pairs; the sheet also names the set
+    the opening camera must see, and only that set is measured against the
+    first-frame budget, with everything else staged to arrive after it. The
+    lit review follows: the same
     meshes at their planned flat albedo and roughness, lit by the planned
     fixtures with shadows, reflection probes and a fixed exposure; the author
     reviews the light alone and signs the light sheet (light plan, each
