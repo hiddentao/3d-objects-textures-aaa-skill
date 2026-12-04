@@ -18,6 +18,10 @@ Sections:
 - [The order of work](#the-order-of-work)
 - [Stage 0: mood art and cameras](#stage-0-mood-art-and-cameras)
 - [Stage 1: the mock-up review](#stage-1-the-mock-up-review)
+- [Spend triangles and textures by
+  role](#spend-triangles-and-textures-by-role)
+- [Set the first-frame budget before anything is
+  built](#set-the-first-frame-budget-before-anything-is-built)
 - [Stage 2: materials](#stage-2-materials)
 - [Stage 3: models and dressing](#stage-3-models-and-dressing)
 - [Stage 4: freeze and production bake](#stage-4-freeze-and-production-bake)
@@ -1004,6 +1008,104 @@ concept with its reason. A later change to a signed size, place, count or
 light carries the author's recorded decision; a design that drifts without a
 decision is the fault.
 
+## Spend triangles and textures by role
+
+Give every item a role before it is modelled. The role sets the triangle cap
+and the levels of detail; the item's class sets the texture size. Decide both
+with the item list, so the cost is part of the design and not a repair after
+the assets exist.
+
+| Role | What it is | Triangles |
+| --- | --- | ---: |
+| Focal object | The item the frame is about | 250,000 |
+| Interactive | An item the player uses or moves | 25,000 each |
+| Near dressing | Read closely at a judged camera | 40,000 each |
+| Far dressing | Fills the room, never judged closely | 10,000 each |
+| Background | A silhouette or a distant group | 2,000 each, or a card |
+
+The room shell takes its own cap, at most 400,000 triangles. The caps are a
+starting division of the first view's 800,000 triangles, not a published
+figure: retune a cap when a measured frame justifies it, and record the change
+with its numbers. The scene totals bind before the role caps: at most 800,000
+placed triangles before the first frame, and the device class's scene budget
+for the full scene.
+
+- **Share one level-of-detail set between copies.** An item placed more than
+  once ships one set, used by every copy. Four copies of a heavy prop cost
+  their triangles four times and their textures once, so report the placed
+  total, not the unique total.
+- **Stage the levels by play distance.** An item the player can reach within
+  one metre may ship its full mesh alone. Every item beyond that distance
+  ships at least two levels, and its lowest level carries the silhouette at
+  the farthest judged camera.
+- **An exception is signed by the author, with its cost.** A model above its
+  role's triangle cap or its class's texture cap needs the author's dated
+  exception, stating the added triangles, the resident and downloaded bytes,
+  and the load time it costs.
+- **Record the item's numbers.** The placement sheet carries every item's
+  role, triangle count, texture sizes and material class, beside its signed
+  row.
+
+Set each texture's size from the pixels the item covers at the judged cameras
+and the closest play distance, never from the atlas or the source map. The
+measured caps for a room-scale scene are:
+
+| Class | Texture, texels a side |
+| --- | ---: |
+| Prop | 512 |
+| Hero prop | 1,024 |
+| Room | 1,024 |
+| Room stone and floor | 2,048 |
+| Table | 2,048 |
+
+The hero prop class covers the items the judged cameras read closely; the prop
+class covers far dressing and background. A map above its cap needs the same
+signed exception, with its resident bytes, its download bytes and the frame
+that shows the gain.
+
+## Set the first-frame budget before anything is built
+
+Name the reference device and the network before production, and hold the
+first frame to them. The budget is a pass line, not a range: the declared
+first view meets it, or an item leaves the first view for the staged set with
+the author's recorded decision.
+
+The reference device is a mid-range Android phone of the Pixel 8a class: 8 GB
+of RAM, Chrome, a 2400 by 1080 screen and the engine's low preset. The
+reference network is 20 Mbit/s, with a 10 Mbit/s floor. Measure a production
+build on a cold cache, over both profiles, and record the device, the network,
+the engine's conditions string and each term of the load beside the result.
+
+| First-frame pass line | At 20 Mbit/s | At 10 Mbit/s |
+| --- | ---: | ---: |
+| First view downloaded | 20 MiB | 10 MiB |
+| Resident textures | 80 MiB | 64 MiB |
+| Pipelines built | 24 | 24 |
+| Placed triangles | 800,000 | 800,000 |
+| Draw calls | 200 | 200 |
+| Navigation to the drawn play frame | 20 s | 20 s |
+
+The full scene, after the first frame, has its own budget: 256 MiB of GPU
+textures on a phone and 512 MiB on a desktop. Never bypass the engine's
+texture cap, and never raise the shared heap above its supported maximum
+without a measurement that shows the reference device holds it. A texture
+budget the target device cannot hold is a liveness fault, not a performance
+one: the device loses its context and the frame never arrives.
+
+Count the costs that the asset list does not show:
+
+- a material fetch that follows its model, one round trip each;
+- a file downloaded twice, such as a model read again for its material
+  factors;
+- textures decoded and resident before they are visible;
+- pipeline compilation, at about 0.12 s a pipeline on the reference phone;
+- the copy a phone keeps of each texture's texels after upload.
+
+A model that streams after the first frame is a budget entry like any other:
+count its bytes against the staged set, and count its pipelines against the
+first frame only if the engine builds them there. The loading screen never
+waits for a staged item.
+
 ## Stage 2: materials
 
 The craft for this stage is in [craft](craft.md#materials-in-practice), with
@@ -1837,7 +1939,9 @@ and the risk.
 | Focal framing guard | Whole-frame numbers withheld when the focal object's share of the frame differs by more than 25% | 5 | Catches a gross framing error without a camera fit; risk: a coarse proxy for the 5-degree rule | synthesis |
 | Clay placement review | The author's dated signature on the placement sheet, for placement alone: the item list, sizes, clearances, supports and touching pairs; the placed-mesh audit passes before the sheet is shown; before any light work, final picture, paid run or production bake | 1 | A wrong size or place found after a bake costs a rebuild; risk: a slow author holds the work, and a derived support is not the author's decision | synthesis |
 | Lit mock-up review | The author's dated signature on the light sheet, for light alone, after the clay placement is frozen, before any final picture, paid run or production bake | 1 | A flat light found after a bake costs a rebuild; risk: a slow author holds the work | synthesis |
-| First-view set declared and signed | The placement sheet carries the author's dated signature and names what the opening camera must see: the focal object, the interactive items and the near surroundings; the declared set meets the device class's first-frame budget in download and resident bytes, textures, triangles, draw calls and pipeline builds; every item outside it is budgeted as staged | 1, 6 | A scene that waits for every asset puts minutes between navigation and play; risk: an opening camera that reveals an item the author left out sends a staged item into the first frame | synthesis |
+| First-view set declared and signed | The placement sheet carries the author's dated signature and names what the opening camera must see: the focal object, the interactive items and the near surroundings, against a named reference device and network; the declared set meets the first-frame pass line: at most 20 MiB downloaded and 80 MiB resident at 20 Mbit/s, 10 MiB downloaded and 64 MiB resident at 10 Mbit/s, 24 pipelines, 800,000 placed triangles and 200 draw calls; every item outside it is budgeted as staged | 1, 6 | A scene that waits for every asset puts minutes between navigation and play; risk: an opening camera that reveals an item the author left out sends a staged item into the first frame | synthesis |
+| First-frame load time | Navigation to the first drawn play frame at most 20 s on the reference device at 20 Mbit/s, and at most 20 s at the 10 Mbit/s floor with the first view under 10 MiB | 1, 6 | The term model gives 20.1 s at 20 Mbit/s and 19.8 s at 10 Mbit/s from engine start, download, pipelines, scene build and one draw; risk: the device and network rates are assumptions until measured on the phone | synthesis |
+| Per-class item caps | Every item ships at or under its class's texture size (props 512 texels a side, hero props 1,024, room 1,024 except stone and floor 2,048, table 2,048) and its role's triangle cap; a model over either carries the author's signed exception with the triangles, bytes and load time it adds | 1, 3 | A measured room-scale scene went 6 times over the phone triangle budget and 3.8 times over its draw budget; risk: a cap set too tight flattens a hero surface that the judged camera reads closely | synthesis |
 | Signed placement table | 0 placed items more than 1 cm or 1 degree from their signed row without a recorded decision; 0 `by design` items in the scene | 1, 3 | One pixel at a judged camera is a few millimetres; risk: a leaning or settled item needs a recorded waiver | synthesis |
 | Reserved zones | 0 item anchors or placed boxes inside a reserved zone, at any height | 1, 3 | A misplaced item still passes its own render, and an anchor test passes a wide item whose box crosses the line; risk: none beyond drawing the zones right | synthesis |
 | Region values | Each region, including the shadow under the focal object, within 0.5 stop of the concept's, in display stops against the focal surface, on matched framing; adopted only after every concept view passes and the known flat renders fail | 1, 5 | A starting band that the two controls test before it blocks anything; risk: a painted concept is not a photometric record | synthesis |

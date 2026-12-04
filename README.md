@@ -58,7 +58,14 @@ size before the whole room, and every mock-up is a low-fidelity render; the
 reference picture that feeds an item's run is a separate, high-fidelity
 drawing. The light pass runs on the lit mock-up. The placement sheet also names
 the set the opening camera must see, and only that set is measured against the
-first-frame budget; everything else is staged to arrive after it.
+first-frame budget; everything else is staged to arrive after it. Every item
+carries a role before it is modelled, and the role sets its texture size,
+triangle cap and levels of detail; a model over its cap needs the author's
+signed exception with its cost. The first-frame budget is named before
+production, against a mid-range phone and a 20 Mbit/s network: at most 20 MiB
+downloaded, 80 MiB resident, 24 pipelines, 800,000 triangles and 200 draws,
+all inside 20 seconds to the first drawn play frame; the full scene stays
+inside the device's texture budget.
 Materials, models and the production bake come after, and every model is judged
 in the target engine's light at the output distance. Before the production bake,
 three gates find a surface that would draw black: the material audit, live-lit
@@ -171,8 +178,15 @@ These are the same rules, in the same order, as [AGENTS.md](AGENTS.md).
 1. **Take the base from Tripo3D, do the fine work in Blender.** Pay for a new
    run only when the shape is wrong.
 2. **Write the spec, then get the concept accepted** by the human.
-3. **Break a scene into items,** and model only what the player cares
-   about; the rest stays in the background.
+3. **Break a scene into items, give each a role, and model only what the
+   player cares about;** the rest stays in the background. The role (focal
+   object, interactive, near dressing, far dressing or background) sets the
+   item's texture size, triangle cap and levels of detail before it is
+   modelled: props 512 texels a side, hero props 1,024, room 1,024 except
+   stone and floor 2,048, table 2,048. Anything placed more than once shares
+   one level-of-detail set, anything beyond the first metre of play distance
+   gets at least two, and a model over its cap needs the author's signed
+   exception with its cost.
 4. **Make matched views, and have them reviewed before you pay.** A fault in
    a picture comes back in the mesh, and a new run costs the credits again.
 5. **Use the official CLI.** `npm install -g tripo-cli`, then
@@ -275,7 +289,17 @@ These are the same rules, in the same order, as [AGENTS.md](AGENTS.md).
 35. **For a browser, ship compressed, counted parts inside a budget:** binary
     payloads beside small metadata, a repacked atlas, compressed HDR light
     maps, a memory budget per device class, and no silent loading gap over a
-    second on any device.
+    second on any device. Name the reference device and network before
+    production: a mid-range phone and 20 Mbit/s, with a 10 Mbit/s floor. Pass
+    the first-frame line: at most 20 MiB downloaded, 80 MiB resident, 24
+    pipelines, 800,000 triangles and 200 draws, inside 20 seconds to the drawn
+    play frame; the download halves at 10 Mbit/s. Keep the full scene inside
+    256 MiB of textures on a phone and 512 MiB on a desktop, never bypass the
+    engine's texture cap, and never raise the shared heap past its supported
+    maximum without a measurement. Count the costs the asset list hides:
+    sequential fetches, duplicate downloads, textures decoded before they are
+    visible, pipeline builds and the copies a phone keeps per texture. A model
+    streamed after the first frame is a budget entry.
 36. **Build with one agent, judge with another.** A builder never passes its
     own work, and the author signs each gated step.
 37. **Know the five changes that do not help:** more polygons everywhere,

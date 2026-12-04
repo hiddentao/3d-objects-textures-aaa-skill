@@ -22,16 +22,23 @@ to four concept pictures, or take the human's, and have the human accept
 one. Name each visible face by its place in the picture, because image models
 confuse an object's own left and right.
 
-**3. Break a scene into items, and model only what the player cares
-about.** Tripo3D makes one object per run. Ask the human where the player can
-go, what they can use, how close the camera comes and what the budget is.
-Then sort every item into a tier: interactive (its own AAA run), set dressing
-(a cheaper run, copies reused), background (a picture on a card or in the
-wall's texture, no run) or backdrop (one wide picture). Put unclear items in
-the background, and let the human move items between tiers before you spend
-anything. Walls, floors, glass, rope and chains are Blender builds. Draw each
-item that gets a run on its own from the scene, naming each unusual part and
-each material colour in words.
+**3. Break a scene into items, give each a role, and model only what the
+player cares about.** Tripo3D makes one object per run. Ask the human where
+the player can go, what they can use, how close the camera comes and what the
+budget is. Then sort every item into a role: focal object, interactive, near
+dressing, far dressing or background, and into a tier: interactive (its own
+AAA run), set dressing (a cheaper run, copies reused), background (a picture
+on a card or in the wall's texture, no run) or backdrop (one wide picture).
+The role sets the item's texture size, triangle cap and levels of detail
+before it is modelled: props 512 texels a side, hero props 1,024, room 1,024
+except stone and floor 2,048, table 2,048. Anything placed more than once
+shares one level-of-detail set, anything beyond the first metre of play
+distance gets at least two, and a model over its cap needs the author's signed
+exception with its cost. Put unclear items in the background, and let the
+human move items between tiers before you spend anything. Walls, floors,
+glass, rope and chains are Blender builds. Draw each item that gets a run on
+its own from the scene, naming each unusual part and each material colour in
+words.
 
 **4. Make matched views, and have them reviewed before you pay.** Make the
 front first, then the left, back and right from the concept and the passed
@@ -277,7 +284,17 @@ same change; keep licence notes and audit the shipped manifest both ways.
 small metadata file with binary payloads beside it, never base64 inside JSON.
 Repack the light-map atlas, store light maps as compressed HDR textures, set
 memory budgets per device class, and keep the longest silent gap of the
-loading screen to one second on every device.
+loading screen to one second on every device. Name the reference device and
+network before production: a mid-range phone and 20 Mbit/s, with a 10 Mbit/s
+floor. Pass the first-frame line: at most 20 MiB downloaded, 80 MiB resident,
+24 pipelines, 800,000 triangles and 200 draws, inside 20 seconds to the drawn
+play frame; the download halves at 10 Mbit/s. Keep the full scene inside 256
+MiB of textures on a phone and 512 MiB on a desktop, never bypass the engine's
+texture cap, and never raise the shared heap past its supported maximum
+without a measurement. Count the costs the asset list hides: sequential
+fetches, duplicate downloads, textures decoded before they are visible,
+pipeline builds and the copies a phone keeps per texture. A model streamed
+after the first frame is a budget entry.
 
 **36. Build with one agent, judge with another.** Every stage gets an
 adversarial reviewer that did not build it and is told to attack the work. A
