@@ -123,44 +123,54 @@ For several views of one scene, dress one picture and rotate its camera with
 a multi-angle model, so the contents stay consistent; the rotations are still
 concept art, not geometry.
 
-**18. The lit mock-up review: the author signs one sheet, for layout and light,
-before any final picture, paid run or production bake.** For any scene with a
-shell, or with sizes or places the author has not confirmed at true size, build
-a mock-up that reads the one placement registry: the shell, every item as a
-low-fidelity mesh built in Blender from the item extracted from the approved
-concept pictures, with its envelope, origin and mount, at its real size,
-place and facing, with its class's planned albedo
-and roughness as flat values and no textures (never a flat card or a mesh
-whose bounds or origin differ from the finished piece), a human-height figure, the focal
-object and the zones other things own. Light it with the planned fixtures in
-physical units and their shadows, a preview bake, the reflection probes and a
-fixed exposure. Items absent by design are listed, not drawn. Before the whole
+**18. The mock-up review: the author signs the placement on a clay pass first,
+then signs light alone on the lit review, before any final picture, paid run or
+production bake.** For any scene with a shell, or with sizes or places the
+author has not confirmed at true size, build a mock-up that reads the one
+placement registry: the shell, every item as a low-fidelity mesh built in
+Blender from the item extracted from the approved concept pictures, with its
+envelope, origin and mount, at its real size, place and facing (never a flat
+card or a mesh whose bounds or origin differ from the finished piece), a
+human-height figure, the focal object and the zones other things own. The clay
+pass draws every stand-in at one flat mid-grey under neutral shading, with no
+designed fixture and no light map, as orthographic elevations of every wall, a
+top-down plan and the judged views at low fidelity. Before the author sees it,
+the placed-mesh audit fails on any undeclared interpenetration and on any item
+whose declared support its geometry contradicts or that nothing holds. The
+author signs the placement sheet: the item list, sizes, clearances, supports
+and touching pairs; an unclear support or touching pair is the author's
+recorded answer, never settled by taste. The lit review then puts each
+stand-in at its class's planned albedo and roughness as flat values with no
+textures, lights it with the planned fixtures in physical units and their
+shadows, a preview bake, the reflection probes and a fixed exposure, and signs
+light alone. Items absent by design are listed, not drawn. Before the whole
 room, give each group of neighbours (a windowsill, a tool board, a bench run, a
 shelf) its own close mock-up from the camera that judges that area, and have
 the author pass the group. Every one of these mock-ups is a low-fidelity
 render: the reference picture that feeds an item's run is a separate,
-high-fidelity drawing, never a mock-up frame. Render it from every judged
-camera and from above; the author checks the layout and the light
-together (pools and falloff, contact and cast shadows, reflections on glossy
-proxies, the view through each opening), and the agent changes it and renders
-again until the author signs one sheet: the dimension table, the light plan,
-the placement table, and each judged camera's lens and heading. The
-signed placement table is a file the placement test reads: no item more than 1
-cm or 1 degree from its row without the author's recorded decision, and no item
-the author ruled out present in the scene. No paid item run starts before this
-mock-up is approved. After the approval, draw each item alone from the scene
-and its crop, make its reference views, have the author approve them, then run
-the item through Tripo3D and Blender with its materials and textures (sourcing
-photoreal references where needed), and assemble the scene from the finished
-items.
+high-fidelity drawing, never a mock-up frame. Render the lit review from every
+judged camera and from above; the author checks the light alone (pools and
+falloff, contact and cast shadows, reflections on glossy proxies, the view
+through each opening), and the agent changes it and renders again until the
+author signs the light sheet: the light plan and each judged camera's lens and
+heading. The signed placement table is a file the placement test reads: no
+item more than 1 cm or 1 degree from its row without the author's recorded
+decision, and no item the author ruled out present in the scene. No paid item
+run starts before this mock-up is approved. After the approval, draw each item
+alone from the scene and its crop, make its reference views, have the author
+approve them, then run the item through Tripo3D and Blender with its materials
+and textures (sourcing photoreal references where needed), and assemble the
+scene from the finished items.
 
-**19. Run the light pass on the lit mock-up.** First bake every surface at
-sRGB 128 to judge the light alone; a grey shader over a coloured bake keeps
-the coloured bounce. Then bake again at the planned albedos (the value pass),
-then a hue pass, all at one fixed exposure per lighting state set from the
-focal surface. Each measured region sits within 0.5 stop of the concept's on
-matched framing, and the activity's own lighting standard passes as an
-illuminance unit test.
+**19. Run the light pass on the lit mock-up after the clay pass is signed,
+and sign light alone.** First bake every surface at sRGB 128 to judge the
+light alone; a grey shader over a coloured bake keeps the coloured bounce.
+Then bake again at the planned albedos (the value pass), then a hue pass, all
+at one fixed exposure per lighting state set from the focal surface. Each
+measured region sits within 0.5 stop of the concept's on matched framing, and
+the activity's own lighting standard passes as an illuminance unit test.
+Placement stays frozen by the clay signature, and the author signs the light
+sheet for this pass alone.
 
 **20. Realism is light first, and use alongside it.** No constant, unoccluded
 ambient term carries the room; a fill needs a believable source and direction,

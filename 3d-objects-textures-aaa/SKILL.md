@@ -33,24 +33,24 @@ costly to undo: a paid generation run, a production bake and a final target.
 0. **Mood art and cameras.** A few mood and colour-key pictures, never
    geometry. Fit each concept to a real judged camera and record its lens and
    heading.
-1. **The lit mock-up review.** For any scene with a shell, or with items whose
-   sizes or places the author has not confirmed at true size, a true-size
-   mock-up from the one placement registry: every item as a low-fidelity mesh
-   built in Blender from the finished model's envelope, origin and mount, at
-   its real size, place and facing, with its class's planned albedo and
-   roughness as flat values and no textures; never a flat card or a mesh
-   whose bounds or origin differ from the finished piece; a human-height
-   figure; the reserved zones; and
-   the planned fixtures in lumens and Kelvin with their shadows, a preview
-   bake, the reflection probes and one fixed exposure. The light pass runs on
-   it: all surfaces at sRGB 128 to judge the light alone, then the planned
-   albedos, then a hue pass. A paintover of it is a light and colour key only.
-   Confirm the item list, the wall story and the light pools with the author
-   before the build, and walk the author through each judged view and the plan
-   while it is drawn. The author reviews layout and light together, from every
-   judged camera and from above, and signs one sheet: the dimension table, the
-   light plan, the placement table and each camera's lens and heading. No
-   final picture, paid run or production bake comes before that signature.
+1. **The mock-up review.** For any scene with a shell, or with items whose sizes
+   or places the author has not confirmed at true size, a true-size mock-up
+   from the one placement registry with two sign-offs. First the clay
+   placement pass: every item as a low-fidelity mesh built in Blender from
+   the finished model's envelope, origin and mount, at its real size, place
+   and facing, at one flat mid-grey under neutral shading; never a flat card
+   or a mesh whose bounds or origin differ from the finished piece; a
+   human-height figure; the reserved zones; and orthographic elevations, a
+   plan and the judged views. The placed-mesh audit runs first and fails on
+   any undeclared interpenetration and on any item whose declared support its
+   geometry contradicts or that nothing holds. The author signs the placement
+   sheet: item list, sizes, clearances, supports and touching pairs. The lit
+   review then lights the stand-ins at their class's planned albedo and
+   roughness as flat values, with the planned fixtures in lumens and Kelvin,
+   shadows, a preview bake, the reflection probes and one fixed exposure. The
+   light pass runs on it. The author reviews the light alone and signs the
+   light sheet: the light plan and each camera's lens and heading. No paid
+   run or bake comes before the placement signature.
 2. **Materials.** The route by surface class, albedo from a calibrated
    reference inside its class band, and a calibration board under a neutral
    test light.
@@ -190,7 +190,7 @@ One model from setup to a finished GLB; open references only as needed.
 | [pictures](references/pictures.md) | making the reference views, preparing and measuring them, and having them reviewed | 388 |
 | [generation](references/generation.md) | choosing a model or parameters, AAA settings, using several pictures, chaining Tripo's own steps, or counting credits | 238 |
 | [blender](references/blender.md) | fixing a model, checking it against the views, baking a game mesh, handing it to a web engine, or working in a live Blender | 472 |
-| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the lit mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1878 |
+| [pipeline](references/pipeline.md) | building a scene or a room in its seven stages: mood art, the mock-up review, materials, dressing, the bake, parity and final targets; measuring frames by the metric contract; or looking up a gate and its source | 1924 |
 | [craft](references/craft.md) | needing the studio practice under a scene stage: reviews, blockout scale, kits and trims, layers and decals, texel density, levels of detail, materials, dressing, light, probes and reflections, composition and grade, photoreal checks, browser delivery, and the cheap tests before trusting a plan | 521 |
 | [errors](references/errors.md) | reading a failed command's exit code, or a script error | 51 |
 

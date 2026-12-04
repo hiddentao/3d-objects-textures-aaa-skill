@@ -48,12 +48,15 @@ reconcile them. So the design's numbers (the room's size, the space around the
 focal object, the openings, the object counts and places, the material routes
 and the light plan) are fixed on a true-size mock-up, with every item as a
 low-fidelity mesh built in Blender from the finished model's envelope, origin
-and mount (never a flat card), at its planned flat albedo and roughness, lit by the planned fixtures,
-and signed by the author for layout and light together before any final
-picture, paid run or production bake. Each group of neighbours gets its own
-close mock-up at true size before the whole room, and every mock-up is a
-low-fidelity render; the reference picture that feeds an item's run is a
-separate, high-fidelity drawing. The light pass runs on that lit mock-up.
+and mount (never a flat card). The mock-up carries two sign-offs: first a clay
+pass at one flat mid-grey under neutral shading, drawn as wall elevations and
+a plan, signed by the author for placement alone; then the same meshes at
+their planned flat albedo and roughness, lit by the planned fixtures, signed
+again for light alone. Both come before any final picture, paid run or
+production bake. Each group of neighbours gets its own close mock-up at true
+size before the whole room, and every mock-up is a low-fidelity render; the
+reference picture that feeds an item's run is a separate, high-fidelity
+drawing. The light pass runs on the lit mock-up.
 Materials, models and the production bake come after, and every model is judged
 in the target engine's light at the output distance. Before the production bake,
 three gates find a surface that would draw black: the material audit, live-lit
@@ -202,21 +205,29 @@ These are the same rules, in the same order, as [AGENTS.md](AGENTS.md).
     picture and rotate its camera with a multi-angle model (fal.ai's Qwen Image
     Edit Multiple Angles and equivalents), so the contents stay consistent;
     the rotations are still concept art, not geometry.
-18. **The lit mock-up review:** for a scene with a shell, or with sizes or
-    places the author has not confirmed, a true-size mock-up of low-fidelity
-    meshes built from each item extracted from the approved concept pictures,
-    with its envelope and origin, at their planned flat albedo and roughness,
-    lit by the planned fixtures with
-    shadows, reflection probes and a fixed exposure; the author confirms the
-    item list, the wall story and the light pools before the build and walks
-    every judged view and the plan while it is drawn, then reviews layout and
-    light together and signs one sheet (dimensions, light plan, placements,
-    each camera's lens and heading) before any final picture, paid run or
+18. **The mock-up review:** for a scene with a shell, or with sizes or places
+    the author has not confirmed, a true-size mock-up of low-fidelity meshes
+    built from each item extracted from the approved concept pictures, with
+    its envelope and origin, at its real size, place and facing (never a flat
+    card), at one flat mid-grey under neutral shading in the clay pass, with
+    no designed fixture and no light map, drawn as orthographic elevations of
+    every wall, a top-down plan and the judged views; the placed-mesh audit
+    runs before the author sees it and fails on any undeclared overlap and on
+    any item whose declared support its geometry contradicts or that nothing
+    holds. The author confirms the item list, the wall story and the light
+    pools before the build and walks every judged view and the plan while it
+    is drawn, then signs the placement sheet for the item list, sizes,
+    clearances, supports and touching pairs. The lit review follows: the same
+    meshes at their planned flat albedo and roughness, lit by the planned
+    fixtures with shadows, reflection probes and a fixed exposure; the author
+    reviews the light alone and signs the light sheet (light plan, each
+    camera's lens and heading) before any final picture, paid run or
     production bake.
-19. **Run the light pass on the lit mock-up:** grey at sRGB 128 to judge the
-    light alone, then the planned albedos, then a hue pass; regions within
-    0.5 stop of the concept, and the activity's lighting standard as an
-    illuminance test.
+19. **Run the light pass on the lit mock-up after the clay pass is signed,**
+    and sign light alone: grey at sRGB 128 to judge the light alone, then the
+    planned albedos, then a hue pass; regions within 0.5 stop of the concept,
+    and the activity's lighting standard as an illuminance test. Placement
+    stays frozen by the clay signature, and the author signs the light sheet.
 20. **Realism is light first, and use alongside it:** no constant, unoccluded
     ambient term; fill only from a believable source; one tested conversion for
     live and baked lights; sources where the light plan marks lit; baked
