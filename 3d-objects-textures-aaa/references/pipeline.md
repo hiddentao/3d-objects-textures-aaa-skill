@@ -54,7 +54,7 @@ never failed is not a gate.
 | Stage | What comes out | What it gates |
 | --- | --- | --- |
 | 0. Mood art and cameras | A few mood and colour-key pictures, never geometry; the content list; the judged cameras with lens and heading | Nothing |
-| 1. The mock-up review | The true-size mock-up, read from the one placement registry: first the clay placement pass, every proxy at one flat mid-grey under neutral shading, drawn as wall elevations, a plan and the judged views, signed for placement alone; then the same proxies at their planned flat albedo and roughness, lit by the planned fixtures with shadows, a preview bake, reflection probes and a fixed exposure; the grey, value and hue passes; the light and colour key; a second signature for light alone | No final picture, paid run or production bake before the placement signature; the light gates pass before the light signature |
+| 1. The mock-up review | The true-size mock-up, read from the one placement registry: first the clay placement pass, every proxy at one flat mid-grey under neutral shading, drawn as wall elevations, a plan and the judged views, signed for placement alone, with the first-view set declared and signed; then the same proxies at their planned flat albedo and roughness, lit by the planned fixtures with shadows, a preview bake, reflection probes and a fixed exposure; the grey, value and hue passes; the light and colour key; a second signature for light alone | No final picture, paid run or production bake before the placement signature; the light gates pass before the light signature |
 | 2. Materials | The material standard, the calibration board, the approval board, the path-traced reference | Every albedo in its band before the production bake |
 | 3. Models and dressing | One engine-ready model per item; every item placed by the signed table, checked and inventoried | A paid model run only from passed views of a signed item |
 | 4. Freeze and production bake | The frozen shell, props and light geometry with their hashes; the production bake | The production bake waits for the freeze |
@@ -327,6 +327,29 @@ sheet. Where a support or a touching pair is unclear, record the author's
 answer in the sheet; never settle it by taste. The signed layout is frozen
 before any light is traced, and a later move reopens this signature, not the
 light review.
+
+### Declare and sign the first view
+
+The first view is chosen and signed, like the light, before any production
+asset is exported. At the mock-up, the author names what the opening camera
+must see: the focal object, the interactive items and the near surroundings
+in that view. That declared set alone gates the first frame. Every other
+item is built and staged to arrive after it, so the scene may be larger
+than its first view without delaying the play frame. The placement sheet
+records the declaration, so the placement signature releases it.
+
+The first-frame budget is measured against the declared set, never against
+the whole scene. Count the set's download and resident bytes, its textures,
+its triangles, its draw calls and its pipeline builds against the device
+class's budget; count every item outside the set as staged, with the load
+budget its later arrival may spend. Record the declaration with the scene's
+other numbers, beside the placement registry and the stage log, so the
+signature and the budget read from the same record. A first view that
+cannot load inside its first-frame budget is a gate failure: cut the set or
+its assets, or move an item to the staged set with the author's recorded
+decision.
+Never keep an item in the first view and lower the budget or the loading
+target to fit it.
 
 ### The groups of neighbours pass before the whole room
 
@@ -955,6 +978,10 @@ The placement sheet holds:
 - **The placement table,** one row per item, as described
   [above](#reserve-the-zones-something-else-owns).
 - **The lens and heading of each judged camera.**
+- **The first-view declaration:** the focal object, the interactive items
+  and the near surroundings the opening camera must show, the first-frame
+  budget the declared set meets on each device class, and the items staged
+  to arrive after it.
 
 With the placement signed, the light pass runs. The author marks the lit
 mock-up up and the agent changes it and renders again, until the author signs
@@ -1810,6 +1837,7 @@ and the risk.
 | Focal framing guard | Whole-frame numbers withheld when the focal object's share of the frame differs by more than 25% | 5 | Catches a gross framing error without a camera fit; risk: a coarse proxy for the 5-degree rule | synthesis |
 | Clay placement review | The author's dated signature on the placement sheet, for placement alone: the item list, sizes, clearances, supports and touching pairs; the placed-mesh audit passes before the sheet is shown; before any light work, final picture, paid run or production bake | 1 | A wrong size or place found after a bake costs a rebuild; risk: a slow author holds the work, and a derived support is not the author's decision | synthesis |
 | Lit mock-up review | The author's dated signature on the light sheet, for light alone, after the clay placement is frozen, before any final picture, paid run or production bake | 1 | A flat light found after a bake costs a rebuild; risk: a slow author holds the work | synthesis |
+| First-view set declared and signed | The placement sheet carries the author's dated signature and names what the opening camera must see: the focal object, the interactive items and the near surroundings; the declared set meets the device class's first-frame budget in download and resident bytes, textures, triangles, draw calls and pipeline builds; every item outside it is budgeted as staged | 1, 6 | A scene that waits for every asset puts minutes between navigation and play; risk: an opening camera that reveals an item the author left out sends a staged item into the first frame | synthesis |
 | Signed placement table | 0 placed items more than 1 cm or 1 degree from their signed row without a recorded decision; 0 `by design` items in the scene | 1, 3 | One pixel at a judged camera is a few millimetres; risk: a leaning or settled item needs a recorded waiver | synthesis |
 | Reserved zones | 0 item anchors or placed boxes inside a reserved zone, at any height | 1, 3 | A misplaced item still passes its own render, and an anchor test passes a wide item whose box crosses the line; risk: none beyond drawing the zones right | synthesis |
 | Region values | Each region, including the shadow under the focal object, within 0.5 stop of the concept's, in display stops against the focal surface, on matched framing; adopted only after every concept view passes and the known flat renders fail | 1, 5 | A starting band that the two controls test before it blocks anything; risk: a painted concept is not a photometric record | synthesis |

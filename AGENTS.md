@@ -139,7 +139,10 @@ the placed-mesh audit fails on any undeclared interpenetration and on any item
 whose declared support its geometry contradicts or that nothing holds. The
 author signs the placement sheet: the item list, sizes, clearances, supports
 and touching pairs; an unclear support or touching pair is the author's
-recorded answer, never settled by taste. The lit review then puts each
+recorded answer, never settled by taste. The sheet also names the set the
+opening camera must see; only that set is measured against the first-frame
+budget, and everything outside it is staged to arrive after the first frame.
+The lit review then puts each
 stand-in at its class's planned albedo and roughness as flat values with no
 textures, lights it with the planned fixtures in physical units and their
 shadows, a preview bake, the reflection probes and a fixed exposure, and signs
