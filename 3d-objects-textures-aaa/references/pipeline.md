@@ -355,6 +355,41 @@ decision.
 Never keep an item in the first view and lower the budget or the loading
 target to fit it.
 
+### Cut load time in the order the measurement names
+
+A first frame that misses its budget is usually waiting on bytes, not on
+triangles. Measure the declared first view before cutting it: its download on
+the wire, its resident texels, and the upload and transcode time under the
+target device's processor and network. The wire bytes compress, so count what
+crosses the socket, not what sits on disk. In a measured room, texture bytes
+were about nine tenths of the first-view download and of the upload, the
+light map was the largest single file, and the models' geometry was about one
+tenth of the bytes; mesh simplification cut the GPU's triangle and pipeline
+cost, not the wait. Cut in this order:
+
+1. **Texture bytes.** The per-class caps first (props 512, hero props 1,024,
+   room 1,024 except stone and floor 2,048, table 2,048), then shared materials
+   and atlases that pack a class's maps into fewer pages. This is the largest
+   term in the download and in the upload.
+2. **The light map.** It is usually the largest single file. A bake's map is
+   raw bytes in the engine's format, so the cuts are a smaller map or a
+   better-packed atlas, not a codec. Judge the first of those before any
+   re-bake: downsample the existing production bake to the candidate size
+   (average radiance in linear light, average and renormalise the direction,
+   keep the UVs), write the map beside the old one, point the scene at it with
+   the matching normalisation, and render the judged cameras. This shows the
+   lighting at the candidate density in minutes and costs no bake. Only when
+   the author accepts the density does the full production bake run.
+3. **Geometry and pipelines.** Simplify and stage the overwrought meshes and
+   drop features that add pipelines. These cut the GPU's frame cost and the
+   pipeline build, and they shorten the staged set's arrival, not the first
+   view's download.
+4. **The runtime split.** Give the first view its own texture group and load
+   every other model in a later group, instantiated hidden and shown once its
+   pipelines are warm and its maps are on the GPU. This is what lets a scene
+   larger than its first view play early; it cannot make a first view of
+   hundreds of megabytes fast on its own.
+
 ### The groups of neighbours pass before the whole room
 
 A room has natural groups: the sill set under one window, a tool board, a
