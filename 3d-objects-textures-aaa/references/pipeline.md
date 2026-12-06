@@ -1609,6 +1609,16 @@ cast light where nothing stands, and no picture of the room catches it.
 
 ### Light-map layout
 
+- **Validate the packed light chart, not just its layout.** A face whose
+  light-map corners collapse onto a line samples a line of the atlas; where
+  that line crosses dark texels the face draws a black patch that survives
+  every change of light, probe and camera. A headless island pack can leave
+  collapsed faces and overlapping corners without reporting failure (one
+  room build finished with 655,006 overlapping corners). After the pack,
+  check every triangle's UV area against its neighbours and check for
+  overlaps, and fail the build on either; use a pack whose result is checked
+  or a deterministic one. A blank white light map is the negative control:
+  if the patch vanishes on it, the cause is chart sampling, not lighting.
 - **A page holds only the surfaces that bind to it.** When one class of
   props has a page of its own, remove them from the room's page in the same
   change. Islands nothing samples still take atlas space, so the packer gives
