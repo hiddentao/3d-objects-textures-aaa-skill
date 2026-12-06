@@ -441,6 +441,16 @@ Then audit the placed stand-ins by their real bounds, not their anchors:
 - Declare each wall item's mount face and allowed recess. A raw wall-plane
   test fails brackets, back plates and recessed pieces that correctly sit
   inside the wall while nothing visible crosses the surface.
+- Every placed item makes direct contact with the surface it rests on or hangs
+  from: wall, floor, table top, ceiling or another item. Measure the model's box
+  against the local drawn surface — not a nominal plane, so a rough wall, a
+  recess or a niche is judged where it actually is — with a 2 mm gap tolerance
+  and a 20 mm penetration tolerance, and fail a larger gap or a deeper crossing.
+  An item that
+  deliberately does not touch declares its support and reason — a suspended
+  fixture meeting its cable or ceiling, a decal, an embedded fixing — and the
+  audit fails an undeclared float. Measure the box, because a gap reads as a
+  floating prop and a deep crossing buries the mount.
 - Declare the signed pieces that may enter a reserved zone, with the reason,
   and fail the audit on any other entry.
 - A fixture whose direct light must stay off the focal object gets its range
