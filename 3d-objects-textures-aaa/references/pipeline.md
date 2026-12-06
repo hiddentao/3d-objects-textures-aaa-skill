@@ -1609,9 +1609,21 @@ cast light where nothing stands, and no picture of the room catches it.
 
 ### Light-map layout
 
-- Light-map coordinates are unique, with no overlap, and charts are kept
-  whole: fewer charts need less padding and give fewer seams. Faces that are
-  always dark, such as undersides, take their own chart.
+- **A page holds only the surfaces that bind to it.** When one class of
+  props has a page of its own, remove them from the room's page in the same
+  change. Islands nothing samples still take atlas space, so the packer gives
+  up its highest density (48, then 40, 32, 24 texels a metre) or fails
+  outright, and the extra texels move the page's percentile normalisation and
+  with it the drawn brightness. The walls and floor never lose density to
+  this; the props' own page carries them, and they still import as light
+  blockers so their shadows stay.
+- **Bake the room page from the room the shipped model was built from.** A
+  merge step that re-packs the second UV set produces a layout the shipped
+  model samples and nothing older does. A scene built from the un-merged
+  source bakes an atlas the engine never reads, and every wall samples
+  arbitrary islands as blotchy light. Before paying for the bake, check the
+  scene build's reported atlas share and texel density against the shipped
+  room's figures.
 - Pad charts by at least 2 texels at the lowest light-map resolution the mesh
   will use, and about 4 when the map is block-compressed (Unity; Epic).
 - Keep neighbouring surfaces within a factor of 2 in light-map density.
