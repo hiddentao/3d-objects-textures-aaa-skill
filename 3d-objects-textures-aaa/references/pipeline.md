@@ -1609,17 +1609,6 @@ cast light where nothing stands, and no picture of the room catches it.
 
 ### Light-map layout
 
-- **No distorted chart triangle reaches the bake.** A triangle whose three
-  light-map corners collapse onto one line or into a sliver samples a line of
-  the atlas. Where that line falls in the unlit gutter, the face draws a black
-  patch, and the patches repeat in every bake because the chart never changes.
-  Validate every chart before the bake: flag each triangle whose UV area is
-  under a share of its neighbours' or whose corners share a coordinate, and
-  re-unwrap or repair it. Fill the page's unlit gutters from their lit
-  neighbours as well, so a stray sample can never reach true black. A found
-  distortion is not proof of a spot's cause: read the spot's own sampling with
-  a debug view before calling the cause found, because a gap fill alone can
-  leave the visible defect unchanged.
 - **A page holds only the surfaces that bind to it.** When one class of
   props has a page of its own, remove them from the room's page in the same
   change. Islands nothing samples still take atlas space, so the packer gives
