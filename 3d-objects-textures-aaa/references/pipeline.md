@@ -1596,6 +1596,11 @@ cast light where nothing stands, and no picture of the room catches it.
 - **Record the sources in the bake:** a hash of each light-mapped mesh's
   light-map coordinates, by node name, and of the light geometry. The loader
   compares them with the scene it draws and refuses a mismatch.
+- **Freshness is checked, not remembered.** Compare the hashes or timestamps
+  of every input a bake, direction pass or compose reads. A valid-looking
+  output file proves nothing about the age of its inputs: a compose that
+  pairs fresh radiance with a stale direction writes a complete map that
+  draws black where the two layouts disagree.
 - **A missing or mismatched bake stops the scene.** A scene that names a light
   map, a probe set or a material package and cannot load it, or cannot match
   its hashes or its format, stops with an error and never reports ready. It
@@ -1609,6 +1614,16 @@ cast light where nothing stands, and no picture of the room catches it.
 
 ### Light-map layout
 
+- **A chart change rebuilds every payload that keys off it.** Radiance and
+  direction are one pair, both indexed by the packed chart. After any
+  repack, re-run the direction pass and the compose, not only the bake. Make
+  the compose refuse a direction input older than the raw bake or the packed
+  scene.
+- **A downward direction is a blackout, not a subtle error.** The engine
+  multiplies the baked light by the direction, so a direction that points
+  away from its surface deletes the light there. A direction map from before
+  a repack lands on the new islands with other surfaces' directions, and the
+  surface draws holes.
 - **Validate the packed light chart, not just its layout.** A face whose
   light-map corners collapse onto a line samples a line of the atlas; where
   that line crosses dark texels the face draws a black patch that survives
@@ -1617,8 +1632,15 @@ cast light where nothing stands, and no picture of the room catches it.
   room build finished with 655,006 overlapping corners). After the pack,
   check every triangle's UV area against its neighbours and check for
   overlaps, and fail the build on either; use a pack whose result is checked
-  or a deterministic one. A blank white light map is the negative control:
-  if the patch vanishes on it, the cause is chart sampling, not lighting.
+  or a deterministic one. A blank map is the negative control only when it
+  clears both payloads: clearing the radiance alone leaves the direction
+  the engine still multiplies in. Clear both, or disable the map through a
+  switch proven to change the image, before calling the result a proof.
+- **Give every object the same texel density before the pack.** A pack that
+  mixes UVs from two scales lets the object measured in the larger unit take
+  the page and shrinks every other object's chart. Measure each object's
+  density, bring them to one value, then pack. Print a per-object density
+  table and fail a chart whose objects disagree.
 - **A page holds only the surfaces that bind to it.** When one class of
   props has a page of its own, remove them from the room's page in the same
   change. Islands nothing samples still take atlas space, so the packer gives
@@ -1701,6 +1723,16 @@ as a hang. Other targets keep the rules that apply to them.
 
 - Render the judged cameras at the shipped preset, headless, at a pinned
   viewport, from the frozen and baked scene.
+- **Draw the judged frames on the real GPU.** A headless browser defaults to
+  a software rasteriser: Playwright's headless Chromium starts with
+  SwiftShader, exposes no WebGPU adapter, and an engine falls back to WebGL2
+  on the CPU, where a frame can take minutes and neither its timing nor its
+  precision is the device's. Launch it with the platform's GPU flags instead
+  (on macOS Chromium, `--use-angle=metal --enable-gpu`), confirm the renderer
+  from `WEBGL_debug_renderer_info`, and record that string with each frame.
+  Fall back to software only where no GPU path exists, such as a bare CI
+  runner or a VM, and say so in the report: software timing is not the
+  device's timing.
 - Measure each frame against its concept by the
   [metric contract](#measure-by-one-contract), on matched framing, and refresh
   the inventory.
@@ -1788,6 +1820,12 @@ things by guesswork is what costs the most time.
 
 Then fix the earliest cause that fails and measure again. Fixing a later cause
 first hides the error and wastes the work.
+
+**The shape of a patch names its cause.** A hard-edged patch whose borders
+follow the chart's islands implicates the per-texel lookup: the chart's UVs
+against the payload's layout. A patch shaped like the world — a shadow, an
+object, a wall join — implicates geometry or shadowing. Prove the lookup by
+clearing both payloads or disabling the map, not by retuning lights.
 
 ### Habits that prevent most mismatches
 
@@ -1974,6 +2012,11 @@ Rules for every gate:
   freshness check. A gate whose control passes is broken, and a look gate is
   trusted only after it has blocked at least one deliberate negative-control
   change.
+- Prove a test switch changes the image before trusting its result. A switch
+  read from page global state inside a render worker, where that state does
+  not exist, silently does nothing, and any test that relied on it proved
+  nothing. Pass page state into the scene's setup data, and confirm the
+  switch changes the drawn frame before citing it as evidence.
 - A look gate also ships with a positive control that must pass: a
   path-traced frame of the planned fixtures, or a photograph of a comparable
   space. A gate that nothing real can pass is as broken as one that nothing
