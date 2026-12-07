@@ -773,6 +773,17 @@ the light and casts none. Do the same for small placeholders that stand in a
 surface's plane. A decal with no light regime of its own is a dark patch waiting
 to happen.
 
+### An overlay that draws live stays out of the bake
+
+A glass pane, or a decal built as a separate object for look, can sit in front
+of a baked surface without belonging to that surface's material. Take it out
+of the bake scene with an explicit flag that the exporter reads, for example
+`bake: false`, and list it in the scene's notes as a live overlay. An
+unmarked overlay enters the baked scene, casts or receives light, and shifts
+the bake under and around it. Choose per object: a decal that dresses a
+surface belongs to that surface and bakes with its shadow off, as above; an
+overlay that must stay separate draws live and is excluded.
+
 ### No black surface: check the object, the material and the drawn frame
 
 A black surface is a defect unless the reference frames show that surface dark,
@@ -1620,6 +1631,16 @@ file the client loads is listed.
   model samples, and record both rooms' hashes beside the map. The venue's
   own pipeline notes hold its paths and tools.
 
+### Keep each bake pass saved, and recompose instead of re-baking
+
+Write every pass to its own file, named and hashed: the raw bake, any denoise
+or firefly-removal pass, the packed chart, the direction pass and the compose.
+A compose fault found later is repaired by recomposing the saved passes, not
+by running the production bake again. A full re-bake is for changed geometry
+or changed light, never for a compose error. Make the compose name the passes
+it reads and record their hashes, so a recompose cannot pair a new pass with
+an old one. Keep the pass files until the composed map is signed.
+
 ### One registry for every placement
 
 A bake scene, a probe capture or a collision build that repeats a placement is
@@ -1765,6 +1786,14 @@ as a hang. Other targets keep the rules that apply to them.
   1-byte-a-texel block format; count the mips on both sides.
   Have the loader report each texture's GPU format, so a silent fallback to
   RGBA8 shows.
+- **The engine's per-role texture maximum is a load gate.** Read the target
+  engine's stated maximum size for each texture role before compressing
+  anything. A texture over that maximum can pass the asset tool and fail the
+  whole scene load, and the error names the texture. Measure every shipped
+  texture against its role's maximum in the asset pipeline, so the check
+  happens before a scene is drawn. If one is over, re-encode it from the
+  pre-compressed export, such as the PNG the build wrote, never from the
+  already-compressed file, where a resize decodes and re-encodes it.
 - **Set the budgets per device class before building,** and enforce them in
   the browser test suite: GPU-resident bytes, draw calls and triangles. A phone
   budget sits far below the page's memory cap: a WebKit engineer gives 2 to
@@ -1808,6 +1837,16 @@ as a hang. Other targets keep the rules that apply to them.
 - Audit the light by its edges against the concept.
 - Fix what fails in the scene, with the lever named, and draw again. A
   shortfall is never painted over.
+
+### Refresh the served assets before a capture
+
+A local dev server can keep serving the asset copy it linked or resolved when
+it started, so a file changed on disk is not the file in the capture. Re-run
+the step that links or copies the build's public assets before every capture,
+then check the served file's hash or modification time against the build. A
+capture of the old file shows the old scene and is not evidence. Where the
+project has a link or copy script, run it as part of the capture command, so
+the step cannot be forgotten.
 
 ### Audit the placed meshes before approval
 
