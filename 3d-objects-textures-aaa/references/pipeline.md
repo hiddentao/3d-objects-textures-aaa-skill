@@ -803,20 +803,32 @@ material must be dielectric with its environment off or metal with its
 reflections kept; both are code rules with tests, and both cost nothing when
 they fail.
 
+When a black surface reaches a drawn frame, isolate the cause before any
+other change. Swap the colour map for a plain colour: if the black goes, the
+map carries it. Turn the light-map direction off: if the black goes, a stored
+direction deletes the light. Raise the radiance floor: if the black goes, the
+map holds a zero. Record the test and its result with the fix.
+
 ### Every texture carries a gutter
 
 A game texture packs its UV islands close together, and mip filtering reads
 across the gaps: with a black background between islands, the smallest mip
 levels bleed black into every seam, and a chair's limbs or a crate's edges show
-dark bands at play distance. Padding is part of the texture: dilate each
-island's colour outward, at least as far as the deepest mip level reads, and
-make it before encoding, because a codec cannot invent what the image does not
-hold; a power-of-two resize or a block codec can widen a seam that was already
-thin. Bake a margin when the maps are authored, pad the exported texture, and
-check a close-range render of a UV-seamed object before a model ships. A texture
-audit that judges only mean colour misses this class; look at the seams. The
-gutter is also the map's border, so a UV coordinate that passes 0 or 1 samples
-it and draws it as a line across the surface. A re-unwrap, including an
+dark bands at play distance. Padding is part of the texture: fill every unused
+texel of every page from its nearest island, until no unused texel is left,
+and make the fill before encoding, because a codec cannot invent what the
+image does not hold. A fixed ring around each island is not enough: at the
+lower mip levels the filter reaches the page's black background, and a lit
+surface then draws a thin black band along the island edge. A power-of-two
+resize or a block codec can widen a seam that was already thin. Bake a margin
+when the maps are authored, pad the exported texture, and check a close-range
+render of a UV-seamed object before a model ships. A texture audit that judges
+only mean colour misses this class; look at the seams. Measure each page's
+remaining pure-black share and the gutter around each island. Pages that leave
+large unused areas black commonly measure 28% to 75% pure black, and surfaces
+they map draw thin black bands at island edges even when the bake is correct.
+The gutter is also the map's border, so a UV coordinate that passes 0 or 1
+samples it and draws it as a line across the surface. A re-unwrap, including an
 optimizer's own, can put a panel's range across the edge: one packed paint panel
 took a u range of 0.82 to 1.18, which wrapped across the border and drew a hard
 dark line down the niche's centre. The fix belongs on the model: repoint those
@@ -829,9 +841,10 @@ Padding must cover every variant that ships, not only the ones an optimizer
 rewrote: a batch that pads only its own exports leaves the direct exports'
 gutters intact, and each shows as a hard black patch wherever a seam falls.
 Gate the export on a per-image measure of pure black outside the islands, and
-ship nothing while any image's after-pad black share is above zero; the
-report's number decides, not how the surface looks at one camera. The venue's
-own pipeline notes name its padding tool and report.
+measure the gutter around each island. Ship nothing while any image's after-pad
+black share is above zero; the report's numbers decide, not how the surface
+looks at one camera. The venue's own pipeline notes name its padding tool and
+report.
 
 ### Light every display space from the top
 
@@ -1439,6 +1452,19 @@ and compare it with the item's crop. Silhouette overlap, colour difference,
 and how the surface answers the light. A model that only looks right under a
 studio light goes back.
 
+### Lift the painted shadow in a generated colour map
+
+A generated model's colour map can carry light that the generator painted
+into it. That light adds to the scene's own light, and under a dim source the
+painted dark side multiplies to black even when the map holds no black texel.
+Request delight at generation when the model allows it, and lift the painted
+shadow the map still holds as a recorded build step. Raise every texel whose
+brightest channel is below a floor to that floor by scaling all channels
+together, which keeps the hue and leaves brighter grain alone. A floor of
+90/255 removes the bands, and no surface texel stays below it. Judge the model
+in the scene's light after the lift, because a band from the painted shadow
+shows only there.
+
 ### Dress the room
 
 - **Write the room's people and history first.** Who works or lives here, what
@@ -1695,10 +1721,13 @@ cast light where nothing stands, and no picture of the room catches it.
   surface draws holes.
 - **Clamp the baked direction to the surface's own side.** A stored direction
   that opposes the face deletes light the radiance holds, and the surface
-  draws a hard band independent of its texture and its shadows. Where the
+  draws a hard band independent of its texture and its shadows. The engine
+  weights the map by 1 at the mesh normal unless the stored direction is more
+  than 120 degrees behind it, and by 0 at exactly 180 degrees. Where the
   direction build finds a vector behind the surface, replace it with the
-  surface normal. Read this before blaming a light or a shadow for a band
-  that survives both.
+  surface normal. Grazing directions do not blacken a surface, so do not
+  chase them. Read this before blaming a light or a shadow for a band that
+  survives both.
 - **Validate the packed light chart, not just its layout.** A face whose
   light-map corners collapse onto a line samples a line of the atlas; where
   that line crosses dark texels the face draws a black patch that survives
