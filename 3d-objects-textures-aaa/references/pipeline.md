@@ -807,7 +807,10 @@ When a black surface reaches a drawn frame, isolate the cause before any
 other change. Swap the colour map for a plain colour: if the black goes, the
 map carries it. Turn the light-map direction off: if the black goes, a stored
 direction deletes the light. Raise the radiance floor: if the black goes, the
-map holds a zero. Record the test and its result with the fix.
+map holds a zero. If the mark is flat and the page outside the islands is
+clean, check the face's light-map UV area: a collapsed light UV samples one
+texel across the whole face and draws a flat dark mark, so repair the light
+UVs after the optimize pass. Record the test and its result with the fix.
 
 ### Every texture carries a gutter
 
@@ -825,7 +828,9 @@ when the maps are authored, pad the exported texture, and check a close-range
 render of a UV-seamed object before a model ships. A texture audit that judges
 only mean colour misses this class; look at the seams. Measure each page's
 remaining pure-black share and the gutter around each island; fill every
-gutter and report its width before shipping.
+gutter and report its width before shipping. A report's gutter share is the
+area outside the islands, not a measure of black; read the pad tool's
+pure-black and near-black shares on their own.
 The gutter is also the map's border, so a UV coordinate that passes 0 or 1
 samples it and draws it as a line across the surface. A re-unwrap, including an
 optimizer's own, can put a panel's range across the edge: one packed paint panel
@@ -1808,6 +1813,15 @@ For a browser target, the first thing a player sees is the loading screen, so
 its progress is part of the quality bar. A frozen bar for a few seconds reads
 as a hang. Other targets keep the rules that apply to them.
 
+- **Repair light UVs after every optimize pass.** An optimizer can collapse
+  a face's light-map UVs to a point, and the face then samples one texel
+  across its whole area and draws a flat dark mark. Changing the albedo or
+  the light does not remove it. Measure every triangle's light-map UV area
+  after each optimize pass, move one corner by one texel where the area is
+  zero, and repeat until a dry run reports none. One shipped room carried 44
+  such triangles that a missed repair left in the model, and the repair
+  removed the bands. Padding and a rebake do not repair this fault, because
+  the face still samples one texel.
 - **Ship bulk data as binary files beside a small JSON manifest.** Base64 adds
   a third to the download, and its decode is the slow step: on a fast desktop
   at full CPU speed, 56 MB took about 10 ms with `Uint8Array.fromBase64`,
