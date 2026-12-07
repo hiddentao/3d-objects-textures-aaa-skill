@@ -443,12 +443,12 @@ Then audit the placed stand-ins by their real bounds, not their anchors:
   inside the wall while nothing visible crosses the surface.
 - Every placed item makes direct contact with the surface it rests on or hangs
   from: wall, floor, table top, ceiling or another item. Measure the model's box
-  against the local drawn surface — not a nominal plane, so a rough wall, a
-  recess or a niche is judged where it actually is — with a 2 mm gap tolerance
+  against the local drawn surface, not a nominal plane, so a rough wall, a
+  recess or a niche is judged where it actually is, with a 2 mm gap tolerance
   and a 20 mm penetration tolerance, and fail a larger gap or a deeper crossing.
   An item that
-  deliberately does not touch declares its support and reason — a suspended
-  fixture meeting its cable or ceiling, a decal, an embedded fixing — and the
+  deliberately does not touch declares its support and reason (a suspended
+  fixture meeting its cable or ceiling, a decal, an embedded fixing), and the
   audit fails an undeclared float. Measure the box, because a gap reads as a
   floating prop and a deep crossing buries the mount.
 - Declare the signed pieces that may enter a reserved zone, with the reason,
@@ -863,7 +863,11 @@ roughness and occlusion, and its values can mark parts of a wooden surface as
 metal; keep the environment only where the surface is metal by design, and
 settle a suspect material with a flat-colour render (colour map only, metal map
 removed) before it ships. No material rule can read inside a texture, so the
-drawn-frame audit is the check that catches what the map hides.
+drawn-frame audit is the check that catches what the map hides. Decide
+metalness from a numeric factor the source states and the baked variant keeps,
+above a recorded threshold, never from the presence of a map: set that factor
+on every genuinely metal prop (a bucket, a bell, a shackle) and leave it
+zero on wood, canvas and rope.
 
 ### Bake on the GPU; a wedged pass is retried or split
 
@@ -1514,6 +1518,17 @@ Check both from the geometry, before anyone judges a frame.
   author knows how the place is used. Ask, then record the answer in the scene
   notes against the item. Never settle it by taste, and never let a derived
   support stand in for a decision the author has not made.
+- **Measure wall contact over the footprint, against the nearest surface.** On
+  a bumpy, carved or recessed wall, one ray from the box centre passes an item
+  that the relief covers around it. Cast rays over the whole face, find the
+  nearest surface triangle, and judge the face against that hit; a flat card
+  must clear the relief over all of its area, not only at its centre. An
+  exception may waive a standoff; penetration always fails.
+- **A hanging item's support is drawn, and its loop rests on it.** A peg,
+  hook, rail or rod that holds the item belongs in the scene and shows at the
+  judged camera, and the loop or ring's top is measured against the support's
+  top. A loop in free air is a float, and a box that clears the wall does not
+  prove a round body clears it.
 
 ### The itemised inventory, and the loop that uses it
 
@@ -1581,6 +1596,14 @@ file the client loads is listed.
 - **A change to a frozen source after the bake** reopens this stage, with the
   author's recorded decision. The count to watch is production bakes made
   invalid by a later change to the shell or a prop: it should stay at 0.
+- **A bake keys on its frozen scene.** Record at build time the placements
+  export, the room source the bake imports, the rendered room the engine
+  draws, and a manifest of every prop source file. The bake refuses an input
+  that changed after it and names the one that moved; any placement or model
+  edit rebuilds the bake. Never point a bake at a fit-out or intermediate
+  file where a derived scene exists: bake the merge whose UV set the shipped
+  model samples, and record both rooms' hashes beside the map. The venue's
+  own pipeline notes hold its paths and tools.
 
 ### One registry for every placement
 
@@ -1672,6 +1695,13 @@ cast light where nothing stands, and no picture of the room catches it.
   Frostbite's preview works best with "relatively consistent texel density over
   the scene", and a prop at a quarter of the density of the floor under it
   reads as pasted on.
+- **No packed chart ships a zero radiance texel.** A light-mapped dielectric
+  takes no environment light, so a zero texel draws pure black. Fill every
+  zero inside the chart, dilated by the bake margin, to convergence; floor any
+  leftover with its nearest lit value or the page minimum; fail the compose
+  while any zero remains. A fixed fill radius is not a guarantee, because a
+  wider unlit region keeps its black centre, so sample every prop's light UVs
+  in the shipped radiance and ship nothing until none returns zero.
 - Spend the map where the light changes fast and the camera looks; surfaces the
   player never sees take the lowest density (Epic).
 
@@ -1833,8 +1863,8 @@ first hides the error and wastes the work.
 
 **The shape of a patch names its cause.** A hard-edged patch whose borders
 follow the chart's islands implicates the per-texel lookup: the chart's UVs
-against the payload's layout. A patch shaped like the world — a shadow, an
-object, a wall join — implicates geometry or shadowing. Prove the lookup by
+against the payload's layout. A patch shaped like the world (a shadow, an
+object, a wall join) implicates geometry or shadowing. Prove the lookup by
 clearing both payloads or disabling the map, not by retuning lights.
 
 ### Habits that prevent most mismatches
