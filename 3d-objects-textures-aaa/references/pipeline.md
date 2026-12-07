@@ -1519,6 +1519,18 @@ page only after both tests leave the texture as the cause.
   large anchor last, because it carries the silhouette that makes a wall look
   dressed.
 
+### Carry a stain decal in a feathered alpha
+
+A soot or stain decal carries its shape in a feathered alpha texture, never in
+a rectangular panel with a solid dark material; a panel draws a hard black
+rectangle on the stone. Build one deterministic texture instead: soft lobed
+noise, the alpha forced to zero at the panel's square edge, and a near-black
+core. Draw it with alpha blending and a roughness near 0.9, and the rectangle
+disappears into a smudge. Check the material path's colour space on the drawn
+frame: a base map the path read as linear turned a mid-grey core brown, and
+the core took an RGB 9/8/7 value to read as soot. Measure the drawn result
+rather than trusting the texture's numbers.
+
 ### Place by the signed table, then check from the cameras
 
 Place every item at the position the signed placement table gives it, in the
