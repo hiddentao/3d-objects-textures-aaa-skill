@@ -1487,6 +1487,20 @@ and slate take their measured value from the reference, and a lift applied
 blindly changes the look the author approved. Decide which texels the
 reference shows dark, and lift only the shading the generator added.
 
+### Lift a tiling texture's dark region when it spans a face
+
+This is the texture variant of the painted-shadow rule. A large face can
+stretch a coherent dark region of a tiling stone texture across itself, and
+under a dim bake that region reads as a flat black band. Padding does not
+help, because the dark texels sit inside the island. Name the material before
+changing it: give each candidate material a unique flat colour and capture
+once; the face's colour names the material. Then lift that page's dark
+content with a floor, keeping the hue. In the proven case, 2.3% of the page
+sat below 30 and 18% below 60; lifting every texel below 60 to 60 re-encoded
+the page in place, lifted 189,220 texels and left the model hash unchanged. A
+deliberately dark page, such as soot or slate, stays dark where the reference
+shows it dark.
+
 ### Dress the room
 
 - **Write the room's people and history first.** Who works or lives here, what
