@@ -708,6 +708,13 @@ surface detail.
     it reads as the real thing does; where the right look is not clear, ask
     the owner. A black silhouette in a scene that shows its neighbours is a
     defect, not a mood.
+15. **A wash close to geometry is unshadowed, or moved.** A shadow-casting
+    spot close to a curved surface draws shadow-map acne: hard black shapes
+    on lit rails, spindle tops and other rounded forms, which read as a
+    material fault and are not one. Make the close wash cast no shadow and
+    let the bake carry the object's occlusion, or move the source far enough
+    that its shadow map resolves the curve. Read the pattern and the source's
+    distance before changing the surface.
 
 ### A calibrated map stays fixed; new surfaces get their own page
 
@@ -806,6 +813,14 @@ prims at a plain UV accessor over the safe square of the same texture, 0.02 to
 0.98, and leave the compressed geometry alone. Before blaming a light or a bake
 for a straight dark line, read the UV range against the texture's border: a
 border fault shows in every frame at every light.
+
+Padding must cover every variant that ships, not only the ones an optimizer
+rewrote: a batch that pads only its own exports leaves the direct exports'
+gutters intact, and each shows as a hard black patch wherever a seam falls.
+Gate the export on a per-image measure of pure black outside the islands, and
+ship nothing while any image's after-pad black share is above zero; the
+report's number decides, not how the surface looks at one camera. The venue's
+own pipeline notes name its padding tool and report.
 
 ### Light every display space from the top
 
@@ -1657,6 +1672,12 @@ cast light where nothing stands, and no picture of the room catches it.
   away from its surface deletes the light there. A direction map from before
   a repack lands on the new islands with other surfaces' directions, and the
   surface draws holes.
+- **Clamp the baked direction to the surface's own side.** A stored direction
+  that opposes the face deletes light the radiance holds, and the surface
+  draws a hard band independent of its texture and its shadows. Where the
+  direction build finds a vector behind the surface, replace it with the
+  surface normal. Read this before blaming a light or a shadow for a band
+  that survives both.
 - **Validate the packed light chart, not just its layout.** A face whose
   light-map corners collapse onto a line samples a line of the atlas; where
   that line crosses dark texels the face draws a black patch that survives
@@ -1702,6 +1723,12 @@ cast light where nothing stands, and no picture of the room catches it.
   while any zero remains. A fixed fill radius is not a guarantee, because a
   wider unlit region keeps its black centre, so sample every prop's light UVs
   in the shipped radiance and ship nothing until none returns zero.
+- **The compose floors every texel and fills the direction outside the
+  surface.** An encoded black still draws as a black patch, so raise every
+  page texel to at least one encoded byte above the black threshold (about
+  sRGB 8), and fill the direction outside the surface. A crevice or a face
+  with wrong light UVs then reads as deep shade, never black. The floor is a
+  guard at the encoding step, not a look control.
 - Spend the map where the light changes fast and the camera looks; surfaces the
   player never sees take the lowest density (Epic).
 
