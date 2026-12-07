@@ -813,7 +813,7 @@ map holds a zero. Record the test and its result with the fix.
 
 A game texture packs its UV islands close together, and mip filtering reads
 across the gaps: with a black background between islands, the smallest mip
-levels bleed black into every seam, and a chair's limbs or a crate's edges show
+levels bleed black into every seam, and a thin part or a crate's edge shows
 dark bands at play distance. Padding is part of the texture: fill every unused
 texel of every page from its nearest island, until no unused texel is left,
 and make the fill before encoding, because a codec cannot invent what the
@@ -824,9 +824,8 @@ resize or a block codec can widen a seam that was already thin. Bake a margin
 when the maps are authored, pad the exported texture, and check a close-range
 render of a UV-seamed object before a model ships. A texture audit that judges
 only mean colour misses this class; look at the seams. Measure each page's
-remaining pure-black share and the gutter around each island. Pages that leave
-large unused areas black commonly measure 28% to 75% pure black, and surfaces
-they map draw thin black bands at island edges even when the bake is correct.
+remaining pure-black share and the gutter around each island; fill every
+gutter and report its width before shipping.
 The gutter is also the map's border, so a UV coordinate that passes 0 or 1
 samples it and draws it as a line across the surface. A re-unwrap, including an
 optimizer's own, can put a panel's range across the edge: one packed paint panel
@@ -836,6 +835,15 @@ prims at a plain UV accessor over the safe square of the same texture, 0.02 to
 0.98, and leave the compressed geometry alone. Before blaming a light or a bake
 for a straight dark line, read the UV range against the texture's border: a
 border fault shows in every frame at every light.
+
+Padding removes black only between islands. It cannot change a texel inside
+an island. A black surface on a fully padded page is painted shading inside
+the islands, so padding it again cannot remove it. Read the colour map's dark
+content against the reference: a page that reports no black outside its
+islands can still paint a chair's legs black. Lift generator-baked shading as
+a recorded build step, as the Stage 3 rule says, and leave a material the
+reference shows dark, such as soot, iron, chalkboard or slate, at its
+measured value.
 
 Padding must cover every variant that ships, not only the ones an optimizer
 rewrote: a batch that pads only its own exports leaves the direct exports'
@@ -1457,13 +1465,22 @@ studio light goes back.
 A generated model's colour map can carry light that the generator painted
 into it. That light adds to the scene's own light, and under a dim source the
 painted dark side multiplies to black even when the map holds no black texel.
-Request delight at generation when the model allows it, and lift the painted
-shadow the map still holds as a recorded build step. Raise every texel whose
+The black sits inside the UV islands, so a fully padded page still draws it.
+Audit the colour map's dark content against the reference before any other
+change. A captain's chair with 24.8% of its surface texels below 90/255 drew
+black bands; removing its colour map removed every band, and lifting each
+texel below 90 to 90 fixed it with no surface texel left below 90. Request
+delight at generation when the model allows it, and lift the painted shadow
+the map still holds as a recorded build step. Raise every texel whose
 brightest channel is below a floor to that floor by scaling all channels
-together, which keeps the hue and leaves brighter grain alone. A floor of
-90/255 removes the bands, and no surface texel stays below it. Judge the model
+together, which keeps the hue and leaves brighter grain alone. Judge the model
 in the scene's light after the lift, because a band from the painted shadow
 shows only there.
+
+A deliberately dark material is content, not shading. Soot, iron, chalkboard
+and slate take their measured value from the reference, and a lift applied
+blindly changes the look the author approved. Decide which texels the
+reference shows dark, and lift only the shading the generator added.
 
 ### Dress the room
 
